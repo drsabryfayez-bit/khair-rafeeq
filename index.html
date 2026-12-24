@@ -487,6 +487,46 @@
       .install-banner p{ margin:8px 0 0; font-size:13.5px; line-height:1.95; color:var(--ink-soft); }
       footer{ text-align:center; color:var(--ink-soft); font-size:12px; padding:22px 10px 6px; line-height:2; }
       a{ color:var(--brand); }
+
+      /* ===== v1.12: Hijri calendar / wird / library / adhan ===== */
+      .chip-btn{ cursor:pointer; font:inherit; }
+      .cal-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+      .cal-head .cal-title{ font-weight:800; font-size:19px; }
+      .cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+      .cal-dow{ text-align:center; font-size:12px; font-weight:800; color:var(--ink-soft); padding:4px 0; }
+      .cal-cell{ text-align:center; padding:9px 2px; border-radius:12px; background:var(--card-2); border:1px solid var(--line); font-weight:700; font-size:15px; line-height:1.25; }
+      .cal-cell .gday{ display:block; font-size:10px; font-weight:600; color:var(--ink-soft); }
+      .cal-cell.today{ background:var(--brand); color:#fff; border-color:var(--brand); }
+      .cal-cell.today .gday{ color:#ffe9a8; }
+      .cal-cell.friday{ border-color:var(--gold); }
+      .cal-empty{ background:transparent; border:none; }
+      .stat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+      .stat{ background:var(--card-2); border:1px solid var(--line); border-radius:16px; padding:12px; text-align:center; }
+      .stat .v{ font-size:26px; font-weight:800; color:var(--brand); }
+      .stat .k{ font-size:13px; color:var(--ink-soft); font-weight:700; margin-top:2px; }
+      .bar-wrap{ background:var(--bg-soft); border-radius:99px; height:14px; overflow:hidden; margin:8px 0 4px; }
+      .bar-fill{ background:linear-gradient(90deg,var(--brand),var(--gold)); height:100%; border-radius:99px; transition:width .3s; }
+      .wird-btns{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+      .wird-btns .btn{ flex:1; justify-content:center; }
+      .stepper{ display:flex; align-items:center; gap:10px; justify-content:center; }
+      .stepper .btn{ min-width:46px; justify-content:center; font-size:18px; }
+      .stepper .val{ font-size:22px; font-weight:800; min-width:56px; text-align:center; }
+      .book-row{ display:flex; gap:12px; align-items:flex-start; }
+      .book-ic{ font-size:34px; line-height:1; }
+      .book-row h3{ margin:0 0 2px; font-size:17px; }
+      .book-row .auth{ color:var(--gold-ink); font-weight:700; font-size:13px; margin:0 0 4px; }
+      .mz-row{ display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
+      .mz-row:last-child{ border-bottom:none; }
+      .mz-row .grow{ flex:1; }
+      .mz-row .nm{ font-weight:800; }
+      .mz-row input[type="radio"]{ width:20px; height:20px; accent-color:var(--brand); }
+      .alert-banner{ position:fixed; top:10px; left:10px; right:10px; z-index:999; background:var(--brand); color:#fff; border-radius:16px; box-shadow:var(--shadow); padding:14px; display:none; }
+      .alert-banner.show{ display:block; }
+      .alert-banner .t{ font-weight:800; font-size:17px; margin-bottom:4px; }
+      .alert-banner .b{ font-size:14px; opacity:.92; }
+      .alert-banner .row{ display:flex; gap:8px; margin-top:10px; }
+      .book-frame{ width:100%; height:72vh; border:1px solid var(--line); border-radius:14px; background:#fff; }
+      .riwaya-note{ margin:0 0 10px; font-size:13px; font-weight:700; color:var(--gold-ink); background:var(--gold-soft); border-radius:10px; padding:7px 10px; display:none; }
     </style>
   </head>
   <body>
@@ -498,7 +538,7 @@
           <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
           <h1>خير رفيق</h1>
           <div class="dates">
-            <span class="chip" id="hijriDate">… جارٍ التحميل</span>
+            <span class="chip chip-btn" id="hijriDate" data-goto="calendar" role="button" title="افتح التقويم الهجري">… جارٍ التحميل</span>
             <span class="chip" id="gregDate"></span>
             <span class="chip" id="cityChip">📍 المدينة المنورة</span>
           </div>
@@ -538,6 +578,10 @@
           <button class="tile" data-goto="more" type="button"><span class="ic">🕋</span><span class="tt">القبلة ورمضان</span><div class="ds">اتجاه القبلة وعدّاد رمضان</div></button>
           <button class="tile" data-goto="seerah" type="button" style="grid-column:1/-1"><span class="ic">📜</span><span class="tt">السيرة النبوية</span><div class="ds">قراءة في ١٥ محطة + استماع بصوت المشاري والسويدان وعامر</div></button>
           <button class="tile" data-goto="clips" type="button" style="grid-column:1/-1"><span class="ic">🎧</span><span class="tt">أجمل المقاطع الصوتية</span><div class="ds">أشهر التلاوات المسموعة على الميديا — الشحات أنور والليثي وعبد الباسط والمنشاوي وغيرهم</div></button>
+          <button class="tile" data-goto="wird" type="button"><span class="ic">🌙</span><span class="tt">الورد والختمة</span><div class="ds">وردك اليومي من الصفحات، سلسلة أيامك، وتقدّم ختمتك من ٦٠٤ صفحات</div></button>
+          <button class="tile" data-goto="calendar" type="button"><span class="ic">📅</span><span class="tt">التقويم الهجري</span><div class="ds">تاريخ اليوم وشبكة الشهر الهجري كاملة</div></button>
+          <button class="tile" data-goto="library" type="button"><span class="ic">📚</span><span class="tt">المكتبة الإسلامية</span><div class="ds">رياض الصالحين، الأربعون النووية، التفسير الميسر، الرحيق المختوم وغيرها — قراءة داخل التطبيق</div></button>
+          <button class="tile" data-goto="adhan" type="button"><span class="ic">🕌</span><span class="tt">الأذان والتنبيهات</span><div class="ds">اختر صوت المؤذن، وفعّل الأذان عند دخول الوقت والتنبيه قبله بدقائق</div></button>
         </div>
 
         <h2 class="sec-title"><span class="bar"></span>تلاوة سريعة</h2>
@@ -616,6 +660,7 @@
             <button class="btn gold" type="button" data-open-reciters>🎙️ معرض الشيوخ</button>
             <span class="muted">اضغط أي آية لسماعها ومتابعة التلاوة منها</span>
           </div>
+          <p class="riwaya-note" id="riwayaNote"></p>
           <div id="readerBody"></div>
           <div class="reader-nav">
             <button class="btn" id="prevSurah" type="button">السورة السابقة</button>
@@ -629,6 +674,12 @@
         <h2 class="sec-title"><span class="bar"></span>🎙️ القرّاء — اختر شيخك</h2>
         <div class="card" style="margin-bottom:14px">
           <p class="muted" style="margin:0">اضغط صورة أي شيخ أو اسمه: سيُضبط قارئًا لك فورًا ويفتح لك المصحف لتختار سورتك وتستمع بصوته. القارئ المختار حاليًا مميَّز بإطار ذهبي. الصور من ويكيميديا كومنز، ومن لا صورة موثّقة له يظهر بحرف اسمه الأول في ميدالية.</p>
+        </div>
+        <div class="seg" role="tablist" aria-label="تصفية القرّاء حسب الرواية">
+          <button type="button" data-riwaya-filter="all" class="on">كل الروايات</button>
+          <button type="button" data-riwaya-filter="hafs">حفص</button>
+          <button type="button" data-riwaya-filter="warsh">ورش</button>
+          <button type="button" data-riwaya-filter="qaloun">قالون</button>
         </div>
         <div class="rec-grid" id="reciterGrid"></div>
         <p style="margin-top:14px"><button class="btn" type="button" data-goto="quran" style="width:100%; justify-content:center">→ الذهاب إلى المصحف بالقارئ الحالي</button></p>
@@ -748,10 +799,120 @@
         <p class="muted center" style="margin-top:12px">المقاطع ملفات صوتية من أرشيف الإنترنت (archive.org)، وحقوقها محفوظة لأصحابها وناشريها.</p>
       </section>
 
+      <!-- ================= HIJRI CALENDAR (v1.12) ================= -->
+      <section class="view" id="view-calendar">
+        <h2 class="sec-title"><span class="bar"></span>📅 التقويم الهجري</h2>
+        <div class="card">
+          <div class="cal-head">
+            <button class="btn" type="button" id="calPrev">‹ الشهر السابق</button>
+            <div class="cal-title" id="calTitle">…</div>
+            <button class="btn" type="button" id="calNext">الشهر التالي ›</button>
+          </div>
+          <div class="cal-grid" id="calDow"></div>
+          <div class="cal-grid" id="calGrid"></div>
+          <p class="muted center" style="margin:12px 0 0">اليوم مظلَّل بالأخضر، والجمعة مظلَّلة بالذهبي. الرقم الصغير أسفل كل يوم هو مقابله الميلادي. التقويم بأم القرى كما يحسبه جهازك.</p>
+          <p class="center" style="margin:10px 0 0"><button class="btn gold" type="button" id="calTodayBtn">العودة إلى الشهر الحالي</button></p>
+        </div>
+      </section>
+
+      <!-- ================= WIRD & KHATMA (v1.12) ================= -->
+      <section class="view" id="view-wird">
+        <h2 class="sec-title"><span class="bar"></span>🌙 الورد والختمة</h2>
+        <div class="card">
+          <h3 style="margin-top:0">ورد اليوم</h3>
+          <div class="bar-wrap"><div class="bar-fill" id="wirdTodayBar" style="width:0%"></div></div>
+          <p class="center" style="margin:4px 0 0"><b id="wirdTodayTxt">٠ من ٠ صفحات</b></p>
+          <div class="wird-btns">
+            <button class="btn" type="button" data-wird-add="1">+ صفحة</button>
+            <button class="btn" type="button" data-wird-add="5">+ ٥</button>
+            <button class="btn" type="button" data-wird-add="10">+ ١٠</button>
+            <button class="btn" type="button" data-wird-add="-1">− صفحة</button>
+          </div>
+          <button class="btn primary" type="button" id="wirdDoneBtn" style="width:100%; justify-content:center; margin-top:10px">✓ أتممت ورد اليوم</button>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><div class="v" id="wirdStreak">٠</div><div class="k">🔥 سلسلة الأيام المتتالية</div></div>
+          <div class="stat"><div class="v" id="wirdTotal">٠</div><div class="k">مجموع الصفحات المقروءة</div></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">ختمتي الحالية</h3>
+          <div class="bar-wrap"><div class="bar-fill" id="khatmaBar" style="width:0%"></div></div>
+          <p class="center" style="margin:4px 0 0"><b id="khatmaTxt">٠ من ٦٠٤ صفحات</b></p>
+          <p class="muted center" id="khatmaDoneTxt" style="margin:6px 0 0"></p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">هدفي اليومي</h3>
+          <div class="stepper">
+            <button class="btn" type="button" id="goalMinus" aria-label="إنقاص الهدف">−</button>
+            <div class="val" id="goalVal">٥</div>
+            <button class="btn" type="button" id="goalPlus" aria-label="زيادة الهدف">+</button>
+          </div>
+          <p class="muted center" style="margin:8px 0 0">صفحة في اليوم — «أحب الأعمال إلى الله أدومها وإن قلّ». بياناتك محفوظة على جهازك فقط.</p>
+        </div>
+      </section>
+
+      <!-- ================= ISLAMIC LIBRARY (v1.12) ================= -->
+      <section class="view" id="view-library">
+        <h2 class="sec-title"><span class="bar"></span>📚 المكتبة الإسلامية</h2>
+        <div class="card" style="margin-bottom:14px">
+          <p class="muted" style="margin:0">نخبة من أمهات الكتب من أرشيف الإنترنت المفتوح (archive.org) — اضغط «قراءة» ليُفتح الكتاب داخل التطبيق، أو «PDF» لفتح الملف مباشرة. القراءة تحتاج اتصالًا بالإنترنت.</p>
+        </div>
+        <div id="bookList"></div>
+      </section>
+
+      <!-- ================= BOOK READER (v1.12) ================= -->
+      <section class="view" id="view-book">
+        <h2 class="sec-title"><span class="bar"></span><span id="bookTitle">كتاب</span></h2>
+        <button class="btn" type="button" data-goto="library" style="margin-bottom:12px">→ العودة إلى المكتبة</button>
+        <iframe class="book-frame" id="bookFrame" title="قارئ الكتب" src="about:blank" loading="lazy"></iframe>
+        <p class="muted center" style="margin-top:10px">إن لم يظهر الكتاب، فافتحه بزر «PDF» من صفحة المكتبة — بعض المتصفحات تمنع العرض المضمّن.</p>
+      </section>
+
+      <!-- ================= ADHAN & ALERTS (v1.12) ================= -->
+      <section class="view" id="view-adhan">
+        <h2 class="sec-title"><span class="bar"></span>🕌 الأذان والتنبيهات</h2>
+        <div class="card">
+          <h3 style="margin-top:0">صوت المؤذن</h3>
+          <p class="muted" style="margin-top:0">اختر صوت الأذان الذي يروق لك، واضغط ▶ لتجربته الآن. اختيارك محفوظ على جهازك.</p>
+          <div id="muezzinList"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">التنبيه قبل الصلاة</h3>
+          <div class="seg" id="leadSeg" role="tablist" aria-label="وقت التنبيه قبل الصلاة">
+            <button type="button" data-lead="0">بدون</button>
+            <button type="button" data-lead="5">٥ د</button>
+            <button type="button" data-lead="10">١٠ د</button>
+            <button type="button" data-lead="15">١٥ د</button>
+            <button type="button" data-lead="30">٣٠ د</button>
+          </div>
+          <label style="display:flex; align-items:center; gap:10px; font-weight:700">
+            <input type="checkbox" id="ontimeChk" style="width:20px; height:20px; accent-color:var(--brand)" />
+            تشغيل الأذان كاملًا عند دخول وقت الصلاة
+          </label>
+          <p class="muted" style="margin:10px 0 0">تُحتسب المواقيت من مواقيت أم القرى المعروضة في الرئيسية (حسب موقعك إن فعّلته).</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">إشعارات النظام</h3>
+          <p class="muted" style="margin-top:0" id="notifState">…</p>
+          <button class="btn primary" type="button" id="notifBtn" style="width:100%; justify-content:center">🔔 تفعيل إشعارات النظام</button>
+          <p class="muted" style="margin:10px 0 0"><b>بصراحة — حدود المنصات:</b> تعمل التنبيهات والأذان ما دام التطبيق مفتوحًا أمامك أو في الخلفية القريبة. على الآيفون لا تصل إشعارات الويب إلا من التطبيق المثبّت على الشاشة الرئيسية (iOS 16.4 فأحدث)، وإذا أُغلق التطبيق تمامًا أو أُقفل الجهاز فقد لا يصل التنبيه في موعده — هذه حدود أنظمة التشغيل لكل تطبيقات الويب، ولا يستطيع التطبيق تجاوزها. لأذان مضمون دائمًا، اجعل التطبيق مفتوحًا حول موعد الصلاة.</p>
+        </div>
+      </section>
+
       <footer>
         «خير رفيق» — مصحف كامل بالرسم العثماني وتلاوات صوتية.<br />
         نص المصحف والصوتيات من شبكة AlQuran Cloud وmp3quran، ومواقيت الصلاة من Aladhan، وحلقات السيرة الصوتية من مواقع أصحابها الرسمية وبودكاست السيرة النبوية، ومقاطع «أجمل المقاطع الصوتية» من أرشيف الإنترنت archive.org، وصور القرّاء من ويكيميديا كومنز. صدقة جارية — لا تنسونا من دعائكم.
       </footer>
+    </div>
+
+    <!-- Prayer alert banner (v1.12) -->
+    <div class="alert-banner" id="alertBanner" role="alert">
+      <div class="t" id="alertTitle"></div>
+      <div class="b" id="alertBody"></div>
+      <div class="row">
+        <button class="btn gold" type="button" id="alertStop" style="display:none">⏹ إيقاف الأذان</button>
+        <button class="btn" type="button" id="alertClose">إغلاق</button>
+      </div>
     </div>
 
     <!-- Audio player bar -->
@@ -804,7 +965,7 @@
     var $ = function(id){ return document.getElementById(id); };
 
     /* ============ Self-update: force-refresh when a newer version is published ============ */
-    var APP_VERSION = "1.11";
+    var APP_VERSION = "1.12";
     function checkForUpdate(){
       function applyRemoteVersion(j){
         var v = (j && j.v != null) ? String(j.v) : "";
@@ -820,7 +981,7 @@
           .then(applyRemoteVersion)
           .catch(function(){ if(fallback) fallback(); /* offline: stay silent */ });
       }
-      tryFetch("version.json", function(){ tryFetch("data:application/json;base64,eyJ2IjoiMS4xMSJ9", null); });
+      tryFetch("version.json", function(){ tryFetch("data:application/json;base64,eyJ2IjoiMS4xMiJ9", null); });
     }
     if(document.readyState === "loading"){
       document.addEventListener("DOMContentLoaded", checkForUpdate);
@@ -912,7 +1073,18 @@
       hazzabalushi: { name:"هزاع البلوشي",                  edition:null, br:0, full:"https://cdn.mp3quran.net/audio/hazza-balushi/r1/",
                       surahs:[1,6,8,12,13,14,15,17,18,19,20,21,22,25,29,30,31,32,34,35,36,37,38,39,40,41,42,43,44,45,46,47,49,50,51,52,53,54,55,56,57,61,63,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114] },
       refaat:       { name:"محمد رفعت",                     edition:null, br:0, full:"https://cdn.mp3quran.net/audio/muhammad-refaat/r1/",
-                      surahs:[1,10,11,12,17,18,19,20,48,54,55,56,69,72,73,75,76,77,78,79,81,82,83,85,86,87,88,89,96,98,100] }
+                      surahs:[1,10,11,12,17,18,19,20,48,54,55,56,69,72,73,75,76,77,78,79,81,82,83,85,86,87,88,89,96,98,100] },
+      /* ===== Riwaya reciters (v1.12) — servers verified against the mp3quran API catalogue ===== */
+      husarywarsh:    { name:"محمود خليل الحصري (ورش)",   riwaya:"warsh",  edition:null, br:0, full:"https://cdn.mp3quran.net/audio/mahmoud-husary/r3/" },
+      abdulbasitwarsh:{ name:"عبد الباسط عبد الصمد (ورش)", riwaya:"warsh",  edition:null, br:0, full:"https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r2/" },
+      dosariwarsh:    { name:"إبراهيم الدوسري (ورش)",      riwaya:"warsh",  edition:null, br:0, full:"https://cdn.mp3quran.net/audio/ibrahim-dosari/r1/" },
+      yassinwarsh:    { name:"ياسين الجزائري (ورش)",       riwaya:"warsh",  edition:null, br:0, full:"https://cdn.mp3quran.net/audio/yassen-jazairi/r1/" },
+      kazabriwarsh:   { name:"عمر القزابري (ورش)",         riwaya:"warsh",  edition:null, br:0, full:"https://cdn.mp3quran.net/audio/omar-kazabri/r1/" },
+      kouchiwarsh:    { name:"العيون الكوشي (ورش)",        riwaya:"warsh",  edition:null, br:0, full:"https://cdn.mp3quran.net/audio/laayoun-kouchi/r1/" },
+      husaryqaloun:   { name:"محمود خليل الحصري (قالون)",  riwaya:"qaloun", edition:null, br:0, full:"https://cdn.mp3quran.net/audio/mahmoud-husary/r5/" },
+      hudhaifyqaloun: { name:"علي الحذيفي (قالون)",        riwaya:"qaloun", edition:null, br:0, full:"https://cdn.mp3quran.net/audio/ali-hudhaifi/r2/" },
+      dokaliqaloun:   { name:"الدوكالي محمد العالم (قالون)", riwaya:"qaloun", edition:null, br:0, full:"https://cdn.mp3quran.net/audio/dokali-alim/r1/" },
+      tarabulsiqaloun:{ name:"أحمد الطرابلسي (قالون)",     riwaya:"qaloun", edition:null, br:0, full:"https://cdn.mp3quran.net/audio/ahmad-tarabulsi/r1/" },
     };
     var reciterKey = "alafasy";
 
@@ -1005,6 +1177,10 @@
       $("dailyAyah").textContent = a[0]; $("dailyAyahRef").textContent = a[1];
       $("dailyHadith").textContent = h[0]; $("dailyHadithRef").textContent = h[1];
       $("gregDate").textContent = now.toLocaleDateString("ar-SA-u-ca-gregory", { weekday:"long", day:"numeric", month:"long", year:"numeric" });
+      try {
+        var hTxt = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { weekday:"long", day:"numeric", month:"long", year:"numeric" }).format(now);
+        $("hijriDate").textContent = "🗓️ " + hTxt + " — اضغط للتقويم";
+      } catch(e) { /* the prayer API fills the chip instead */ }
     })();
     </script>
     <script>
@@ -1030,7 +1206,9 @@
       Object.keys(RECITERS).forEach(function(k){
         var r = RECITERS[k];
         var tag = "";
-        if (r.surahs) tag = " — " + toArDigits(r.surahs.length) + " سورة متاحة";
+        if (r.riwaya === "warsh") tag = " — رواية ورش";
+        else if (r.riwaya === "qaloun") tag = " — رواية قالون";
+        else if (r.surahs) tag = " — " + toArDigits(r.surahs.length) + " سورة متاحة";
         else if (!r.edition) tag = " — سورة كاملة";
         html += '<option value="' + k + '">' + r.name + tag + '</option>';
       });
@@ -1079,6 +1257,10 @@
       naina: "img/naina.jpg",
       hazzabalushi: "img/hazzabalushi.jpg",
       refaat: "img/refaat.jpg",
+      husarywarsh: "img/husary.jpg",
+      husaryqaloun: "img/husary.jpg",
+      abdulbasitwarsh: "img/abdulbasit.jpg",
+      hudhaifyqaloun: "img/hudhaify.jpg",
       ajamy: "img/ajamy.jpg",
       hanirifai: "img/hanirifai.jpg",
       basfar: "img/basfar.jpg",
@@ -1133,6 +1315,7 @@
       box.innerHTML = "";
       Object.keys(RECITERS).forEach(function(k){
         var r = RECITERS[k];
+        if (window.__riwayaFilter && window.__riwayaFilter !== "all" && (r.riwaya || "hafs") !== window.__riwayaFilter) return;
         var card = document.createElement("button");
         card.type = "button";
         card.className = "rec-card" + (k === reciterKey ? " sel" : "");
@@ -1152,10 +1335,11 @@
         var nm = document.createElement("span"); nm.className = "rec-name"; nm.textContent = r.name;
         card.appendChild(nm);
         var badge = document.createElement("span"); badge.className = "rec-badge";
+        var rwTag = r.riwaya === "warsh" ? "رواية ورش — " : (r.riwaya === "qaloun" ? "رواية قالون — " : "");
         if (k === reciterKey) badge.textContent = "✓ القارئ الحالي";
-        else if (r.surahs) badge.textContent = toArDigits(r.surahs.length) + " سورة متاحة";
-        else if (!r.edition) badge.textContent = "سورة كاملة";
-        else badge.textContent = "مصحف كامل";
+        else if (r.surahs) badge.textContent = rwTag + toArDigits(r.surahs.length) + " سورة متاحة";
+        else if (!r.edition) badge.textContent = rwTag + "سورة كاملة";
+        else badge.textContent = rwTag + "مصحف كامل";
         card.appendChild(badge);
         card.addEventListener("click", function(){ pickReciter(k); });
         box.appendChild(card);
@@ -1349,6 +1533,55 @@
       btn.textContent = avail ? "▶ استماع للسورة كاملة" : "✕ غير متاحة بصوت هذا القارئ";
       btn.style.opacity = avail ? "" : ".55";
     }
+    /* ===== Surah text by riwaya (v1.12) =====
+       Hafs: AlQuran Cloud quran-uthmani (as before).
+       Warsh: King Fahd Quran Complex text via the fawazahmed0 quran-api CDN
+       (edition ara-quranwarsh, sourced from qurancomplex.gov.sa; verse
+       numbering normalised to the standard count). Fetched once, cached.
+       Qaloun: no verified text source exists yet — the reader keeps the
+       Hafs text and says so plainly in the riwaya note. */
+    var warshCache = null, warshPromise = null;
+    function loadWarsh(){
+      if (warshCache) return Promise.resolve(warshCache);
+      if (!warshPromise){
+        warshPromise = fetch("https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-quranwarsh.min.json")
+          .then(function(r){ if(!r.ok) throw new Error("net"); return r.json(); })
+          .then(function(j){ warshCache = j.quran; return warshCache; })
+          .catch(function(e){ warshPromise = null; throw e; });
+      }
+      return warshPromise;
+    }
+    function loadSurahText(n){
+      var rw = (RECITERS[reciterKey] && RECITERS[reciterKey].riwaya) || "hafs";
+      updateRiwayaNote(rw);
+      if (rw === "warsh"){
+        return loadWarsh().then(function(all){
+          var off = 0;
+          for (var i = 0; i < n - 1; i++) off += SURAHS[i][1];
+          var ayahs = [];
+          for (var k = 0; k < all.length; k++){
+            if (all[k].chapter === n) ayahs.push({ number: off + all[k].verse, numberInSurah: all[k].verse, text: all[k].text });
+          }
+          if (!ayahs.length) throw new Error("empty");
+          return { data: { ayahs: ayahs } };
+        });
+      }
+      return fetch("https://api.alquran.cloud/v1/surah/" + n + "/quran-uthmani")
+        .then(function(r){ if(!r.ok) throw new Error("net"); return r.json(); });
+    }
+    function updateRiwayaNote(rw){
+      var el = $("riwayaNote"); if (!el) return;
+      if (rw === "warsh"){
+        el.style.display = "block";
+        el.textContent = "📜 النص والتلاوة برواية ورش عن نافع — نص مجمع الملك فهد لطباعة المصحف الشريف.";
+      } else if (rw === "qaloun"){
+        el.style.display = "block";
+        el.textContent = "📜 التلاوة الصوتية برواية قالون عن نافع. تنبيه: النص المعروض هنا برواية حفص — لم يتوفر بعد مصدر موثوق لنص رواية قالون، فلم نعرض نصًّا منسوبًا لقالون زورًا.";
+      } else {
+        el.style.display = "none";
+        el.textContent = "";
+      }
+    }
     function openSurah(n){
       currentSurah = n;
       updatePlayBtn();
@@ -1359,8 +1592,7 @@
       body.innerHTML = '<div class="card"><p class="loading">جارٍ تحميل سورة ' + SURAHS[n-1][0] + '…</p></div>';
       $("prevSurah").disabled = (n <= 1);
       $("nextSurah").disabled = (n >= 114);
-      fetch("https://api.alquran.cloud/v1/surah/" + n + "/quran-uthmani")
-        .then(function(r){ if(!r.ok) throw new Error("net"); return r.json(); })
+      loadSurahText(n)
         .then(function(j){
           var ayahs = j.data.ayahs;
           currentAyahs = ayahs.map(function(a){ return { global:a.number, num:a.numberInSurah, text:a.text }; });
@@ -1546,7 +1778,7 @@
           startCountdown();
         })
         .catch(function(){
-          $("hijriDate").textContent = "تعذّر تحميل مواقيت الصلاة";
+          if ($("hijriDate").textContent.indexOf("جارٍ") !== -1) $("hijriDate").textContent = "تعذّر تحميل مواقيت الصلاة";
           $("prayerGrid").innerHTML = '<p class="muted center" style="grid-column:1/-1">تحقق من اتصال الإنترنت لعرض مواقيت الصلاة.</p>';
         });
     }
@@ -2335,6 +2567,323 @@
         var b = $("installBanner"); if (b) b.classList.remove("show");
       });
     })();
+    </script>
+    <script>
+    "use strict";
+    /* ================================================================
+       v1.12 — Hijri calendar • Wird & khatma • Library • Adhan & alerts
+       ================================================================ */
+    function dayKey(d){
+      return d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2);
+    }
+    function lsGet(k, def){ try { var v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch(e){ return def; } }
+    function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+
+    /* ---------------- Hijri calendar (Intl, Umm al-Qura) ---------------- */
+    var HIJRI_MONTHS = ["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+    var hfmt = null;
+    try { hfmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { day:"numeric", month:"numeric", year:"numeric" }); }
+    catch(e){ try { hfmt = new Intl.DateTimeFormat("en-u-ca-islamic", { day:"numeric", month:"numeric", year:"numeric" }); } catch(e2){} }
+    function hijriParts(date){
+      if (!hfmt) return null;
+      var p = {};
+      hfmt.formatToParts(date).forEach(function(x){ p[x.type] = x.value; });
+      return { d: parseInt(p.day,10), m: parseInt(p.month,10), y: parseInt(p.year,10) };
+    }
+    var calCursor = new Date(); /* any Gregorian date inside the displayed Hijri month */
+    function renderCal(){
+      var grid = $("calGrid"), title = $("calTitle");
+      if (!grid || !hfmt) return;
+      var hp = hijriParts(calCursor); if (!hp) return;
+      var first = new Date(calCursor.getFullYear(), calCursor.getMonth(), calCursor.getDate() - (hp.d - 1));
+      var todayK = dayKey(new Date());
+      var dowNames = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+      var dow = $("calDow"); dow.innerHTML = "";
+      dowNames.forEach(function(n){ var d = document.createElement("div"); d.className = "cal-dow"; d.textContent = n; dow.appendChild(d); });
+      title.textContent = HIJRI_MONTHS[hp.m - 1] + " " + toArDigits(hp.y) + "هـ";
+      grid.innerHTML = "";
+      var lead = first.getDay();
+      for (var i = 0; i < lead; i++){ var e = document.createElement("div"); e.className = "cal-cell cal-empty"; grid.appendChild(e); }
+      var cur = new Date(first);
+      for (var guard = 0; guard < 31; guard++){
+        var pp = hijriParts(cur);
+        if (!pp || pp.m !== hp.m) break;
+        var cell = document.createElement("div");
+        cell.className = "cal-cell" + (dayKey(cur) === todayK ? " today" : "") + (cur.getDay() === 5 ? " friday" : "");
+        cell.innerHTML = toArDigits(pp.d) + '<span class="gday">' + toArDigits(cur.getDate()) + "/" + toArDigits(cur.getMonth() + 1) + "</span>";
+        grid.appendChild(cell);
+        cur.setDate(cur.getDate() + 1);
+      }
+    }
+    function calShift(dir){
+      var hp = hijriParts(calCursor); if (!hp) return;
+      var first = new Date(calCursor.getFullYear(), calCursor.getMonth(), calCursor.getDate() - (hp.d - 1));
+      first.setDate(first.getDate() + dir * 30);
+      var np = hijriParts(first); if (!np) return;
+      calCursor = new Date(first.getFullYear(), first.getMonth(), first.getDate() - (np.d - 1) + 14);
+      renderCal();
+    }
+    if ($("calPrev")) $("calPrev").addEventListener("click", function(){ calShift(-1); });
+    if ($("calNext")) $("calNext").addEventListener("click", function(){ calShift(1); });
+    if ($("calTodayBtn")) $("calTodayBtn").addEventListener("click", function(){ calCursor = new Date(); renderCal(); });
+    renderCal();
+
+    /* ---------------- Wird & khatma tracker ---------------- */
+    var KHATMA_PAGES = 604;
+    var wird = lsGet("kr_wird_v1", null);
+    if (!wird || typeof wird !== "object") wird = { goal: 5, log: {} };
+    if (!wird.log) wird.log = {};
+    if (!wird.goal || wird.goal < 1) wird.goal = 5;
+    function wirdSave(){ lsSet("kr_wird_v1", wird); }
+    function wirdTotal(){ var t = 0; Object.keys(wird.log).forEach(function(k){ t += (wird.log[k] || 0); }); return t; }
+    function wirdStreak(){
+      var streak = 0, d = new Date();
+      if ((wird.log[dayKey(d)] || 0) < wird.goal) d.setDate(d.getDate() - 1);
+      while ((wird.log[dayKey(d)] || 0) >= wird.goal){ streak++; d.setDate(d.getDate() - 1); }
+      return streak;
+    }
+    function renderWird(){
+      var tk = dayKey(new Date());
+      var today = wird.log[tk] || 0;
+      $("wirdTodayTxt").textContent = toArDigits(today) + " من " + toArDigits(wird.goal) + " صفحات";
+      $("wirdTodayBar").style.width = Math.min(100, today / wird.goal * 100) + "%";
+      $("wirdDoneBtn").textContent = today >= wird.goal ? "✓ أتممت ورد اليوم — تقبل الله" : "✓ أتممت ورد اليوم";
+      $("wirdStreak").textContent = toArDigits(wirdStreak());
+      var total = wirdTotal();
+      $("wirdTotal").textContent = toArDigits(total);
+      var done = Math.floor(total / KHATMA_PAGES), cur = total - done * KHATMA_PAGES;
+      var pct = total > 0 && cur === 0 ? 100 : Math.round(cur / KHATMA_PAGES * 1000) / 10;
+      $("khatmaBar").style.width = pct + "%";
+      $("khatmaTxt").textContent = toArDigits(cur === 0 && total > 0 ? KHATMA_PAGES : cur) + " من " + toArDigits(KHATMA_PAGES) + " صفحة — " + toArDigits(String(pct).replace(".", "٫")) + "٪";
+      $("khatmaDoneTxt").textContent = done > 0 ? ("🏆 أتممت " + toArDigits(done) + (done === 1 ? " ختمة كاملة" : " ختمات كاملة") + " — بارك الله فيك") : "";
+      $("goalVal").textContent = toArDigits(wird.goal);
+    }
+    document.querySelectorAll("[data-wird-add]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var tk = dayKey(new Date());
+        var v = (wird.log[tk] || 0) + parseInt(b.getAttribute("data-wird-add"), 10);
+        wird.log[tk] = Math.max(0, v);
+        wirdSave(); renderWird();
+        if (wird.log[tk] >= wird.goal) toast("تقبل الله — أتممت ورد اليوم 🌙");
+      });
+    });
+    if ($("wirdDoneBtn")) $("wirdDoneBtn").addEventListener("click", function(){
+      var tk = dayKey(new Date());
+      if ((wird.log[tk] || 0) < wird.goal){ wird.log[tk] = wird.goal; wirdSave(); }
+      renderWird(); toast("تقبل الله منك 🌙");
+    });
+    if ($("goalPlus")) $("goalPlus").addEventListener("click", function(){ wird.goal = Math.min(100, wird.goal + 1); wirdSave(); renderWird(); });
+    if ($("goalMinus")) $("goalMinus").addEventListener("click", function(){ wird.goal = Math.max(1, wird.goal - 1); wirdSave(); renderWird(); });
+    document.querySelectorAll('[data-goto="wird"]').forEach(function(b){ b.addEventListener("click", renderWird); });
+    renderWird();
+
+    /* ---------------- Islamic library (archive.org, open items) ---------------- */
+    var BOOKS = [
+      { t:"رياض الصالحين", a:"الإمام يحيى بن شرف النووي", ic:"🌿",
+        d:"أحاديث جامعة في الإخلاص والتقوى والأخلاق والآداب — من أشهر كتب التزكية والحديث.",
+        id:"rsnawwy", pdf:"https://archive.org/download/rsnawwy/rs.pdf" },
+      { t:"الأربعون النووية", a:"الإمام النووي — مع زيادات الحافظ ابن رجب الحنبلي", ic:"📜",
+        d:"اثنان وأربعون حديثًا جامعة لقواعد الدين وأصوله، متنٌ يحفظه طلاب العلم في كل مكان.",
+        id:"zad063", pdf:"https://archive.org/download/zad063/zad063.pdf" },
+      { t:"حصن المسلم", a:"سعيد بن علي بن وهف القحطاني", ic:"🛡️",
+        d:"أذكار الكتاب والسنة لكل موقف في يوم المسلم وليلته — رفيقك اليومي بعد قسم الأذكار.",
+        id:"HisnulMuslim_20190515", pdf:"https://archive.org/download/HisnulMuslim_20190515/Hisnul%20Muslim%20%20%D8%AD%D8%B5%D9%86%20%D8%A7%D9%84%D9%85%D8%B3%D9%84%D9%85.pdf" },
+      { t:"التفسير الميسر", a:"نخبة من العلماء — مجمع الملك فهد لطباعة المصحف الشريف", ic:"🔍",
+        d:"تفسير موجز واضح العبارة لمعاني آيات القرآن الكريم كاملة، مناسب للقراءة اليومية والتدبر.",
+        id:"tafsir_muyassar", pdf:"https://archive.org/download/tafsir_muyassar/tafsir_muyassar.pdf" },
+      { t:"الرحيق المختوم", a:"صفي الرحمن المباركفوري", ic:"🌙",
+        d:"بحث وافٍ في السيرة النبوية، حائز على الجائزة الأولى لرابطة العالم الإسلامي.",
+        id:"sealed_nectar", pdf:"https://archive.org/download/sealed_nectar/sealed_nectar.pdf" },
+      { t:"السيرة النبوية — سيرة ابن هشام", a:"عبد الملك بن هشام", ic:"🕌",
+        d:"أصل كتب السيرة وأشهرها، في أربعة أجزاء — والرابط هنا للجزء الأول، وبقية الأجزاء داخل قارئ الكتاب.",
+        id:"mr_104", pdf:"https://archive.org/download/mr_104/%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84.pdf", pdfLabel:"فتح الجزء الأول PDF" }
+    ];
+    (function renderBooks(){
+      var box = $("bookList"); if (!box) return;
+      BOOKS.forEach(function(b){
+        var card = document.createElement("div"); card.className = "card"; card.style.marginBottom = "12px";
+        var row = document.createElement("div"); row.className = "book-row";
+        var ic = document.createElement("div"); ic.className = "book-ic"; ic.textContent = b.ic;
+        var grow = document.createElement("div"); grow.style.flex = "1";
+        var h = document.createElement("h3"); h.textContent = b.t;
+        var au = document.createElement("p"); au.className = "auth"; au.textContent = b.a;
+        var de = document.createElement("p"); de.className = "muted"; de.style.margin = "0"; de.textContent = b.d;
+        grow.appendChild(h); grow.appendChild(au); grow.appendChild(de);
+        row.appendChild(ic); row.appendChild(grow);
+        card.appendChild(row);
+        var btns = document.createElement("div"); btns.className = "wird-btns";
+        var read = document.createElement("button"); read.className = "btn primary"; read.type = "button"; read.textContent = "📖 قراءة داخل التطبيق";
+        read.addEventListener("click", function(){
+          $("bookTitle").textContent = "📚 " + b.t;
+          $("bookFrame").src = "https://archive.org/embed/" + b.id;
+          go("book");
+        });
+        var pdf = document.createElement("a"); pdf.className = "btn gold"; pdf.textContent = "⬇️ " + (b.pdfLabel || "فتح ملف PDF");
+        pdf.href = b.pdf; pdf.target = "_blank"; pdf.rel = "noopener"; pdf.style.textDecoration = "none";
+        btns.appendChild(read); btns.appendChild(pdf);
+        card.appendChild(btns);
+        box.appendChild(card);
+      });
+    })();
+
+    /* ---------------- Adhan voices & prayer alerts ---------------- */
+    var MUEZZINS = [
+      { k:"alafasy",    n:"مشاري راشد العفاسي",                 u:"https://archive.org/download/Adhans/affassy.mp3" },
+      { k:"makkah",     n:"أذان مكة المكرمة — الشيخ علي مُلا (أذان الفجر من الحرم)", u:"https://archive.org/download/MakkahFajrAdhan6913SheikhAliMullah/Makkah%20Fajr%20Adhan%206-9-13%20Sheikh%20Ali%20Mullah.mp3" },
+      { k:"madinah",    n:"أذان المدينة المنورة — المؤذن بخاري", u:"https://archive.org/download/Adhans/bokhari.mp3" },
+      { k:"dosari",     n:"ياسر الدوسري",                        u:"https://archive.org/download/Adhans/dousri.mp3" },
+      { k:"qatami",     n:"ناصر القطامي",                        u:"https://archive.org/download/Adhans/ktami.mp3" },
+      { k:"kazabri",    n:"عمر القزابري",                        u:"https://archive.org/download/Adhans/kazabri.mp3" },
+      { k:"naqshbandi", n:"الأذان المصري — الشيخ سيد النقشبندي",  u:"https://archive.org/download/Sama3almelouk_yahoo_20160525/%D8%A7%D9%84%D8%A7%D8%B0%D8%A7%D9%86.MP3" },
+      { k:"hijazi",     n:"أذان على الطريقة الحجازية",            u:"https://archive.org/download/Adhans/Hejaz2010.mp3" },
+      { k:"maghribi",   n:"أذان على الطريقة المغربية",           u:"https://archive.org/download/Adhans/Adhan_maghribi_1.mp3" }
+    ];
+    var adhanKey = lsGet("kr_adhan", "alafasy");
+    var leadMin = lsGet("kr_lead", 10);
+    var ontimeOn = lsGet("kr_ontime", true);
+    var adhanAudio = new Audio(); adhanAudio.preload = "none";
+    var testAudio = new Audio(); testAudio.preload = "none";
+    function muezzin(){ for (var i = 0; i < MUEZZINS.length; i++) if (MUEZZINS[i].k === adhanKey) return MUEZZINS[i]; return MUEZZINS[0]; }
+    (function renderMuezzins(){
+      var box = $("muezzinList"); if (!box) return;
+      MUEZZINS.forEach(function(m){
+        var row = document.createElement("div"); row.className = "mz-row";
+        var radio = document.createElement("input"); radio.type = "radio"; radio.name = "mz"; radio.value = m.k;
+        radio.checked = (m.k === adhanKey);
+        radio.addEventListener("change", function(){ adhanKey = m.k; lsSet("kr_adhan", adhanKey); toast("المؤذن: " + m.n); });
+        var grow = document.createElement("div"); grow.className = "grow";
+        var nm = document.createElement("div"); nm.className = "nm"; nm.textContent = m.n;
+        grow.appendChild(nm);
+        var play = document.createElement("button"); play.className = "btn gold"; play.type = "button"; play.textContent = "▶ تجربة";
+        play.addEventListener("click", function(){
+          if (!testAudio.paused && testAudio.src === m.u){ testAudio.pause(); play.textContent = "▶ تجربة"; return; }
+          testAudio.src = m.u;
+          testAudio.play().then(function(){ play.textContent = "⏸ إيقاف"; }).catch(function(){ toast("تعذّر تشغيل الصوت — تحقق من الاتصال"); });
+          testAudio.onended = function(){ play.textContent = "▶ تجربة"; };
+        });
+        row.appendChild(radio); row.appendChild(grow); row.appendChild(play);
+        box.appendChild(row);
+      });
+    })();
+    document.querySelectorAll("#leadSeg [data-lead]").forEach(function(b){
+      if (parseInt(b.getAttribute("data-lead"), 10) === leadMin) { document.querySelectorAll("#leadSeg [data-lead]").forEach(function(x){ x.classList.remove("on"); }); b.classList.add("on"); }
+      b.addEventListener("click", function(){
+        leadMin = parseInt(b.getAttribute("data-lead"), 10);
+        lsSet("kr_lead", leadMin);
+        document.querySelectorAll("#leadSeg [data-lead]").forEach(function(x){ x.classList.toggle("on", x === b); });
+        toast(leadMin > 0 ? ("سننبّهك قبل الصلاة بـ" + toArDigits(leadMin) + " دقيقة") : "أُلغي التنبيه القبلي");
+      });
+    });
+    if ($("ontimeChk")){
+      $("ontimeChk").checked = !!ontimeOn;
+      $("ontimeChk").addEventListener("change", function(){ ontimeOn = this.checked; lsSet("kr_ontime", ontimeOn); });
+    }
+    function notifStateRender(){
+      var el = $("notifState"); if (!el) return;
+      if (!("Notification" in window)){
+        el.textContent = "هذا المتصفح لا يدعم إشعارات الويب هنا — ستعمل التنبيهات داخل التطبيق (شريط تنبيه + صوت) ما دام مفتوحًا. على الآيفون: ثبّت التطبيق على الشاشة الرئيسية أولًا (iOS 16.4 فأحدث).";
+        return;
+      }
+      var p = Notification.permission;
+      el.textContent = p === "granted" ? "✓ إشعارات النظام مفعّلة — ستصلك التنبيهات أيضًا خارج واجهة التطبيق متى سمح النظام."
+        : p === "denied" ? "✗ الإشعارات محظورة من إعدادات المتصفح/الجهاز — فعّلها من هناك إن أردتها. تنبيهات داخل التطبيق ما زالت تعمل."
+        : "إشعارات النظام غير مفعّلة بعد — فعّلها ليصلك التنبيه حتى لو كنت في تطبيق آخر (حسب ما يسمح به نظام جهازك).";
+    }
+    notifStateRender();
+    if ($("notifBtn")) $("notifBtn").addEventListener("click", function(){
+      if (!("Notification" in window)){ toast("الإشعارات غير مدعومة في هذا المتصفح"); return; }
+      Notification.requestPermission().then(function(){ notifStateRender(); toast("حالة الإشعارات: " + Notification.permission); });
+    });
+    function notify(title, body){
+      try {
+        if (("Notification" in window) && Notification.permission === "granted") new Notification(title, { body: body, icon: undefined });
+      } catch(e){}
+    }
+    var bannerTimer = null;
+    function showBanner(title, body, withStop){
+      $("alertTitle").textContent = title;
+      $("alertBody").textContent = body;
+      $("alertStop").style.display = withStop ? "" : "none";
+      $("alertStop").textContent = "⏹ إيقاف الأذان";
+      $("alertBanner").classList.add("show");
+      if (bannerTimer) clearTimeout(bannerTimer);
+      bannerTimer = setTimeout(hideBanner, 120000);
+    }
+    function hideBanner(){ $("alertBanner").classList.remove("show"); if (bannerTimer) clearTimeout(bannerTimer); }
+    if ($("alertClose")) $("alertClose").addEventListener("click", hideBanner);
+    if ($("alertStop")) $("alertStop").addEventListener("click", function(){
+      if (adhanAudio.paused){ playAdhanAudio(); }
+      else { adhanAudio.pause(); adhanAudio.currentTime = 0; hideBanner(); }
+    });
+    function playAdhanAudio(){
+      var m = muezzin();
+      adhanAudio.src = m.u;
+      adhanAudio.play().then(function(){
+        $("alertStop").textContent = "⏹ إيقاف الأذان";
+      }).catch(function(){
+        /* Autoplay blocked (no prior tap): turn the banner button into a play button */
+        $("alertStop").style.display = "";
+        $("alertStop").textContent = "▶ تشغيل الأذان";
+      });
+    }
+    function fireAlert(kind, p, minsLeft){
+      var m = muezzin();
+      if (kind === "pre"){
+        var left = Math.max(1, minsLeft || leadMin);
+        showBanner("⏰ اقتربت صلاة " + p.name, "بقي " + toArDigits(left) + " دقيقة على أذان " + p.name + " (" + fmt12(p.time) + ") — استعد للصلاة.", false);
+        notify("اقتربت صلاة " + p.name, "بقي " + left + " دقيقة على الأذان");
+        toast("⏰ بقي " + toArDigits(left) + " دقيقة على صلاة " + p.name);
+      } else {
+        showBanner("🕌 حان الآن وقت صلاة " + p.name, "الأذان بصوت: " + m.n, true);
+        notify("حان وقت صلاة " + p.name, "الأذان بصوت " + m.n);
+        if (ontimeOn) playAdhanAudio();
+      }
+    }
+    function prayerDateToday(p, addDays){
+      var parts = p.time.split(":");
+      var now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate() + (addDays || 0), parseInt(parts[0],10), parseInt(parts[1],10), 0);
+    }
+    function alertTick(){
+      if (typeof prayerTimes === "undefined" || !prayerTimes) return;
+      var now = new Date();
+      var tk = dayKey(now);
+      var fired = lsGet("kr_fired_v1", null);
+      if (!fired || fired.day !== tk) fired = { day: tk, keys: [] };
+      var changed = false;
+      prayerTimes.forEach(function(p){
+        if (p.key === "Sunrise") return;
+        [0, 1].forEach(function(add){
+          if (add === 1 && p.key !== "Fajr") return;
+          var at = prayerDateToday(p, add);
+          var evDay = dayKey(at);
+          if (leadMin > 0){
+            var preAt = new Date(at.getTime() - leadMin * 60000);
+            var fk = evDay + ":" + p.key + ":pre";
+            if (now >= preAt && now < at && fired.keys.indexOf(fk) === -1){
+              fired.keys.push(fk); changed = true; fireAlert("pre", p, Math.round((at - now) / 60000));
+            }
+          }
+          var ok = evDay + ":" + p.key + ":on";
+          if (now >= at && now < new Date(at.getTime() + 180000) && fired.keys.indexOf(ok) === -1){
+            fired.keys.push(ok); changed = true; if (evDay === tk) fireAlert("on", p);
+          }
+        });
+      });
+      if (changed) lsSet("kr_fired_v1", fired);
+    }
+    setInterval(alertTick, 15000);
+    setTimeout(alertTick, 4000);
+
+    /* ---------------- Riwaya filter (reciters gallery) ---------------- */
+    window.__riwayaFilter = "all";
+    document.querySelectorAll("[data-riwaya-filter]").forEach(function(b){
+      b.addEventListener("click", function(){
+        window.__riwayaFilter = b.getAttribute("data-riwaya-filter");
+        document.querySelectorAll("[data-riwaya-filter]").forEach(function(x){ x.classList.toggle("on", x === b); });
+        if (typeof renderReciters === "function") renderReciters();
+      });
+    });
     </script>
   </body>
 </html>
