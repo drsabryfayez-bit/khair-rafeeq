@@ -802,7 +802,7 @@
     var $ = function(id){ return document.getElementById(id); };
 
     /* ============ Self-update: force-refresh when a newer version is published ============ */
-    var APP_VERSION = "1.9";
+    var APP_VERSION = "1.10";
     function checkForUpdate(){
       function applyRemoteVersion(j){
         var v = (j && j.v != null) ? String(j.v) : "";
@@ -818,7 +818,7 @@
           .then(applyRemoteVersion)
           .catch(function(){ if(fallback) fallback(); /* offline: stay silent */ });
       }
-      tryFetch("version.json", function(){ tryFetch("data:application/json;base64,eyJ2IjoiMS45In0=", null); });
+      tryFetch("version.json", function(){ tryFetch("data:application/json;base64,eyJ2IjoiMS4xMCJ9", null); });
     }
     if(document.readyState === "loading"){
       document.addEventListener("DOMContentLoaded", checkForUpdate);
@@ -2169,7 +2169,8 @@
       { s:"رعد محمد الكردي", t:"سورة يس كاملة", u:"https://archive.org/download/Raad-Al_Kurdi/036.mp3" },
       { s:"إسلام صبحي", t:"من أجمل تلاوات إسلام صبحي — من سورة البقرة", u:"https://archive.org/download/islam-sobhi-___2023__mp3/027.%20Best%20Recitation%20by%20Islam%20Sobhy%20%20%D8%A7%D8%AC%D9%85%D9%84%20%D8%AA%D9%84%D8%A7%D9%88%D8%A7%D8%AA%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%20%D8%B5%D8%A8%D8%AD%D9%8A%20%D9%85%D9%86%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A8%D9%82%D8%B1%D8%A9%20%20-%20%D8%B5%D9%88%D8%AA%D9%8A%20%20%20mp3%20.mp3" },
       { s:"إسلام صبحي", t:"سورة طه", u:"https://archive.org/download/islam-sobhi-___2023__mp3/035.%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%B7%D9%87%20%D8%A7%D8%B3%D9%84%D8%A7%D9%85%20%D8%B5%D8%A8%D8%AD%D9%8A%20%20%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%AA%D8%AD%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B9%D9%82%D9%88%D9%84%20%D9%88%D8%A7%D9%84%D9%82%D9%84%D9%88%D8%A8%20%20-%20%D8%B5%D9%88%D8%AA%D9%8A%20%20%20mp3%20.mp3" },
-      { s:"السيد سعيد", t:"سورة يوسف كاملة", u:"https://archive.org/download/aamaraaaaaaaaaaaaaaaaaaa/%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%20%D8%B3%D8%B9%D9%8A%D8%AF%20%20-%20%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%8A%D9%88%D8%B3%D9%81%20%20AlShaikh%20ElSayed%20Sa3ed%20-%20%20Youssif.mp3" }
+      { s:"السيد سعيد", t:"سورة يوسف كاملة", u:"https://archive.org/download/aamaraaaaaaaaaaaaaaaaaaa/%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%20%D8%B3%D8%B9%D9%8A%D8%AF%20%20-%20%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%8A%D9%88%D8%B3%D9%81%20%20AlShaikh%20ElSayed%20Sa3ed%20-%20%20Youssif.mp3" },
+      { s:"أحمد نعينع", t:"التلاوة التي هزت إيران — سورة مريم", u:"https://archive.org/download/DrAhmedNuaina/Dr%20Ahmed%20Nuaina%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A8%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%86%D8%B9%D9%8A%D9%86%D8%B9%20%D9%85%D8%B1%D9%8A%D9%85%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%86%D9%80%D9%80%D8%A7%D8%AF%D8%B1%20%D9%85%D9%86%20%D8%A5%D9%8A%D8%B1%D8%A7%D9%86.mp3" }
     ];
     function markClipPlaying(){
       document.querySelectorAll(".clip-card").forEach(function(c){
