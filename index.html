@@ -962,6 +962,7 @@
           <button class="tile tilawa-tile" data-goto="tilawa" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><img loading="lazy" src="assets/tilawa-logo.jpg" alt="دولة التلاوة" style="width:100%; height:158px; object-fit:cover; object-position:center 38%; display:block"><span style="display:block; padding:10px 14px 12px"><span class="tt">دولة التلاوة</span><div class="ds">حلقات برنامج «دولة التلاوة» كاملة — الموسم الأول والموسم الثاني، وتُضاف الحلقات الجديدة تلقائيًا</div></span></button>
           <button class="tile" data-goto="clips" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><img loading="lazy" src="assets/clips-logo.jpg" alt="أجمل المقاطع الصوتية" style="width:100%; height:158px; object-fit:cover; object-position:center; display:block"><span style="display:block; padding:10px 14px 12px"><span class="tt">أجمل المقاطع الصوتية</span><div class="ds">أشهر التلاوات المسموعة على الميديا — الشحات أنور والليثي وعبد الباسط والمنشاوي وغيرهم</div></span></button>
           <button class="tile" data-goto="programs" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><span style="display:block; height:120px; background:linear-gradient(135deg,#0b3d2e,#0e5a41 55%,#0b3d2e); position:relative"><span style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:44px">📺</span><span style="position:absolute; bottom:8px; right:14px; color:#e9c767; font-weight:900; font-size:20px">برامج إسلامية</span></span><span style="display:block; padding:10px 14px 12px"><span class="tt">برامج إسلامية</span><div class="ds">مسافر مع القرآن • خواطر الشعراوي • قصص الأنبياء • نور • قدوة وغيرها — الحلقات تُشاهد هنا داخل التطبيق</div></span></button>
+          <button class="tile" data-goto="nasheed" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><span style="display:block; height:120px; background:linear-gradient(135deg,#0b3d2e,#8a6d1f 55%,#0b3d2e); position:relative"><span style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:44px">🎵</span><span style="position:absolute; bottom:8px; right:14px; color:#e9c767; font-weight:900; font-size:20px">الأناشيد والابتهالات</span></span><span style="display:block; padding:10px 14px 12px"><span class="tt">الأناشيد والابتهالات</span><div class="ds">ماهر زين • العفاسي • سامي يوسف • النقشبندي • طوبار • بوخاطر وغيرهم — وقسم خاص «بدون موسيقى» بأصوات ودف فقط</div></span></button>
           <button class="tile" data-goto="sahaba" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><span style="display:block; height:120px; background:#0b3d2e url('assets/sahaba/abubakr.jpg') center 30%/cover no-repeat; position:relative"><span style="position:absolute; inset:0; background:linear-gradient(to top, rgba(4,30,20,.55), rgba(4,30,20,0) 55%)"></span><span style="position:absolute; bottom:8px; right:14px; color:#e9c767; font-weight:900; font-size:20px">قصص الصحابة</span></span><span style="display:block; padding:10px 14px 12px"><span class="tt">قصص الصحابة</span><div class="ds">حكايات صوتية من سِيَر أصحاب النبي ﷺ — الخلفاء الراشدون • العشرة المبشرون بالجنة • الصحابيات • نزهة الأحباب</div></span></button>
           <button class="tile" data-goto="live" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><span style="display:block; height:120px; background:linear-gradient(135deg,#3d0b0b,#7a1420 55%,#0b3d2e); position:relative"><span style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:44px">📡</span><span style="position:absolute; bottom:8px; right:14px; color:#ffd9d9; font-weight:900; font-size:20px">البث المباشر</span><span style="position:absolute; top:10px; left:12px; background:#c0272d; color:#fff; font-size:11px; font-weight:800; border-radius:999px; padding:3px 10px">● مباشر</span></span><span style="display:block; padding:10px 14px 12px"><span class="tt">البث المباشر</span><div class="ds">الحرم المكي • المسجد النبوي • دولة التلاوة على قناة الحياة • إذاعات القرآن الكريم — مباشرة من داخل التطبيق</div></span></button>
         </div>
@@ -1041,6 +1042,11 @@
         <div id="surahListBox">
           <h2 class="sec-title"><span class="bar"></span>المصحف الشريف — ١١٤ سورة</h2>
           <button class="btn gold" type="button" data-open-reciters style="width:100%; justify-content:center; margin:0 0 12px">🎙️ القارئ الحالي: <span id="curReciterName">مشاري راشد العفاسي</span> — اضغط لتغييره من معرض الشيوخ بالصور</button>
+          <div class="card" id="reciterBioCard" style="display:none; margin:0 0 12px; padding:10px 14px">
+            <div style="font-weight:800" id="reciterBioName"></div>
+            <div class="muted" id="reciterBioMeta" style="font-size:12.5px"></div>
+            <p style="margin:6px 0 0; font-size:14px; line-height:1.8" id="reciterBioText"></p>
+          </div>
           <button class="btn" type="button" data-goto="mushaf" style="width:100%; justify-content:center; margin:0 0 12px">📖 قراءة بالصفحات — مصحف المدينة (٦٠٤ صفحة)</button>
           <div class="toolbar">
             <input type="search" id="surahSearch" placeholder="ابحث باسم السورة أو رقمها…" aria-label="بحث في السور" />
@@ -1364,6 +1370,18 @@
         <p class="muted" id="progBy" style="margin:0 0 10px"></p>
         <div id="progSeasons" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px"></div>
         <div id="progEps"></div>
+      </section>
+
+
+      <!-- ================= NASHEED & IBTIHALAT (v3.27) ================= -->
+      <section class="view" id="view-nasheed">
+        <h2 class="sec-title"><span class="bar"></span>🎵 الأناشيد والابتهالات</h2>
+        <div class="card" style="margin-bottom:14px">
+          <p class="muted" style="margin:0">أناشيد وابتهالات وتواشيح من القنوات الرسمية لأصحابها على يوتيوب، تُشغَّل هنا داخل التطبيق. وقسم خاص «بدون موسيقى» بأصوات ودف فقط، وقلب ❤️ لحفظ مفضلتك.</p>
+        </div>
+        <div id="nasheedChips" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px"></div>
+        <div id="nasheedList"><p class="muted center">جارٍ التحميل…</p></div>
+        <p class="muted center" style="margin-top:12px">المقاطع من القنوات الرسمية على يوتيوب، وحقوقها محفوظة لأصحابها وناشريها.</p>
       </section>
 
 
@@ -2112,7 +2130,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.26";
+    var APP_VERSION = "3.27";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest/download/Khair-Rafeeq.apk";
     function versionIsNewer(remote, local){
@@ -2536,6 +2554,13 @@
         }
         var nm = document.createElement("span"); nm.className = "rec-name"; nm.textContent = r.name;
         card.appendChild(nm);
+        var rmeta = (window.__REC_META || {})[k];
+        if (rmeta && rmeta.country){
+          var ml = document.createElement("span");
+          ml.style.cssText = "display:block; font-size:11.5px; opacity:.72; margin-top:1px";
+          ml.textContent = rmeta.country + (rmeta.style ? " · " + rmeta.style : "");
+          card.appendChild(ml);
+        }
         var badge = document.createElement("span"); badge.className = "rec-badge";
         if (k === reciterKey) badge.textContent = "✓ القارئ الحالي";
         else if (r.surahs) badge.textContent = toArDigits(r.surahs.length) + " سورة متاحة";
@@ -6315,19 +6340,77 @@ var LIVE_BUNDLED = {
       "fallback": "tilawa"
     }
   ],
-  "radios": [
-    {
-      "name": "إذاعة القرآن الكريم — السعودية",
-      "url": "https://stream.radiojar.com/0tpy1h0kxtzuv"
-    },
-    {
-      "name": "إذاعة القرآن الكريم — القاهرة",
-      "url": "https://stream.radiojar.com/8s5u5tpdtwzuv"
-    },
-    {
-      "name": "إذاعة القرآن الكريم — مكة المكرمة",
-      "url": "https://stream.radiojar.com/4wqre23fytzuv"
-    }
+  "radios":   [
+      {
+          "name": "إذاعة القرآن الكريم — السعودية",
+          "url": "https://stream.radiojar.com/0tpy1h0kxtzuv",
+          "country": "السعودية",
+          "bitrate": 96
+      },
+      {
+          "name": "إذاعة القرآن الكريم — مكة المكرمة",
+          "url": "https://stream.radiojar.com/4wqre23fytzuv",
+          "country": "السعودية",
+          "bitrate": 64
+      },
+      {
+          "name": "إذاعة القرآن الكريم — القاهرة",
+          "url": "https://stream.radiojar.com/8s5u5tpdtwzuv",
+          "country": "مصر",
+          "bitrate": 80
+      },
+      {
+          "name": "إذاعة محمود خليل الحصري — المصحف المرتل",
+          "url": "https://backup.qurango.net/radio/mahmoud_khalil_alhussary",
+          "country": "مصر",
+          "bitrate": 128
+      },
+      {
+          "name": "إذاعة القرآن الكريم — الكويت",
+          "url": "https://radio.mp3islam.com/listen/quran_radio/radio.mp3",
+          "country": "الكويت",
+          "bitrate": 64
+      },
+      {
+          "name": "إذاعة القرآن الكريم — الشارقة",
+          "url": "https://l3.itworkscdn.net/smcquranlive/quranradiolive/icecast.audio",
+          "country": "الإمارات",
+          "bitrate": 56
+      },
+      {
+          "name": "حياة إف إم",
+          "url": "https://dc1.serverse.com/proxy/kjxwtpdt/stream",
+          "country": "الأردن",
+          "bitrate": 64
+      },
+      {
+          "name": "إذاعة القرآن الكريم ٩٣٫٣",
+          "url": "https://audio.osina.cloud:7987/stream",
+          "country": "لبنان",
+          "bitrate": 128
+      },
+      {
+          "name": "إذاعة الزيتونة للقرآن الكريم",
+          "url": "https://radio.radiotunisienne.tn/radiozaitouna",
+          "country": "تونس",
+          "bitrate": 192
+      },
+      {
+          "name": "إذاعة القرآن الكريم — الجزائر",
+          "url": "https://webradio1.tda.dz:8001/Coran_64K.mp3",
+          "country": "الجزائر",
+          "bitrate": 64
+      },
+      {
+          "name": "إذاعة أوّاب — الرباط",
+          "url": "https://awwabradio.com/rabat",
+          "country": "المغرب"
+      },
+      {
+          "name": "إذاعة أوّاب — الدوحة",
+          "url": "https://awwabradio.com/doha",
+          "country": "قطر"
+      }
   ]
 };
 function liveLoad(){
@@ -6410,13 +6493,21 @@ function liveRender(){
   });
   var rb = $("liveRadios"); if (!rb) return;
   rb.innerHTML = "";
+  var lastCountry = null;
   (LIVE.radios || []).forEach(function(rd, i){
+    if (rd.country && rd.country !== lastCountry){
+      lastCountry = rd.country;
+      var hd = document.createElement("h4");
+      hd.style.cssText = "margin:14px 0 8px; font-size:15px";
+      hd.textContent = "🌍 " + rd.country;
+      rb.appendChild(hd);
+    }
     var row = document.createElement("div");
     row.className = "clip-card radio-row"; row.id = "radioRow" + i;
     row.setAttribute("role", "button"); row.setAttribute("tabindex", "0");
     var grow = document.createElement("span"); grow.className = "grow";
     var sk = document.createElement("span"); sk.className = "sk"; sk.textContent = rd.name;
-    var ct = document.createElement("span"); ct.className = "ct"; ct.textContent = "بث صوتي مباشر على مدار الساعة";
+    var ct = document.createElement("span"); ct.className = "ct"; ct.textContent = "بث صوتي مباشر على مدار الساعة" + (rd.bitrate ? " • " + toArDigits(rd.bitrate) + " كيلوبت/ث" : "");
     grow.appendChild(sk); grow.appendChild(ct);
     row.appendChild(grow);
     var play = document.createElement("span"); play.className = "play"; play.id = "radioPlay" + i; play.textContent = "▶";
@@ -7988,14 +8079,16 @@ body.parents-on .sec-title{ font-size:1.32em; }
    (lsGet/lsSet/go/toast/toArDigits/shareCard) are called inside
    functions/handlers only, each behind typeof/try guards. Backend:
    Supabase REST (anon key). Write strategy (verified): POST insert;
-   on 409 -> PATCH (members) / swallow (pings). NEVER merge-upserts.
+   on 409 -> rpc/update_my_progress (members) / swallow (pings).
+   v3.27: direct member PATCH is policy-blocked, reads use RPCs,
+   inserts never request return=representation. NEVER merge-upserts.
    Every network failure is silent app-wide; group views show
    «تعذر الاتصال — تحقق من الإنترنت» and the rest of the app is
    untouched. */
 (function(){
   "use strict";
 
-  var KR_VER = "3.26";
+  var KR_VER = "3.27";
   var SB_URL = "https://sindyylflxajfqbeatkc.supabase.co";
   var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpbmR5eWxmbHhhamZxYmVhdGtjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMzA4ODQsImV4cCI6MjExMzgwNjg4NH0.g_CHH4msAveO9kIWYXCC4J7onpvLSNZkUdQ7KXwhv_o";
   var APP_LINK = "https://drsabryfayez-bit.github.io/khair-rafeeq/";
@@ -8120,19 +8213,30 @@ body.parents-on .sec-title{ font-size:1.32em; }
       return Array.isArray(res.json) ? res.json : [];
     });
   }
-  /* POST member; on 409 (already a member) PATCH name+progress. */
+  /* v3.27: member updates go through the update_my_progress RPC (direct
+     PATCH is policy-blocked). sb()-shaped result; json is the updated-row
+     array — an empty array means "not a member". p_name is only sent when
+     a name is provided, so progress-only pushes keep the stored name. */
+  function rpcUpdateMyProgress(code, progress, name){
+    var body = { p_code: code, p_device: deviceId(), p_progress: progress || 0 };
+    if (name !== undefined && name !== null) body.p_name = name;
+    return sb("rpc/update_my_progress", { method: "POST", body: body });
+  }
+  /* POST member; on 409 (already a member) update name+progress via RPC. */
   function postMember(code, name, progress){
     var body = { room_code: code, device_id: deviceId(), name: name, progress: progress || 0, updated_at: new Date().toISOString() };
     return sb("kr_members", { method: "POST", body: body }).then(function(res){
       if (res.status === 409){
-        return sb(memberFilter(code), { method: "PATCH", body: { name: name, progress: progress || 0, updated_at: new Date().toISOString() } });
+        return rpcUpdateMyProgress(code, progress || 0, name);
       }
       return res;
     });
   }
-  /* PATCH my progress; if no row matched, re-join silently via postMember. */
+  /* Push my progress via RPC; an empty result array means my member row
+     is gone, so re-join silently via postMember (same contract the old
+     0-row PATCH detection drove). */
   function pushProgress(code, progress){
-    return sb(memberFilter(code), { method: "PATCH", prefer: "return=representation", body: { progress: progress, updated_at: new Date().toISOString() } }).then(function(res){
+    return rpcUpdateMyProgress(code, progress).then(function(res){
       var rows = Array.isArray(res.json) ? res.json : null;
       if (res.ok && rows && rows.length === 0){
         var m = membership(code);
@@ -8144,7 +8248,7 @@ body.parents-on .sec-title{ font-size:1.32em; }
   function createRoomFlow(kind, title, meta, name){
     var code = genCode();
     function tryOnce(isRetry){
-      return sb("kr_rooms", { method: "POST", prefer: "return=representation", body: { code: code, kind: kind, title: title, meta: meta || {} } }).then(function(res){
+      return sb("kr_rooms", { method: "POST", body: { code: code, kind: kind, title: title, meta: meta || {} } }).then(function(res){
         if (res.status === 409 && !isRetry){ code = genCode(); return tryOnce(true); }
         if (!res.ok) throw new Error("room-create-" + res.status);
         return postMember(code, name, 0).then(function(mres){
@@ -8172,8 +8276,14 @@ body.parents-on .sec-title{ font-size:1.32em; }
           });
         }
         if (res.status === 409){
-          /* already a member: refresh my display name only, keep progress */
-          return sb(memberFilter(code), { method: "PATCH", body: { name: name, updated_at: new Date().toISOString() } }).then(after);
+          /* already a member: refresh my display name only, keep progress.
+             v3.27: the RPC always writes progress too, so read mine first
+             and send it back unchanged together with the new name. */
+          return fetchMembers(code).then(function(members){
+            var mine = 0;
+            (members || []).forEach(function(x){ if (x.is_me) mine = x.progress || 0; });
+            return rpcUpdateMyProgress(code, mine, name).then(after, after);
+          }, after);
         }
         if (!res.ok) throw new Error("join-" + res.status);
         return after();
@@ -8495,6 +8605,178 @@ body.parents-on .sec-title{ font-size:1.32em; }
     getMyPages: function(){ return myPages; }
   };
 })();
+</script>
+
+<script>
+"use strict";
+/* ================= الأناشيد والابتهالات + بيانات القرّاء (v3.27) =================
+   Nasheed library: loads nasheed.json from the canonical site, falls back
+   to assets/nasheed.json, then to a small bundled set. Items play in the
+   shared #view-player (youtube-nocookie), back returns to this view.
+   Favorites persist in kr_nasheed_favs (YouTube ids).
+   Reciter meta: reciters-meta.json via a promise-cached loader; fills
+   window.__REC_META (used by renderReciters for the country · style line)
+   and the bio card on the surah list. If meta fails to load, the reciter
+   UI renders exactly as before. All data text goes through textContent. */
+var NASHEED = null, NASHEED_CAT = "الكل", NASHEED_P = null;
+var NASHEED_BUNDLED = [{"category": "مديح نبوي", "munshid": "مشاري راشد العفاسي", "occasion": null, "title": "طلع البدر علينا", "yt": "iGpO97vBm1A"}, {"category": "أناشيد", "munshid": "مشاري راشد العفاسي", "occasion": null, "title": "قلبي الصغير", "yt": "yOFVM7tbvdo"}, {"category": "مديح نبوي", "munshid": "مشاري راشد العفاسي", "occasion": null, "title": "لمحمد خير الشمائل", "yt": "jlyIGMnk3xQ"}, {"category": "أناشيد", "munshid": "مشاري راشد العفاسي", "occasion": null, "title": "يا رزاق", "yt": "Nn3dL2DAh2Q"}, {"category": "مديح نبوي", "munshid": "ماهر زين", "occasion": null, "title": "رحمة للعالمين", "yt": "tBbdSzwxqyY"}, {"category": "أناشيد", "munshid": "ماهر زين", "occasion": null, "title": "مولاي", "yt": "xa2iafnxi9U"}];
+var NASHEED_CATS = ["الكل", "ابتهالات وتواشيح", "أناشيد", "مديح نبوي", "رمضانية", "بدون موسيقى", "المفضلة"];
+function nasheedFavs(){
+  var f = lsGet("kr_nasheed_favs", []);
+  return Array.isArray(f) ? f : [];
+}
+function nasheedToggleFav(yt){
+  var f = nasheedFavs(), i = f.indexOf(yt);
+  if (i >= 0) f.splice(i, 1); else f.push(yt);
+  lsSet("kr_nasheed_favs", f);
+  return f;
+}
+function nasheedVisibleItems(cat, favs){
+  var items = NASHEED || NASHEED_BUNDLED;
+  if (cat === "المفضلة") return items.filter(function(it){ return favs.indexOf(it.yt) >= 0; });
+  if (!cat || cat === "الكل") return items.slice();
+  return items.filter(function(it){ return it.category === cat; });
+}
+function loadNasheed(){
+  if (NASHEED) return Promise.resolve(NASHEED);
+  if (NASHEED_P) return NASHEED_P;
+  NASHEED_P = fetch("https://drsabryfayez-bit.github.io/khair-rafeeq/nasheed.json", { cache: "default" })
+    .then(function(r){ if (!r.ok) throw new Error("n"); return r.json(); })
+    .catch(function(){ return fetchJsonAsset("assets/nasheed.json"); })
+    .then(function(d){ NASHEED = (d && d.length) ? d : NASHEED_BUNDLED; return NASHEED; })
+    .catch(function(){ NASHEED = NASHEED_BUNDLED; return NASHEED; });
+  return NASHEED_P;
+}
+function renderNasheedChips(){
+  var box = $("nasheedChips"); if (!box) return;
+  box.innerHTML = "";
+  NASHEED_CATS.forEach(function(cat){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn" + (cat === NASHEED_CAT ? " gold" : "");
+    b.textContent = (cat === "المفضلة" ? "❤️ " : "") + cat;
+    b.addEventListener("click", function(){ NASHEED_CAT = cat; renderNasheedChips(); renderNasheedList(); });
+    box.appendChild(b);
+  });
+}
+function renderNasheedList(){
+  var box = $("nasheedList"); if (!box) return;
+  box.innerHTML = "";
+  var favs = nasheedFavs();
+  var items = nasheedVisibleItems(NASHEED_CAT, favs);
+  if (!items.length){
+    var p = document.createElement("p");
+    p.className = "muted center";
+    p.textContent = NASHEED_CAT === "المفضلة" ? "لا توجد عناصر في المفضلة بعد — اضغط القلب ❤️ على أي نشيد لحفظه هنا." : "لا توجد عناصر في هذا القسم.";
+    box.appendChild(p);
+    return;
+  }
+  items.forEach(function(it){
+    var card = document.createElement("div");
+    card.className = "clip-card";
+    card.setAttribute("role", "button"); card.setAttribute("tabindex", "0");
+    var grow = document.createElement("span"); grow.className = "grow";
+    var sk = document.createElement("span"); sk.className = "sk"; sk.textContent = it.title;
+    var ct = document.createElement("span"); ct.className = "ct";
+    ct.textContent = it.munshid + (it.occasion ? " • " + it.occasion : "");
+    grow.appendChild(sk); grow.appendChild(ct);
+    card.appendChild(grow);
+    var tag = document.createElement("span");
+    tag.style.cssText = "flex:none; font-size:11px; font-weight:700; border:1px solid var(--line); border-radius:999px; padding:2px 8px; opacity:.85";
+    tag.textContent = it.category;
+    card.appendChild(tag);
+    var fav = document.createElement("button");
+    fav.type = "button";
+    fav.style.cssText = "flex:none; background:none; border:none; font-size:19px; cursor:pointer; padding:4px 2px; line-height:1";
+    fav.textContent = favs.indexOf(it.yt) >= 0 ? "❤️" : "🤍";
+    fav.setAttribute("aria-label", "حفظ في المفضلة: " + it.title);
+    fav.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      nasheedToggleFav(it.yt);
+      renderNasheedList();
+    });
+    card.appendChild(fav);
+    var play = document.createElement("span"); play.className = "play"; play.textContent = "▶";
+    card.appendChild(play);
+    card.setAttribute("aria-label", "تشغيل: " + it.title);
+    function open(){ openNasheedPlayer(it); }
+    card.addEventListener("click", open);
+    card.addEventListener("keydown", function(ev){ if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); open(); } });
+    box.appendChild(card);
+  });
+}
+function openNasheedPlayer(it){
+  var f = $("ytPlayer"); if (!f || !it || !it.yt) return;
+  f.src = "https://www.youtube-nocookie.com/embed/" + it.yt + "?rel=0&autoplay=1";
+  var pb = $("playerBack");
+  if (pb){ pb.setAttribute("data-goto", "nasheed"); pb.textContent = "→ رجوع إلى الأناشيد والابتهالات"; }
+  var t = document.querySelector("#view-player #playerTitle");
+  if (t) t.textContent = it.title + " — " + it.munshid;
+  var link = $("playerYtLink");
+  if (link) link.href = "https://www.youtube.com/watch?v=" + it.yt;
+  go("player");
+}
+document.querySelectorAll('[data-goto="nasheed"]').forEach(function(el){
+  el.addEventListener("click", function(){
+    loadNasheed().then(function(){ renderNasheedChips(); renderNasheedList(); })
+      .catch(function(){ toast("تعذّر تحميل الأناشيد"); });
+  });
+});
+
+/* ---------------- reciter meta ---------------- */
+var REC_META_P = null;
+function recMetaFor(key){
+  var M = window.__REC_META;
+  return (M && key && M[key]) || null;
+}
+function loadReciterMeta(){
+  if (REC_META_P) return REC_META_P;
+  REC_META_P = fetch("https://drsabryfayez-bit.github.io/khair-rafeeq/reciters-meta.json", { cache: "default" })
+    .then(function(r){ if (!r.ok) throw new Error("m"); return r.json(); })
+    .catch(function(){ return fetchJsonAsset("assets/reciters-meta.json"); })
+    .then(function(d){
+      if (d && typeof d === "object"){
+        window.__REC_META = d;
+        if (typeof window.renderReciters === "function"){ try { window.renderReciters(); } catch(e){} }
+        renderReciterBio();
+      }
+      return d || null;
+    })
+    .catch(function(){ return null; });
+  return REC_META_P;
+}
+function renderReciterBio(){
+  var card = document.getElementById("reciterBioCard"); if (!card) return;
+  var m = null;
+  try { if (typeof reciterKey !== "undefined") m = recMetaFor(reciterKey); } catch(e){}
+  if (!m){
+    var cn = document.getElementById("curReciterName");
+    if (cn && typeof RECITERS !== "undefined" && window.__REC_META){
+      for (var k in RECITERS){ if (RECITERS[k].name === cn.textContent){ m = recMetaFor(k); if (m) break; } }
+    }
+  }
+  if (!m || !m.bio){ card.style.display = "none"; return; }
+  var nm = document.getElementById("reciterBioName");
+  if (nm) nm.textContent = m.name || "";
+  var mt = document.getElementById("reciterBioMeta");
+  if (mt) mt.textContent = (m.country || "") + (m.style ? " · " + m.style : "");
+  var tx = document.getElementById("reciterBioText");
+  if (tx) tx.textContent = m.bio;
+  card.style.display = "";
+}
+loadReciterMeta();
+if (window.MutationObserver){
+  var cnEl = document.getElementById("curReciterName");
+  if (cnEl) new MutationObserver(function(){ renderReciterBio(); }).observe(cnEl, { childList: true, characterData: true, subtree: true });
+}
+
+/* test hooks (staging smoke tests only) */
+window.KR_V327 = {
+  nasheedVisibleItems: nasheedVisibleItems, nasheedToggleFav: nasheedToggleFav,
+  nasheedFavs: nasheedFavs, recMetaFor: recMetaFor,
+  setNasheed: function(d){ NASHEED = d; },
+  getBundled: function(){ return NASHEED_BUNDLED; }
+};
 </script>
 </body>
 </html>
