@@ -1646,7 +1646,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.3";
+    var APP_VERSION = "3.4";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest";
     function versionIsNewer(remote, local){
@@ -2081,10 +2081,10 @@
       MSH.started = true;
       loadMushafPages().then(function(P){
         MSH.pages = P; MSH.starts = {}; MSH.juzStart = {};
-        Object.keys(P).forEach(function(k){
-          var pg = P[k], pn = parseInt(k, 10);
-          if (!MSH.juzStart[pg.juz]) MSH.juzStart[pg.juz] = pn;
-          pg.segments.forEach(function(sg){ if (sg[1] === 1 && !MSH.starts[sg[0]]) MSH.starts[sg[0]] = pn; });
+        P.forEach(function(pg, ix){
+          var pn = pg.p || (ix + 1);
+          if (!MSH.juzStart[pg.j]) MSH.juzStart[pg.j] = pn;
+          pg.seg.forEach(function(sg){ if (sg[1] === 1 && !MSH.starts[sg[0]]) MSH.starts[sg[0]] = pn; });
         });
         MSH.starts[1] = 1;
         renderMshIndex("");
@@ -2153,15 +2153,15 @@
     }
     function mshSave(){ lsSet("kr_msh_page", MSH.page); }
     function mshPageInfo(){
-      var pg = MSH.pages && MSH.pages[String(MSH.page)];
+      var pg = MSH.pages && MSH.pages[MSH.page - 1];
       return pg || null;
     }
     function mshRender(){
       mshInitState();
       var info = mshPageInfo();
       var names = "";
-      if (info) names = info.segments.map(function(sg){ return SURAHS[sg[0] - 1][0]; }).filter(function(v, ix, a){ return a.indexOf(v) === ix; }).join(" • ");
-      $("mshInfo2").textContent = info ? ("سورة " + names + " — الجزء " + toArDigits(info.juz)) : "جارٍ التحميل…";
+      if (info) names = info.seg.map(function(sg){ return SURAHS[sg[0] - 1][0]; }).filter(function(v, ix, a){ return a.indexOf(v) === ix; }).join(" • ");
+      $("mshInfo2").textContent = info ? ("سورة " + names + " — الجزء " + toArDigits(info.j)) : "جارٍ التحميل…";
       $("mshPageNo").textContent = "صفحة " + toArDigits(MSH.page) + " من ٦٠٤";
       $("mshJump2").value = "";
       mshSave(); updateMshResume();
@@ -2191,7 +2191,7 @@
         loadQuranText().then(function(Q){
           if (MSH.mode !== "txt" || $("mshReader").hidden) return;
           var parts = "";
-          info.segments.forEach(function(sg){
+          info.seg.forEach(function(sg){
             var s = sg[0], from = sg[1], to = sg[2];
             if (from === 1){
               parts += '<div class="msh-surah-head">سورة ' + SURAHS[s - 1][0] + '</div>';
