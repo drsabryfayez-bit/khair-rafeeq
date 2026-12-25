@@ -146,8 +146,8 @@
       .card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:0 2px 12px rgba(10,60,38,.05); }
       .quote{ font-family:"Amiri",serif; font-size:21px; line-height:2; text-align:center; }
       .quote-ref{ text-align:center; color:var(--gold-ink); font-size:13px; font-weight:700; margin-top:6px; }
-      .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-      @media (max-width:520px){ .grid2{ grid-template-columns:1fr 1fr; } }
+      .grid2{ display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+      @media (max-width:520px){ .grid2{ grid-template-columns:repeat(3, 1fr); gap:8px; } }
       .tile{
         background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px 12px;
         text-align:center; cursor:pointer; font:inherit; color:var(--ink); width:100%;
@@ -155,8 +155,8 @@
       }
       .tile:active{ transform:scale(.97); }
       .tile .ic{ font-size:30px; display:block; margin-bottom:6px; }
-      .tile .tt{ font-weight:800; font-size:15px; }
-      .tile .ds{ font-size:12px; color:var(--ink-soft); margin-top:2px; }
+      .tile .tt{ font-weight:800; font-size:14px; line-height:1.45; }
+      .tile .ds{ font-size:11px; color:var(--ink-soft); margin-top:2px; line-height:1.5; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
       /* ---------- Bottom nav ---------- */
       nav.tabs{
         position:fixed; bottom:0; right:0; left:0; z-index:60;
@@ -500,7 +500,7 @@
       .hero::after{ content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(217,169,47,.16) 1.2px, transparent 1.3px); background-size:22px 22px; pointer-events:none; }
       .hero > *{ position:relative; z-index:1; }
       .tile{ box-shadow:0 2px 10px rgba(7,51,31,.06); }
-      .tile .ic{ display:grid; place-items:center; width:58px; height:58px; margin:0 auto 8px; border-radius:50%; font-size:27px; background:radial-gradient(circle at 32% 28%, #ffffff, var(--accent-soft)); border:1px solid rgba(201,162,39,.45); }
+      .tile .ic{ display:grid; place-items:center; width:54px; height:54px; margin:0 auto 8px; border-radius:50%; font-size:27px; background:radial-gradient(circle at 32% 28%, #ffffff, var(--accent-soft)); border:1px solid rgba(201,162,39,.45); }
       .featured-zone{ display:grid; gap:12px; margin:2px 0 18px; }
       .featured-zone .tile{ border-color:rgba(201,162,39,.55); box-shadow:0 4px 16px rgba(7,51,31,.10); }
       .sec-title{ display:flex; align-items:center; gap:8px; }
@@ -874,7 +874,7 @@
           <button class="tile" data-goto="search" type="button"><span class="ic">🔍</span><span class="tt" data-i18n="tSearch">البحث الشامل</span><div class="ds" data-i18n="tSearchD">في القرآن والأذكار وأدعية حصن المسلم</div></button>
           <button class="tile" data-goto="downloads" type="button"><span class="ic">⬇️</span><span class="tt">التنزيلات</span><div class="ds">سور نزّلتها للاستماع دون إنترنت</div></button>
           <button class="tile" data-goto="cards" type="button"><span class="ic">🎉</span><span class="tt">بطاقات المناسبات</span><div class="ds">بطاقة تهنئة باسم من تحب — جمعة، رمضان، عيد…</div></button>
-          <button class="tile" data-goto="settings" type="button" style="grid-column:1/-1"><span class="ic">⚙️</span><span class="tt" data-i18n="tSettings">الإعدادات والتنبيهات والأذان</span><div class="ds" data-i18n="tSettingsD">الوضع الليلي • اللغة • تنبيهات الصلاة والأذان • العمل دون إنترنت • مصادر المحتوى</div></button>
+          <button class="tile" data-goto="settings" type="button"><span class="ic">⚙️</span><span class="tt" data-i18n="tSettings">الإعدادات والتنبيهات والأذان</span><div class="ds" data-i18n="tSettingsD">الوضع الليلي • اللغة • تنبيهات الصلاة والأذان • العمل دون إنترنت • مصادر المحتوى</div></button>
         </div>
 
         <h2 class="sec-title"><span class="bar"></span>تلاوة سريعة</h2>
@@ -1646,7 +1646,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.4";
+    var APP_VERSION = "3.5";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest";
     function versionIsNewer(remote, local){
