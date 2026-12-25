@@ -850,7 +850,39 @@
 .sb-part .tm{ margin-inline-start:auto; font-size:12px; color:var(--gold,#c9a227); white-space:nowrap; }
 .sb-src{ text-align:center; font-size:12px; opacity:.65; line-height:1.9; margin:20px 8px 4px; }
 </style>
-  </head>
+  <style>
+/* ===== v3.28 polish: press feedback, focus rings, section accents, stamps, latest strip ===== */
+.c1room, .sb-card, .sb-item, .sb-resume, .sb-part, .par-surah-btn, .kid-story-btn, .kid-dua-btn{ transition:transform .12s ease; }
+.c1room:active, .sb-card:active, .sb-item:active, .sb-resume:active, .sb-part:active, .par-surah-btn:active, .kid-story-btn:active, .kid-dua-btn:active, .mini-btn:active{ transform:scale(.98); }
+.sec-title::after{ content:""; flex:0 0 42px; height:3px; border-radius:2px; align-self:center; background:linear-gradient(to left, var(--gold), transparent); }
+button:focus-visible, .tile:focus-visible, [role="button"]:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+.upd-stamp{ font-size:12px; color:var(--ink-soft); font-weight:700; margin:-4px 2px 10px; }
+.latest-strip{ display:flex; gap:10px; overflow-x:auto; padding:2px 2px 10px; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; }
+.latest-card{ flex:0 0 68%; max-width:300px; scroll-snap-align:start; text-align:right; font:inherit; color:var(--ink); background:var(--card); border:1px solid rgba(201,162,39,.55); border-radius:16px; padding:12px 14px; cursor:pointer; box-shadow:0 4px 16px rgba(7,51,31,.08); transition:transform .12s ease; }
+.latest-card:active{ transform:scale(.98); }
+.latest-card .lc-tag{ display:block; font-size:11.5px; font-weight:800; color:var(--gold-ink); margin-bottom:4px; }
+.latest-card .lc-t{ display:block; font-weight:800; font-size:15px; line-height:1.7; color:var(--brand); }
+.latest-card .lc-s{ display:block; font-size:12.5px; color:var(--ink-soft); margin-top:2px; line-height:1.7; }
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation:none !important; transition:none !important; }
+  html{ scroll-behavior:auto; }
+}
+/* v3.28 theme audit fix: status colors from the v3.24/v3.25 blocks were tuned for light
+   backgrounds only (#159a5c / #d33333 / #d9534f are too dark on the dark card #0f2417).
+   Lighten them in dark mode; explicit light theme restores the originals. */
+@media (prefers-color-scheme: dark){
+  .tc-words .w.ok{ color:#4cc38a; }
+  .tc-words .w.bad{ color:#ff9d97; }
+  .c1err{ color:#ff9d97; }
+}
+html[data-theme="dark"] .tc-words .w.ok{ color:#4cc38a; }
+html[data-theme="dark"] .tc-words .w.bad{ color:#ff9d97; }
+html[data-theme="dark"] .c1err{ color:#ff9d97; }
+html[data-theme="light"] .tc-words .w.ok{ color:#159a5c; }
+html[data-theme="light"] .tc-words .w.bad{ color:#d33333; }
+html[data-theme="light"] .c1err{ color:#d9534f; }
+</style>
+</head>
   <body>
     <div class="wrap">
 
@@ -966,6 +998,24 @@
           <button class="tile" data-goto="sahaba" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><span style="display:block; height:120px; background:#0b3d2e url('assets/sahaba/abubakr.jpg') center 30%/cover no-repeat; position:relative"><span style="position:absolute; inset:0; background:linear-gradient(to top, rgba(4,30,20,.55), rgba(4,30,20,0) 55%)"></span><span style="position:absolute; bottom:8px; right:14px; color:#e9c767; font-weight:900; font-size:20px">قصص الصحابة</span></span><span style="display:block; padding:10px 14px 12px"><span class="tt">قصص الصحابة</span><div class="ds">حكايات صوتية من سِيَر أصحاب النبي ﷺ — الخلفاء الراشدون • العشرة المبشرون بالجنة • الصحابيات • نزهة الأحباب</div></span></button>
           <button class="tile" data-goto="live" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><span style="display:block; height:120px; background:linear-gradient(135deg,#3d0b0b,#7a1420 55%,#0b3d2e); position:relative"><span style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:44px">📡</span><span style="position:absolute; bottom:8px; right:14px; color:#ffd9d9; font-weight:900; font-size:20px">البث المباشر</span><span style="position:absolute; top:10px; left:12px; background:#c0272d; color:#fff; font-size:11px; font-weight:800; border-radius:999px; padding:3px 10px">● مباشر</span></span><span style="display:block; padding:10px 14px 12px"><span class="tt">البث المباشر</span><div class="ds">الحرم المكي • المسجد النبوي • دولة التلاوة على قناة الحياة • إذاعات القرآن الكريم — مباشرة من داخل التطبيق</div></span></button>
         </div>
+<h2 class="sec-title"><span class="bar"></span>✨ أحدث الحلقات والمحتوى الرائج</h2>
+<div class="latest-strip" id="latestStrip">
+  <button class="latest-card" type="button" id="latestTilawaCard">
+    <span class="lc-tag">🏆 دولة التلاوة</span>
+    <span class="lc-t" id="latestTilawaTitle">أحدث حلقة من دولة التلاوة</span>
+    <span class="lc-s" id="latestTilawaSub">الموسم الثاني — اضغط للمشاهدة داخل التطبيق</span>
+  </button>
+  <button class="latest-card" type="button" data-goto="live">
+    <span class="lc-tag">📡 بث مباشر</span>
+    <span class="lc-t">البث المباشر الآن</span>
+    <span class="lc-s">الحرم المكي والمسجد النبوي وإذاعات القرآن الكريم — مباشرة من داخل التطبيق</span>
+  </button>
+  <button class="latest-card" type="button" data-goto="nasheed">
+    <span class="lc-tag">🎵 جديد</span>
+    <span class="lc-t">الأناشيد والابتهالات</span>
+    <span class="lc-s">مكتبة جديدة: أناشيد وابتهالات وتواشيح — وقسم خاص «بدون موسيقى» بأصوات ودف فقط</span>
+  </button>
+</div>
 <div class="daily-grid"><div class="card daily-card" style="margin:0">
             <p style="font-weight:800; margin:0 0 6px">📜 حديث اليوم — من الأربعين النووية</p>
             <div class="txt" id="dailyHadithTxt" style="font-family:'Amiri',serif">…</div>
@@ -1290,6 +1340,7 @@
       <!-- ================= DAWLAT AL-TILAWA ================= -->
       <section class="view" id="view-tilawa">
         <h2 class="sec-title"><span class="bar"></span>🏆 دولة التلاوة</h2>
+        <p class="upd-stamp" id="updTilawa" hidden></p>
         <div style="margin-bottom:14px"><img loading="lazy" src="assets/tilawa-logo.jpg" alt="دولة التلاوة" style="width:100%; border-radius:18px; box-shadow:0 8px 26px rgba(0,0,0,.3); display:block"></div>
         <div class="card" style="margin-bottom:14px">
           <p class="muted" style="margin:0">برنامج «دولة التلاوة» — مسابقة اكتشاف أجمل الأصوات في ترتيل القرآن الكريم وتجويده وإحياء المدرسة المصرية في التلاوة، من قناة الحياة الرسمية. اضغط أي حلقة لمشاهدتها هنا داخل التطبيق، وتُحدَّث هذه القائمة تلقائيًا عند فتح التطبيق كلما نزلت حلقة جديدة.</p>
@@ -1316,6 +1367,7 @@
   <div class="sb-head">
     <h2>قصص الصحابة</h2>
     <p>حكايات من سِيَر أصحاب النبي ﷺ رضي الله عنهم — اسمع الحكاية وعِش الرحلة</p>
+    <p class="upd-stamp" id="updSahaba" hidden style="text-align:center"></p>
   </div>
   <button class="sb-resume" id="sbResume" hidden>
     <span class="ric">▶</span>
@@ -1357,6 +1409,7 @@
       <!-- ================= ISLAMIC PROGRAMS ================= -->
       <section class="view" id="view-programs">
         <h2 class="sec-title"><span class="bar"></span>📺 برامج إسلامية</h2>
+        <p class="upd-stamp" id="updPrograms" hidden></p>
         <div class="card" style="margin-bottom:14px">
           <p class="muted" style="margin:0">برامج قرآنية وبرامج سيرة وقصص من القنوات الرسمية لأصحابها على يوتيوب. اختر أي برنامج لمشاهدة حلقاته هنا داخل التطبيق، من غير ما تخرج منه.</p>
         </div>
@@ -1376,6 +1429,7 @@
       <!-- ================= NASHEED & IBTIHALAT (v3.27) ================= -->
       <section class="view" id="view-nasheed">
         <h2 class="sec-title"><span class="bar"></span>🎵 الأناشيد والابتهالات</h2>
+        <p class="upd-stamp" id="updNasheed" hidden></p>
         <div class="card" style="margin-bottom:14px">
           <p class="muted" style="margin:0">أناشيد وابتهالات وتواشيح من القنوات الرسمية لأصحابها على يوتيوب، تُشغَّل هنا داخل التطبيق. وقسم خاص «بدون موسيقى» بأصوات ودف فقط، وقلب ❤️ لحفظ مفضلتك.</p>
         </div>
@@ -1388,6 +1442,7 @@
       <!-- ================= LIVE BROADCAST (v3.17) ================= -->
       <section class="view" id="view-live">
         <h2 class="sec-title"><span class="bar"></span>📡 البث المباشر</h2>
+        <p class="upd-stamp" id="updLive" hidden></p>
         <div class="card" style="margin-bottom:14px">
           <p class="muted" style="margin:0">بث مباشر من المصادر الرسمية: الحرم المكي والمسجد النبوي على مدار الساعة، وحلقات «دولة التلاوة» على قناة الحياة وقت إذاعتها، وإذاعات القرآن الكريم. اضغط أي قناة للمشاهدة هنا داخل التطبيق.</p>
         </div>
@@ -2130,7 +2185,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.27";
+    var APP_VERSION = "3.28";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest/download/Khair-Rafeeq.apk";
     function versionIsNewer(remote, local){
@@ -8088,7 +8143,7 @@ body.parents-on .sec-title{ font-size:1.32em; }
 (function(){
   "use strict";
 
-  var KR_VER = "3.27";
+  var KR_VER = "3.28";
   var SB_URL = "https://sindyylflxajfqbeatkc.supabase.co";
   var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpbmR5eWxmbHhhamZxYmVhdGtjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMzA4ODQsImV4cCI6MjExMzgwNjg4NH0.g_CHH4msAveO9kIWYXCC4J7onpvLSNZkUdQ7KXwhv_o";
   var APP_LINK = "https://drsabryfayez-bit.github.io/khair-rafeeq/";
@@ -8777,6 +8832,97 @@ window.KR_V327 = {
   setNasheed: function(d){ NASHEED = d; },
   getBundled: function(){ return NASHEED_BUNDLED; }
 };
+</script>
+<script>
+"use strict";
+/* ============ v3.28: «أحدث الحلقات» home strip + «آخر تحديث» section stamps ============
+   Top-level code touches only the DOM and this block's own helpers; every cross-block
+   helper (go, openTilawaPlayer, fetchJsonAsset, toArDigits, TILAWA_BUNDLED) is called
+   lazily inside handlers/promises behind typeof guards (v2.7 lesson). */
+(function(){
+  var CANON = "https://drsabryfayez-bit.github.io/khair-rafeeq/";
+  /* nasheed.json is a bare array (no room for an "updated" field); its library was
+     added in v3.27 (2026-12-26), so the date lives here instead of in the data file. */
+  var UPDATES = { nasheed: "2026-12-26" };
+
+  function kr28ArD(s){
+    if (typeof toArDigits === "function") return toArDigits(s);
+    return String(s).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; });
+  }
+  function kr28FmtUpd(iso){
+    if (!iso || typeof iso !== "string") return "";
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso.trim());
+    if (!m) return "";
+    return kr28ArD(m[3]) + "/" + kr28ArD(m[2]) + "/" + kr28ArD(m[1]);
+  }
+  function kr28SetStamp(id, iso){
+    var el = document.getElementById(id); if (!el) return;
+    var f = kr28FmtUpd(iso);
+    if (!f){ el.hidden = true; return; }
+    el.textContent = "آخر تحديث: " + f;
+    el.hidden = false;
+  }
+  function kr28FetchUpd(file, asset){
+    return fetch(CANON + file, { cache: "default" })
+      .then(function(r){ if (!r.ok) throw 0; return r.json(); })
+      .then(function(d){ if (d && d.updated) return d.updated; throw 0; })
+      .catch(function(){
+        if (typeof fetchJsonAsset !== "function") return null;
+        return fetchJsonAsset(asset).then(function(d){ return (d && d.updated) || null; }).catch(function(){ return null; });
+      })
+      .catch(function(){ return null; });
+  }
+
+  /* ---- stamps ---- */
+  try {
+    kr28FetchUpd("live.json", "assets/live.json").then(function(u){ kr28SetStamp("updLive", u); });
+    kr28FetchUpd("programs.json", "assets/programs.json").then(function(u){ kr28SetStamp("updPrograms", u); });
+    kr28FetchUpd("sahaba.json", "assets/sahaba.json").then(function(u){ kr28SetStamp("updSahaba", u); });
+    fetch(CANON + "nasheed.json", { cache: "default" })
+      .then(function(r){ if (!r.ok) throw 0; return r.json(); })
+      .then(function(d){ kr28SetStamp("updNasheed", (d && !Array.isArray(d) && d.updated) || UPDATES.nasheed); })
+      .catch(function(){ kr28SetStamp("updNasheed", UPDATES.nasheed); });
+  } catch (e) {}
+
+  /* ---- latest Dawlat Al-Tilawa episode on the home strip ---- */
+  function kr28LastEp(data){
+    var eps = data && data.seasons && data.seasons["2"];
+    if (!eps || !eps.length) return null;
+    return eps[eps.length - 1];
+  }
+  var kr28Ep = null;
+  var card = document.getElementById("latestTilawaCard");
+  if (card){
+    card.addEventListener("click", function(){
+      if (kr28Ep && typeof openTilawaPlayer === "function"){
+        openTilawaPlayer(kr28Ep.title, kr28Ep.url, "2");
+        var pb = document.getElementById("playerBack");
+        if (pb){ pb.setAttribute("data-goto", "home"); pb.textContent = "→ رجوع إلى الرئيسية"; }
+      } else if (typeof go === "function"){ go("tilawa"); }
+    });
+  }
+  var tilawaP = null;
+  function kr28LoadTilawa(){
+    if (tilawaP) return tilawaP;
+    tilawaP = fetch(CANON + "tilawa.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function(r){ if (!r.ok) throw 0; return r.json(); })
+      .catch(function(){ return (typeof TILAWA_BUNDLED !== "undefined") ? TILAWA_BUNDLED : null; });
+    return tilawaP;
+  }
+  try {
+    kr28LoadTilawa().then(function(data){
+      if (!data) return;
+      if (data.updated) kr28SetStamp("updTilawa", data.updated);
+      var ep = kr28LastEp(data);
+      if (!ep) return;
+      kr28Ep = ep;
+      var t = document.getElementById("latestTilawaTitle");
+      if (t) t.textContent = ep.title;
+      var s = document.getElementById("latestTilawaSub");
+      if (s) s.textContent = "الموسم الثاني • الحلقة " + kr28ArD(ep.n) + " • اضغط للمشاهدة داخل التطبيق";
+    }).catch(function(){});
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
