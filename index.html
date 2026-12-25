@@ -871,6 +871,7 @@
 <div class="featured-zone">
           <button class="tile tilawa-tile" data-goto="tilawa" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><img src="assets/tilawa-logo.jpg" alt="دولة التلاوة" style="width:100%; height:158px; object-fit:cover; object-position:center 38%; display:block"><span style="display:block; padding:10px 14px 12px"><span class="tt">دولة التلاوة</span><div class="ds">حلقات برنامج «دولة التلاوة» كاملة — الموسم الأول والموسم الثاني، وتُضاف الحلقات الجديدة تلقائيًا</div></span></button>
           <button class="tile" data-goto="clips" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><img src="assets/clips-logo.jpg" alt="أجمل المقاطع الصوتية" style="width:100%; height:158px; object-fit:cover; object-position:center; display:block"><span style="display:block; padding:10px 14px 12px"><span class="tt">أجمل المقاطع الصوتية</span><div class="ds">أشهر التلاوات المسموعة على الميديا — الشحات أنور والليثي وعبد الباسط والمنشاوي وغيرهم</div></span></button>
+          <button class="tile" data-goto="programs" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><span style="display:block; height:120px; background:linear-gradient(135deg,#0b3d2e,#0e5a41 55%,#0b3d2e); position:relative"><span style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:44px">📺</span><span style="position:absolute; bottom:8px; right:14px; color:#e9c767; font-weight:900; font-size:20px">برامج إسلامية</span></span><span style="display:block; padding:10px 14px 12px"><span class="tt">برامج إسلامية</span><div class="ds">مسافر مع القرآن • خواطر الشعراوي • قصص الأنبياء • نور • قدوة وغيرها — الحلقات تُشاهد هنا داخل التطبيق</div></span></button>
         </div>
 <div class="daily-grid"><div class="card daily-card" style="margin:0">
             <p style="font-weight:800; margin:0 0 6px">📜 حديث اليوم — من الأربعين النووية</p>
@@ -1220,6 +1221,24 @@
           </div>
         </div>
         <p class="center" style="margin:0"><a id="playerYtLink" href="#" target="_blank" rel="noopener">فتح في يوتيوب</a></p>
+      </section>
+
+      <!-- ================= ISLAMIC PROGRAMS ================= -->
+      <section class="view" id="view-programs">
+        <h2 class="sec-title"><span class="bar"></span>📺 برامج إسلامية</h2>
+        <div class="card" style="margin-bottom:14px">
+          <p class="muted" style="margin:0">برامج قرآنية وبرامج سيرة وقصص من القنوات الرسمية لأصحابها على يوتيوب. اختر أي برنامج لمشاهدة حلقاته هنا داخل التطبيق، من غير ما تخرج منه.</p>
+        </div>
+        <div id="progCats"><p class="muted center">جارٍ التحميل…</p></div>
+        <p class="muted center" style="margin-top:12px">الحلقات من القنوات الرسمية على يوتيوب، وحقوقها محفوظة لأصحابها وناشريها.</p>
+      </section>
+
+      <section class="view" id="view-program">
+        <p style="margin:0 0 6px"><button class="btn" type="button" data-goto="programs">→ رجوع إلى البرامج</button></p>
+        <h2 class="sec-title"><span class="bar"></span><span id="progTitle"></span></h2>
+        <p class="muted" id="progBy" style="margin:0 0 10px"></p>
+        <div id="progSeasons" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px"></div>
+        <div id="progEps"></div>
       </section>
 
       <!-- ================= SEARCH ================= -->
@@ -1669,7 +1688,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.14";
+    var APP_VERSION = "3.15";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest";
     function versionIsNewer(remote, local){
@@ -3466,6 +3485,8 @@
       } else {
         f.removeAttribute("src");
       }
+      var pb = $("playerBack");
+      if (pb){ pb.setAttribute("data-goto", "tilawa"); pb.textContent = "→ رجوع إلى دولة التلاوة"; }
       var t = document.querySelector("#view-player #playerTitle");
       if (t) t.textContent = title;
       var link = $("playerYtLink");
@@ -5555,5 +5576,143 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 else krBind();
 </script>
 
+
+    <script>
+    "use strict";
+    /* ============ Islamic programs — official YouTube playlists, episodes play inside the app player ============ */
+    var PROG_DATA = null, PROG_CUR = null, PROG_SEASON = 0;
+    var PROG_META = [
+      { id: "musafir", title: "مسافر مع القرآن", by: "فهد الكندري", cat: "quran" },
+      { id: "bilquran", title: "بالقرآن اهتديت", by: "فهد الكندري", cat: "quran" },
+      { id: "wisam", title: "وسام القرآن", by: "فهد الكندري", cat: "quran" },
+      { id: "sharawi", title: "خواطر الشيخ الشعراوي", by: "الشيخ محمد متولي الشعراوي", cat: "quran" },
+      { id: "qasas-anbiya", title: "قصص الأنبياء", by: "نبيل العوضي", cat: "seerah" },
+      { id: "noor", title: "نور", by: "مصطفى حسني", cat: "seerah" },
+      { id: "qasas-quran", title: "قصص القرآن", by: "عمرو خالد", cat: "seerah" },
+      { id: "seerah-suwaidan", title: "السيرة النبوية", by: "طارق السويدان", cat: "seerah" },
+      { id: "qudwa", title: "قدوة", by: "فهد الكندري", cat: "seerah" }
+    ];
+    function progFind(id){
+      var list = (PROG_DATA && PROG_DATA.programs) || PROG_META;
+      for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+      return null;
+    }
+    function progEpCount(p){
+      var n = 0;
+      (p.seasons || []).forEach(function(s){ n += (s.eps || []).length || s.count || 0; });
+      return n;
+    }
+    function renderPrograms(){
+      var box = $("progCats"); if (!box) return;
+      box.innerHTML = "";
+      var cats = [ ["quran", "برامج قرآنية"], ["seerah", "السيرة والقصص الإسلامية"] ];
+      cats.forEach(function(pair){
+        var h = document.createElement("h2");
+        h.className = "sec-title";
+        h.innerHTML = '<span class="bar"></span>' + pair[1];
+        box.appendChild(h);
+        PROG_META.forEach(function(meta){
+          if (meta.cat !== pair[0]) return;
+          var p = progFind(meta.id) || meta;
+          var count = progEpCount(p);
+          var card = document.createElement("div");
+          card.className = "clip-card";
+          card.setAttribute("role", "button"); card.setAttribute("tabindex", "0");
+          var firstEp = p.seasons && p.seasons[0] && p.seasons[0].eps && p.seasons[0].eps[0];
+          if (firstEp && firstEp.id){
+            var img = document.createElement("img");
+            img.src = "https://i.ytimg.com/vi/" + firstEp.id + "/hqdefault.jpg";
+            img.alt = ""; img.loading = "lazy";
+            img.style.cssText = "width:86px; height:64px; object-fit:cover; border-radius:12px; flex:none";
+            card.appendChild(img);
+          }
+          var grow = document.createElement("span"); grow.className = "grow";
+          var sk = document.createElement("span"); sk.className = "sk"; sk.textContent = p.title;
+          var ct = document.createElement("span"); ct.className = "ct";
+          ct.textContent = p.by + (count ? " • " + toArDigits(count) + " حلقة" : "");
+          grow.appendChild(sk); grow.appendChild(ct);
+          var play = document.createElement("span"); play.className = "play"; play.textContent = "▶";
+          card.appendChild(grow); card.appendChild(play);
+          card.setAttribute("aria-label", "فتح برنامج: " + p.title);
+          function open(){ openProgram(p.id); }
+          card.addEventListener("click", open);
+          card.addEventListener("keydown", function(ev){ if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); open(); } });
+          box.appendChild(card);
+        });
+      });
+    }
+    function renderProgSeasons(){
+      var wrap = $("progSeasons"); if (!wrap || !PROG_CUR) return;
+      wrap.innerHTML = "";
+      var seasons = PROG_CUR.seasons || [];
+      if (seasons.length < 2) return;
+      seasons.forEach(function(s, i){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn" + (i === PROG_SEASON ? " gold" : "");
+        b.textContent = s.label;
+        b.addEventListener("click", function(){ PROG_SEASON = i; renderProgSeasons(); renderProgEps(); });
+        wrap.appendChild(b);
+      });
+    }
+    function renderProgEps(){
+      var box = $("progEps"); if (!box || !PROG_CUR) return;
+      box.innerHTML = "";
+      var s = (PROG_CUR.seasons || [])[PROG_SEASON];
+      if (!s || !(s.eps || []).length){
+        box.innerHTML = '<p class="muted center">حلقات هذا البرنامج تُحمَّل عند الاتصال بالإنترنت.</p>';
+        return;
+      }
+      s.eps.forEach(function(ep, i){
+        var card = document.createElement("div");
+        card.className = "clip-card";
+        card.setAttribute("role", "button"); card.setAttribute("tabindex", "0");
+        var grow = document.createElement("span"); grow.className = "grow";
+        var sk = document.createElement("span"); sk.className = "sk"; sk.textContent = ep.t || ("الحلقة " + (i + 1));
+        var ct = document.createElement("span"); ct.className = "ct"; ct.textContent = "الحلقة " + toArDigits(i + 1) + " • مشاهدة داخل التطبيق";
+        grow.appendChild(sk); grow.appendChild(ct);
+        var play = document.createElement("span"); play.className = "play"; play.textContent = "▶";
+        card.appendChild(grow); card.appendChild(play);
+        card.setAttribute("aria-label", "مشاهدة: " + (ep.t || ""));
+        function open(){ openProgPlayer(ep.t || PROG_CUR.title, ep.id, s.pl); }
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", function(ev){ if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); open(); } });
+        box.appendChild(card);
+      });
+    }
+    function openProgram(id){
+      var p = progFind(id); if (!p) return;
+      PROG_CUR = p; PROG_SEASON = 0;
+      var t = $("progTitle"); if (t) t.textContent = p.title;
+      var b = $("progBy"); if (b) b.textContent = p.by;
+      renderProgSeasons(); renderProgEps();
+      go("program");
+    }
+    function openProgPlayer(title, vid, pl){
+      var f = $("ytPlayer"); if (!f || !vid) return;
+      f.src = "https://www.youtube.com/embed/" + vid + "?rel=0" + (pl ? "&list=" + pl : "");
+      var pb = $("playerBack");
+      if (pb){ pb.setAttribute("data-goto", "program"); pb.textContent = "→ رجوع إلى الحلقات"; }
+      var t = document.querySelector("#view-player #playerTitle");
+      if (t) t.textContent = title;
+      var link = $("playerYtLink");
+      if (link) link.href = "https://www.youtube.com/watch?v=" + vid;
+      go("player");
+    }
+    renderPrograms();
+    (function loadPrograms(){
+      function useData(d){ if (d && d.programs && d.programs.length){ PROG_DATA = d; renderPrograms(); } }
+      try {
+        fetch("https://drsabryfayez-bit.github.io/khair-rafeeq/programs.json?t=" + Date.now(), { cache: "no-store" })
+          .then(function(r){ if (!r.ok) throw new Error("p"); return r.json(); })
+          .then(useData)
+          .catch(function(){
+            fetchJsonAsset("assets/programs.json").then(useData).catch(function(){});
+          });
+      } catch (e) {
+        fetchJsonAsset("assets/programs.json").then(useData).catch(function(){});
+      }
+    })();
+    </script>
 </body>
 </html>
