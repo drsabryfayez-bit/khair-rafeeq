@@ -1346,6 +1346,16 @@
         <p class="muted center" style="margin-top:12px">البث من القنوات والإذاعات الرسمية لأصحابها، وحقوقه محفوظة لهم.</p>
       </section>
 
+
+      <section class="view" id="view-liveplayer">
+        <p style="margin:0 0 6px"><button class="btn" type="button" data-goto="live">→ رجوع إلى البث المباشر</button></p>
+        <h2 class="sec-title"><span class="bar"></span><span id="livePlayerTitle"></span> <span class="live-badge"><span class="live-dot"></span>مباشر</span></h2>
+        <div class="card" style="padding:0; overflow:hidden; margin-bottom:12px; background:#000">
+          <video id="liveVideo" controls playsinline style="width:100%; display:block; background:#000" poster=""></video>
+        </div>
+        <p class="muted center" style="margin:0">البث يعمل هنا داخل التطبيق مباشرة من القناة الرسمية.</p>
+      </section>
+
       <!-- ================= SEARCH ================= -->
       <section class="view" id="view-search">
         <h2 class="sec-title"><span class="bar"></span>🔍 <span data-i18n="searchTitle">البحث الشامل</span></h2>
@@ -1793,7 +1803,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.17";
+    var APP_VERSION = "3.18";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest";
     function versionIsNewer(remote, local){
@@ -6005,14 +6015,14 @@ var LIVE = null, liveRadioIdx = -1;
 var LIVE_BUNDLED = {
   "updated": "2026-12-25",
   "channels": [
-    {"id": "makkah", "name": "الحرم المكي الشريف", "sub": "قناة القرآن الكريم — هيئة الإذاعة والتلفزيون السعودية", "yt": "IsJTAdC3-Jw"},
-    {"id": "madinah", "name": "المسجد النبوي الشريف", "sub": "قناة السنة النبوية — هيئة الإذاعة والتلفزيون السعودية", "yt": "lsOqkXH9reI"},
-    {"id": "hayah", "name": "دولة التلاوة — قناة الحياة", "sub": "حلقات «دولة التلاوة» على قناة الحياة: الجمعة والسبت ٩:٠٠ مساءً بتوقيت القاهرة", "yt": null, "fallback": "tilawa"}
+    {"id": "makkah", "name": "الحرم المكي الشريف", "sub": "قناة القرآن الكريم — هيئة الإذاعة والتلفزيون السعودية", "hls": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8", "icon": "🕋"},
+    {"id": "madinah", "name": "المسجد النبوي الشريف", "sub": "قناة السنة النبوية — هيئة الإذاعة والتلفزيون السعودية", "hls": "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8", "icon": "🕌"},
+    {"id": "hayah", "name": "دولة التلاوة — قناة الحياة", "sub": "حلقات «دولة التلاوة» على قناة الحياة: الجمعة والسبت ٩:٠٠ مساءً بتوقيت القاهرة", "hls": null, "fallback": "tilawa"}
   ],
   "radios": [
     {"name": "إذاعة القرآن الكريم — السعودية", "url": "https://stream.radiojar.com/0tpy1h0kxtzuv"},
     {"name": "إذاعة القرآن الكريم — القاهرة", "url": "https://stream.radiojar.com/8s5u5tpdtwzuv"},
-    {"name": "إذاعة القرآن الكريم — مكة المكرمة", "url": "https://n05.radiojar.com/4wqre23fytzuv"}
+    {"name": "إذاعة القرآن الكريم — مكة المكرمة", "url": "https://stream.radiojar.com/4wqre23fytzuv"}
   ]
 };
 function liveLoad(){
@@ -6023,18 +6033,21 @@ function liveLoad(){
     .catch(function(){ return LIVE_BUNDLED; })
     .then(function(d){ LIVE = (d && d.channels) ? d : LIVE_BUNDLED; return LIVE; });
 }
-function openLiveChannel(ch){
-  var f = $("ytPlayer"); if (!f) return;
-  if (playCtx.mode === "radio") hidePlayer();
-  f.src = "https://www.youtube.com/embed/" + ch.yt + "?rel=0&autoplay=1";
-  var pb = $("playerBack");
-  if (pb){ pb.setAttribute("data-goto", "live"); pb.textContent = "→ رجوع إلى البث المباشر"; }
-  var t = document.querySelector("#view-player #playerTitle");
-  if (t) t.textContent = ch.name + " — بث مباشر";
-  var link = $("playerYtLink");
-  if (link) link.href = "https://www.youtube.com/watch?v=" + ch.yt;
-  go("player");
+function stopLiveVideo(){
+  var v = $("liveVideo");
+  if (v){ try { v.pause(); } catch (e) {} v.removeAttribute("src"); try { v.load(); } catch (e) {} }
 }
+function openLivePlayer(ch){
+  var v = $("liveVideo"); if (!v) return;
+  if (playCtx.mode === "radio") hidePlayer();
+  var t = $("livePlayerTitle"); if (t) t.textContent = ch.name;
+  v.src = ch.hls;
+  go("liveplayer");
+  var p = v.play(); if (p && p.catch) p.catch(function(){});
+}
+document.querySelectorAll("[data-goto], [data-nav]").forEach(function(b){
+  b.addEventListener("click", function(){ if (b.getAttribute("data-goto") !== "liveplayer") stopLiveVideo(); });
+});
 function liveRender(){
   if (!LIVE) return;
   var box = $("liveChannels"); if (!box) return;
@@ -6043,11 +6056,11 @@ function liveRender(){
     var card = document.createElement("div");
     card.className = "clip-card";
     card.setAttribute("role", "button"); card.setAttribute("tabindex", "0");
-    if (ch.yt){
-      var img = document.createElement("img");
-      img.className = "live-thumb"; img.alt = ""; img.loading = "lazy";
-      img.src = "https://i.ytimg.com/vi/" + ch.yt + "/hqdefault.jpg";
-      card.appendChild(img);
+    if (ch.icon){
+      var ic = document.createElement("span");
+      ic.style.cssText = "font-size:34px; flex:none; width:52px; text-align:center";
+      ic.textContent = ch.icon;
+      card.appendChild(ic);
     }
     var grow = document.createElement("span"); grow.className = "grow";
     var sk = document.createElement("span"); sk.className = "sk"; sk.textContent = ch.name;
@@ -6055,15 +6068,15 @@ function liveRender(){
     grow.appendChild(sk); grow.appendChild(ct);
     card.appendChild(grow);
     var side = document.createElement("span");
-    if (ch.yt){
+    if (ch.hls){
       side.innerHTML = '<span class="live-badge"><span class="live-dot"></span>مباشر</span>';
     } else {
       side.innerHTML = '<span class="live-soon">الجمعة والسبت ٩ م</span>';
     }
     card.appendChild(side);
     var act = function(){
-      if (ch.yt) openLiveChannel(ch);
-      else { toast("حلقات «دولة التلاوة» تُبث على قناة الحياة الجمعة والسبت ٩:٠٠ مساءً بتوقيت القاهرة — وهذا موعد ظهور البث هنا"); go("tilawa"); }
+      if (ch.hls) openLivePlayer(ch);
+      else { toast("قناة الحياة لا توفّر بثًا مباشرًا يعمل داخل التطبيقات — الحلقات المسجلة متاحة في قسم «دولة التلاوة»"); go("tilawa"); }
     };
     card.addEventListener("click", act);
     card.addEventListener("keydown", function(ev){ if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); act(); } });
