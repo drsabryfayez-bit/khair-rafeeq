@@ -953,6 +953,7 @@
           <button class="tile" data-goto="ask" type="button"><span class="ic">❓</span><span class="tt">اسأل المصحف</span><div class="ds">ماذا يقول القرآن عن الصبر والرزق والهم والتوبة؟ آيات مع التفسير الميسّر</div></button>
           <button class="tile" data-goto="tilawa-check" type="button"><span class="ic">🎙️</span><span class="tt">مصحح التلاوة</span><div class="ds">تجريبي — سمّع من حفظك أو صحّح تلاوتك بالصوت وكلمات ملونة</div></button>
           <button class="tile" data-goto="voice" type="button"><span class="ic">🗣️</span><span class="tt">الأوامر الصوتية</span><div class="ds">تجريبي — قل: افتح سورة الكهف، شغّل سورة يس، أذكار الصباح…</div></button>
+          <button class="tile" data-goto="groups" type="button"><span class="ic">👥</span><span class="tt">المجموعات والتحديات</span><div class="ds">ختمة جماعية مع أهلك وأصحابك وتحديات أذكار واستماع — بكود مشاركة بسيط وبدون حسابات</div></button>
           <button class="tile" data-goto="settings" type="button"><span class="ic">⚙️</span><span class="tt" data-i18n="tSettings">الإعدادات والتنبيهات والأذان</span><div class="ds" data-i18n="tSettingsD">الوضع الليلي • اللغة • تنبيهات الصلاة والأذان • العمل دون إنترنت • مصادر المحتوى</div></button>
         </div>
 
@@ -1704,6 +1705,86 @@
         </div>
       </section>
 
+      <!-- ================= GROUPS & CHALLENGES (المجموعات والتحديات) ================= -->
+      <section class="view" id="view-groups">
+        <h2 class="sec-title"><span class="bar"></span>👥 المجموعات والتحديات</h2>
+        <p class="muted" style="margin:0 0 10px">ختمة جماعية وتحديات عبادة بينك وبين أهلك وأصحابك — بدون حسابات ولا تسجيل: الكود هو مفتاح مجموعتك، شاركه مع من تثق بهم فقط.</p>
+        <p class="c1err" id="grpErr" style="display:none"></p>
+        <div class="card" style="margin-bottom:12px">
+          <p style="font-weight:800; margin:0 0 8px">🙋 اسمك (يظهر لأعضاء مجموعاتك)</p>
+          <input class="c1in" id="grpMyName" type="text" maxlength="30" placeholder="مثال: أبو أحمد" autocomplete="off" />
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <p style="font-weight:800; margin:0 0 8px">📖 ختمة جماعية جديدة</p>
+          <input class="c1in" id="grpKhatmaTitle" type="text" maxlength="40" placeholder="اسم الختمة — مثال: ختمة العائلة" autocomplete="off" />
+          <button class="btn gold" type="button" id="grpCreateKhatma" style="width:100%; justify-content:center; min-height:50px">ابدأ الختمة وأنشئ الكود</button>
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <p style="font-weight:800; margin:0 0 8px">🏆 تحدي جديد</p>
+          <input class="c1in" id="grpChTitle" type="text" maxlength="40" placeholder="اسم التحدي — مثال: تحدي الأذكار" autocomplete="off" />
+          <div style="display:flex; gap:8px; flex-wrap:wrap">
+            <select class="c1in" id="grpChMetric" style="flex:2 1 160px">
+              <option value="azkar">📿 الأذكار</option>
+              <option value="salawat">🤲 الصلوات على النبي ﷺ</option>
+              <option value="listen">🎧 دقائق الاستماع</option>
+              <option value="read">📖 جلسات القراءة</option>
+            </select>
+            <input class="c1in" id="grpChTarget" type="number" min="1" inputmode="numeric" placeholder="الهدف" style="flex:1 1 90px" />
+            <input class="c1in" id="grpChDays" type="number" min="1" max="90" inputmode="numeric" value="7" style="flex:1 1 90px" />
+          </div>
+          <p class="muted" style="margin:0 0 8px; font-size:13px">الهدف يُقاس من نشاطك المسجّل داخل التطبيق خلال أيام التحدي (الخانة الوسطى: الهدف، والأخيرة: عدد الأيام).</p>
+          <button class="btn gold" type="button" id="grpCreateChallenge" style="width:100%; justify-content:center; min-height:50px">ابدأ التحدي وأنشئ الكود</button>
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <p style="font-weight:800; margin:0 0 8px">🔑 انضم بكود</p>
+          <input class="c1in" id="grpJoinCode" type="text" maxlength="8" placeholder="كود المجموعة — ٦ أحرف وأرقام" autocomplete="off" style="direction:ltr; text-align:center; letter-spacing:2px; text-transform:uppercase" />
+          <button class="btn primary" type="button" id="grpJoinBtn" style="width:100%; justify-content:center; min-height:50px">انضم للمجموعة</button>
+        </div>
+        <div class="card">
+          <p style="font-weight:800; margin:0 0 8px">📚 مجموعاتي</p>
+          <div id="grpMyList"></div>
+        </div>
+      </section>
+
+      <!-- ================= GROUP ROOM ================= -->
+      <section class="view" id="view-room">
+        <h2 class="sec-title"><span class="bar"></span><span id="rmTitle">مجموعة</span> <span class="c1badge" id="rmKindBadge"></span></h2>
+        <p class="c1err" id="rmErr" style="display:none"></p>
+        <div class="card" style="margin-bottom:12px; text-align:center">
+          <p class="muted" style="margin:0">كود المجموعة — أعطِه لمن تريد انضمامه</p>
+          <p id="rmCode" style="font-size:32px; font-weight:900; letter-spacing:4px; direction:ltr; margin:6px 0 10px; color:var(--brand)">------</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center">
+            <button class="btn gold" type="button" id="rmShare">📤 مشاركة</button>
+            <button class="btn" type="button" id="rmRefresh">🔄 تحديث</button>
+            <button class="btn" type="button" id="rmLeave">🚪 مغادرة</button>
+          </div>
+        </div>
+        <div class="card" id="rmKhatmaBox" style="margin-bottom:12px; display:none">
+          <p style="font-weight:800; margin:0 0 6px">📖 تقدّمي في الختمة: <b id="rmMyPages">٠</b> من ٦٠٤ صفحة</p>
+          <div class="progress-line"><i id="rmMyBar"></i></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px">
+            <button class="btn primary c1pgbtn" type="button" data-d="1">+١ صفحة</button>
+            <button class="btn primary c1pgbtn" type="button" data-d="5">+٥ صفحات</button>
+            <button class="btn primary c1pgbtn" type="button" data-d="20">+٢٠ صفحة</button>
+            <button class="btn c1pgbtn" type="button" data-d="-1">−١</button>
+          </div>
+          <p class="muted" style="margin:0 0 10px; font-size:13px">كل عضو يقرأ من حيث وصل — وبمجموع الصفحات بتكمل الختمة</p>
+          <p style="font-weight:800; margin:0 0 6px">مجموع المجموعة</p>
+          <div class="progress-line"><i id="rmGroupBar"></i></div>
+          <p class="muted" id="rmGroupLbl" style="margin:0">…</p>
+        </div>
+        <div class="card" id="rmChallengeBox" style="margin-bottom:12px; display:none">
+          <p style="font-weight:800; margin:0 0 6px">🏆 <span id="rmChInfo">…</span></p>
+          <p style="margin:0">تقدّمي حتى الآن: <b id="rmMyProg">٠</b></p>
+          <p class="muted" style="margin:6px 0 0; font-size:13px">يُحسب تلقائيًا من نشاطك داخل التطبيق (الأذكار والاستماع والقراءة والصلاة على النبي ﷺ) خلال أيام التحدي.</p>
+        </div>
+        <div class="card">
+          <p style="font-weight:800; margin:0 0 8px">👥 الأعضاء</p>
+          <div id="rmMembers"><p class="muted" style="margin:0">…</p></div>
+        </div>
+        <p style="margin-top:12px"><button class="btn" type="button" data-goto="groups" style="width:100%; justify-content:center">→ كل مجموعاتي</button></p>
+      </section>
+
       <section class="view" id="view-hajj">
         <h2 class="sec-title"><span class="bar"></span>🕋 <span data-i18n="hajjTitle">مناسك الحج والعمرة</span></h2>
         <div class="seg" role="tablist" aria-label="اختر النسك">
@@ -2031,7 +2112,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.24";
+    var APP_VERSION = "3.25";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest/download/Khair-Rafeeq.apk";
     function versionIsNewer(remote, local){
@@ -7926,6 +8007,530 @@ body.parents-on .sec-title{ font-size:1.32em; }
   window.KR_WAVE_B2 = {
     normAr: normAr, wordsOf: wordsOf, diffWords: diffWords, hideFlags: hideFlags,
     matchCommand: matchCommand, SHORT_SURAHS: SHORT_SURAHS, VC_COMMANDS: VC_COMMANDS
+  };
+})();
+</script>
+
+<style>
+/* ===== Wave C1 (v3.25): المجموعات والتحديات ===== */
+.c1in{ width:100%; box-sizing:border-box; padding:11px 12px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-size:16px; margin-bottom:8px; }
+.c1err{ color:#d9534f; font-weight:700; margin:0 0 10px; }
+.c1badge{ font-size:12px; background:var(--gold,#C9A227); color:#12284B; border-radius:999px; padding:2px 10px; vertical-align:middle; font-weight:800; }
+.c1room{ display:block; width:100%; text-align:right; background:var(--bg-soft); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:8px; font:inherit; color:var(--ink); cursor:pointer; }
+.c1room-t{ display:block; font-weight:800; font-size:16px; margin-bottom:2px; }
+.c1room-d{ display:block; font-size:13px; color:var(--ink-soft); font-weight:700; }
+.c1member{ margin-bottom:10px; }
+.c1member-h{ display:flex; justify-content:space-between; gap:8px; font-weight:700; margin-bottom:4px; font-size:14.5px; }
+.c1member .progress-line{ margin-bottom:0; }
+</style>
+
+<script>
+/* ===== Wave C1 (v3.25): المجموعات والتحديات + عدّاد الاستخدام =====
+   Self-contained block. Top level only defines functions, registers
+   listeners and assigns window.KR_WAVE_C1. Cross-block helpers
+   (lsGet/lsSet/go/toast/toArDigits/shareCard) are called inside
+   functions/handlers only, each behind typeof/try guards. Backend:
+   Supabase REST (anon key). Write strategy (verified): POST insert;
+   on 409 -> PATCH (members) / swallow (pings). NEVER merge-upserts.
+   Every network failure is silent app-wide; group views show
+   «تعذر الاتصال — تحقق من الإنترنت» and the rest of the app is
+   untouched. */
+(function(){
+  "use strict";
+
+  var KR_VER = "3.25";
+  var SB_URL = "https://sindyylflxajfqbeatkc.supabase.co";
+  var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpbmR5eWxmbHhhamZxYmVhdGtjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMzA4ODQsImV4cCI6MjExMzgwNjg4NH0.g_CHH4msAveO9kIWYXCC4J7onpvLSNZkUdQ7KXwhv_o";
+  var APP_LINK = "https://drsabryfayez-bit.github.io/khair-rafeeq/";
+  var OFFLINE_MSG = "تعذر الاتصال — تحقق من الإنترنت";
+  var TOTAL_PAGES = 604;
+
+  /* ---------------- safe wrappers ---------------- */
+  function $(id){ return document.getElementById(id); }
+  function lsG(k, d){ try { var v = lsGet(k, d); return (v === undefined || v === null) ? d : v; } catch(e){ return d; } }
+  function lsS(k, v){ try { lsSet(k, v); } catch(e){} }
+  function say(m){ try { if (typeof toast === "function") toast(m); } catch(e){} }
+  function arN(n){ try { return toArDigits(String(n)); } catch(e){ return String(n); } }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+  function goSafe(v){ try { go(v); } catch(e){} }
+  function pad2(n){ return ("0" + n).slice(-2); }
+  function dayKey(d){ return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function normKey(k){
+    var p = String(k).split("-"); if (p.length !== 3) return null;
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    if (!y || !m || !d) return null;
+    return y + "-" + pad2(m) + "-" + pad2(d);
+  }
+  function val(id){ var el = $(id); return el ? (el.value || "") : ""; }
+  function showErr(id, msg){ var el = $(id); if (el){ el.textContent = msg || ""; el.style.display = msg ? "" : "none"; } }
+  function busy(id, on){ var el = $(id); if (el) el.disabled = !!on; }
+
+  /* ---------------- device identity + usage ping ---------------- */
+  function deviceId(){
+    var d = lsG("kr_device", null);
+    if (d && typeof d === "string" && d.length >= 8) return d;
+    var u = null;
+    try { if (window.crypto && typeof crypto.randomUUID === "function") u = crypto.randomUUID(); } catch(e){}
+    if (!u){
+      u = "d" + Date.now().toString(16) + "-" +
+          Math.floor(Math.random() * 4294967296).toString(16) +
+          Math.floor(Math.random() * 4294967296).toString(16);
+    }
+    lsS("kr_device", u);
+    return u;
+  }
+  function platformOf(){
+    try {
+      if (location.protocol === "file:") return "apk";
+      var ua = navigator.userAgent || "";
+      if (/iphone|ipad|ipod/i.test(ua)) return "ios";
+      if (/android/i.test(ua)) return "android";
+    } catch(e){}
+    return "web";
+  }
+  function sendPing(){
+    try {
+      var body = { device_id: deviceId(), day: dayKey(new Date()), platform: platformOf(), version: KR_VER };
+      sb("kr_pings", { method: "POST", body: body }).then(function(){}, function(){});
+    } catch(e){}
+  }
+
+  /* ---------------- Supabase REST helper (never throws) ---------------- */
+  function sb(path, opts){
+    opts = opts || {};
+    var headers = { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" };
+    if (opts.prefer) headers["Prefer"] = opts.prefer;
+    var init = { method: opts.method || "GET", headers: headers };
+    if (opts.body !== undefined) init.body = JSON.stringify(opts.body);
+    return fetch(SB_URL + "/rest/v1/" + path, init).then(function(r){
+      return r.text().then(function(t){
+        var j = null;
+        try { j = t ? JSON.parse(t) : null; } catch(e){}
+        return { status: r.status, ok: r.ok, json: j, text: t };
+      });
+    });
+  }
+  function memberFilter(code){
+    return "kr_members?room_code=eq." + encodeURIComponent(code) + "&device_id=eq." + encodeURIComponent(deviceId());
+  }
+
+  /* ---------------- membership (local) ---------------- */
+  function myRooms(){ var r = lsG("kr_my_rooms", []); return Array.isArray(r) ? r : []; }
+  function membership(code){
+    var rs = myRooms();
+    for (var i = 0; i < rs.length; i++) if (rs[i].code === code) return rs[i];
+    return null;
+  }
+  function saveMembership(code, name, kind, title, meta, progress){
+    var rs = myRooms().filter(function(x){ return x.code !== code; });
+    rs.push({ code: code, name: name, kind: kind, title: title || code, meta: meta || {}, progress: progress || 0, ts: Date.now() });
+    lsS("kr_my_rooms", rs);
+  }
+  function dropMembership(code){ lsS("kr_my_rooms", myRooms().filter(function(x){ return x.code !== code; })); }
+  function cachedProgress(code){ var m = membership(code); return m ? (parseInt(m.progress, 10) || 0) : 0; }
+  function setCachedProgress(code, p){
+    var rs = myRooms(), hit = false;
+    rs.forEach(function(x){ if (x.code === code){ x.progress = p; hit = true; } });
+    if (hit) lsS("kr_my_rooms", rs);
+  }
+  function storedName(){ return lsG("kr_my_name", "") || ""; }
+
+  /* ---------------- room code ---------------- */
+  var CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  function genCode(){
+    var s = "";
+    for (var i = 0; i < 6; i++) s += CODE_CHARS.charAt(Math.floor(Math.random() * CODE_CHARS.length));
+    return s;
+  }
+
+  /* ---------------- server operations ---------------- */
+  function fetchRoom(code){
+    return sb("kr_rooms?code=eq." + encodeURIComponent(code) + "&select=*").then(function(res){
+      if (!res.ok) throw new Error("http" + res.status);
+      var rows = Array.isArray(res.json) ? res.json : [];
+      return rows.length ? rows[0] : null;
+    });
+  }
+  function fetchMembers(code){
+    return sb("kr_members?room_code=eq." + encodeURIComponent(code) + "&select=*&order=progress.desc").then(function(res){
+      if (!res.ok) throw new Error("http" + res.status);
+      return Array.isArray(res.json) ? res.json : [];
+    });
+  }
+  /* POST member; on 409 (already a member) PATCH name+progress. */
+  function postMember(code, name, progress){
+    var body = { room_code: code, device_id: deviceId(), name: name, progress: progress || 0, updated_at: new Date().toISOString() };
+    return sb("kr_members", { method: "POST", body: body }).then(function(res){
+      if (res.status === 409){
+        return sb(memberFilter(code), { method: "PATCH", body: { name: name, progress: progress || 0, updated_at: new Date().toISOString() } });
+      }
+      return res;
+    });
+  }
+  /* PATCH my progress; if no row matched, re-join silently via postMember. */
+  function pushProgress(code, progress){
+    return sb(memberFilter(code), { method: "PATCH", prefer: "return=representation", body: { progress: progress, updated_at: new Date().toISOString() } }).then(function(res){
+      var rows = Array.isArray(res.json) ? res.json : null;
+      if (res.ok && rows && rows.length === 0){
+        var m = membership(code);
+        return postMember(code, m ? (m.name || storedName() || "صديق") : (storedName() || "صديق"), progress);
+      }
+      return res;
+    });
+  }
+  function createRoomFlow(kind, title, meta, name){
+    var code = genCode();
+    function tryOnce(isRetry){
+      return sb("kr_rooms", { method: "POST", prefer: "return=representation", body: { code: code, kind: kind, title: title, meta: meta || {} } }).then(function(res){
+        if (res.status === 409 && !isRetry){ code = genCode(); return tryOnce(true); }
+        if (!res.ok) throw new Error("room-create-" + res.status);
+        return postMember(code, name, 0).then(function(mres){
+          if (!mres.ok) throw new Error("member-create-" + mres.status);
+          var room = { code: code, kind: kind, title: title, meta: meta || {} };
+          saveMembership(code, name, kind, title, meta || {}, 0);
+          return room;
+        });
+      });
+    }
+    return tryOnce(false);
+  }
+  function joinFlow(code, name){
+    return fetchRoom(code).then(function(room){
+      if (!room) return null;
+      var did = deviceId();
+      var body = { room_code: code, device_id: did, name: name, progress: 0, updated_at: new Date().toISOString() };
+      return sb("kr_members", { method: "POST", body: body }).then(function(res){
+        function after(){
+          return fetchMembers(code).then(function(members){
+            var mine = 0;
+            members.forEach(function(x){ if (x.device_id === did) mine = x.progress || 0; });
+            saveMembership(code, name, room.kind, room.title, room.meta || {}, mine);
+            return room;
+          });
+        }
+        if (res.status === 409){
+          /* already a member: refresh my display name only, keep progress */
+          return sb(memberFilter(code), { method: "PATCH", body: { name: name, updated_at: new Date().toISOString() } }).then(after);
+        }
+        if (!res.ok) throw new Error("join-" + res.status);
+        return after();
+      });
+    });
+  }
+
+  /* ---------------- challenge math (from kr_actlog) ---------------- */
+  var METRIC_LBL = { azkar: "الأذكار", listen: "دقائق الاستماع", salawat: "الصلوات على النبي ﷺ", read: "جلسات القراءة" };
+  function challengeProgress(meta){
+    if (!meta || !METRIC_LBL[meta.metric]) return 0;
+    var days = parseInt(meta.days, 10) || 7;
+    var d0 = new Date((meta.start || dayKey(new Date())) + "T12:00:00");
+    if (isNaN(d0.getTime())) return 0;
+    var raw = lsG("kr_actlog", {});
+    var L = {};
+    if (raw && typeof raw === "object"){
+      Object.keys(raw).forEach(function(k){ var nk = normKey(k); if (nk) L[nk] = raw[k]; });
+    }
+    var total = 0;
+    for (var i = 0; i < days; i++){
+      var rec = L[dayKey(new Date(d0.getTime() + i * 86400000))];
+      if (!rec) continue;
+      if (meta.metric === "listen") total += Math.floor((rec.listen || 0) / 60);
+      else if (meta.metric === "azkar") total += rec.azkar || 0;
+      else if (meta.metric === "salawat") total += rec.salawat || 0;
+      else if (meta.metric === "read") total += rec.read || 0;
+    }
+    return total;
+  }
+  function challengeDaysLeft(meta){
+    if (!meta) return 0;
+    var days = parseInt(meta.days, 10) || 7;
+    var d0 = new Date((meta.start || dayKey(new Date())) + "T12:00:00");
+    if (isNaN(d0.getTime())) return 0;
+    var left = Math.ceil((d0.getTime() + days * 86400000 - Date.now()) / 86400000);
+    return Math.max(0, left);
+  }
+  function clampPages(n){ n = parseInt(n, 10) || 0; if (n < 0) n = 0; if (n > TOTAL_PAGES) n = TOTAL_PAGES; return n; }
+  function groupPct(members){
+    var sum = 0;
+    (members || []).forEach(function(m){ sum += clampPages(m && m.progress); });
+    return { sum: sum, pct: Math.min(100, Math.round(sum / TOTAL_PAGES * 100)) };
+  }
+
+  /* ---------------- groups home ---------------- */
+  function requireName(){
+    var n = (val("grpMyName") || "").trim() || storedName();
+    if (!n){ say("اكتب اسمك أولًا"); var el = $("grpMyName"); if (el && el.focus) try { el.focus(); } catch(e){} return null; }
+    lsS("kr_my_name", n);
+    return n;
+  }
+  function renderMyRooms(){
+    var box = $("grpMyList"); if (!box) return;
+    var rs = myRooms();
+    if (!rs.length){
+      box.innerHTML = '<p class="muted" style="margin:0">لا توجد مجموعات بعد — أنشئ ختمة أو تحديًا بالأعلى، أو انضم بكود وصلك من صديق.</p>';
+      return;
+    }
+    var h = "";
+    rs.forEach(function(r){
+      var lbl = r.kind === "challenge"
+        ? "🏆 تحدي — تقدّمي: " + arN(r.progress || 0)
+        : "📖 ختمة — صفحاتي: " + arN(r.progress || 0) + " من ٦٠٤";
+      h += '<button class="c1room" type="button" data-room-open="' + esc(r.code) + '"><span class="c1room-t">' + esc(r.title || r.code) + '</span><span class="c1room-d">' + lbl + ' • الكود: <b dir="ltr">' + esc(r.code) + "</b></span></button>";
+    });
+    box.innerHTML = h;
+  }
+  function renderGroupsHome(){
+    var nm = $("grpMyName");
+    if (nm && !nm.value) nm.value = storedName();
+    showErr("grpErr", "");
+    renderMyRooms();
+  }
+  function onCreateKhatma(){
+    var name = requireName(); if (!name) return;
+    var title = (val("grpKhatmaTitle") || "").trim() || "ختمة جماعية";
+    busy("grpCreateKhatma", true);
+    createRoomFlow("khatma", title, {}, name).then(function(room){
+      busy("grpCreateKhatma", false);
+      say("تم إنشاء الختمة 🎉 شارك الكود: " + room.code);
+      enterRoom(room);
+    }, function(){ busy("grpCreateKhatma", false); showErr("grpErr", OFFLINE_MSG); });
+  }
+  function onCreateChallenge(){
+    var name = requireName(); if (!name) return;
+    var title = (val("grpChTitle") || "").trim() || "تحدي جديد";
+    var metric = val("grpChMetric") || "azkar";
+    var target = parseInt(val("grpChTarget"), 10) || 0;
+    var days = parseInt(val("grpChDays"), 10) || 7;
+    if (days < 1) days = 1; if (days > 90) days = 90;
+    if (target <= 0){ say("حدّد هدف التحدي أولًا"); return; }
+    var meta = { metric: metric, target: target, days: days, start: dayKey(new Date()) };
+    busy("grpCreateChallenge", true);
+    createRoomFlow("challenge", title, meta, name).then(function(room){
+      busy("grpCreateChallenge", false);
+      say("تم إنشاء التحدي 🎉 شارك الكود: " + room.code);
+      enterRoom(room);
+    }, function(){ busy("grpCreateChallenge", false); showErr("grpErr", OFFLINE_MSG); });
+  }
+  function onJoin(){
+    var name = requireName(); if (!name) return;
+    var code = (val("grpJoinCode") || "").trim().toUpperCase();
+    if (code.length < 4){ say("اكتب كود المجموعة أولًا"); return; }
+    busy("grpJoinBtn", true);
+    joinFlow(code, name).then(function(room){
+      busy("grpJoinBtn", false);
+      if (!room){ say("الكود غير صحيح"); return; }
+      say("انضممت إلى «" + room.title + "» 🎉");
+      enterRoom(room);
+    }, function(){ busy("grpJoinBtn", false); showErr("grpErr", OFFLINE_MSG); });
+  }
+
+  /* ---------------- room view ---------------- */
+  var curRoom = null, curMembers = [], myPages = 0, pgTimer = null;
+  function enterRoom(room){
+    curRoom = room; curMembers = [];
+    goSafe("room");
+    renderRoomShell();
+    refreshRoom();
+  }
+  function openRoom(code){
+    showErr("grpErr", "");
+    fetchRoom(code).then(function(room){
+      if (!room){ say("الكود غير صحيح"); return; }
+      enterRoom(room);
+    }, function(){
+      var m = membership(code);
+      if (m){
+        curRoom = { code: code, kind: m.kind, title: m.title || code, meta: m.meta || {} };
+        curMembers = [];
+        goSafe("room");
+        renderRoomShell();
+        showErr("rmErr", OFFLINE_MSG);
+        renderOfflineRoom();
+      } else {
+        say(OFFLINE_MSG);
+      }
+    });
+  }
+  function renderRoomShell(){
+    if (!curRoom) return;
+    var t = $("rmTitle"); if (t) t.textContent = curRoom.title || curRoom.code;
+    var b = $("rmKindBadge"); if (b) b.textContent = curRoom.kind === "challenge" ? "🏆 تحدي" : "📖 ختمة جماعية";
+    var c = $("rmCode"); if (c) c.textContent = curRoom.code;
+    var kb = $("rmKhatmaBox"); if (kb) kb.style.display = curRoom.kind === "khatma" ? "" : "none";
+    var cb = $("rmChallengeBox"); if (cb) cb.style.display = curRoom.kind === "challenge" ? "" : "none";
+    var mb = $("rmMembers"); if (mb) mb.innerHTML = '<p class="muted" style="margin:0">جارٍ التحميل…</p>';
+  }
+  function sortMembers(){
+    curMembers.sort(function(a, b2){ return (b2.progress || 0) - (a.progress || 0); });
+  }
+  function renderMembers(){
+    var box = $("rmMembers"); if (!box || !curRoom) return;
+    if (!curMembers.length){
+      box.innerHTML = '<p class="muted" style="margin:0">لا أعضاء ظاهرون بعد — شارك الكود ودَعُ أصدقاءك.</p>';
+      return;
+    }
+    sortMembers();
+    var did = deviceId();
+    var target = curRoom.kind === "challenge" ? (parseInt(curRoom.meta && curRoom.meta.target, 10) || 0) : TOTAL_PAGES;
+    var unit = curRoom.kind === "challenge" ? (METRIC_LBL[curRoom.meta && curRoom.meta.metric] || "") : "صفحة";
+    var h = "";
+    curMembers.forEach(function(m){
+      var p = curRoom.kind === "challenge" ? (parseInt(m.progress, 10) || 0) : clampPages(m.progress);
+      var pct = target > 0 ? Math.min(100, Math.round(p / target * 100)) : 0;
+      var win = curRoom.kind === "challenge" && target > 0 && p >= target;
+      var nm = esc(m.name || "عضو") + (m.device_id === did ? " (أنت)" : "") + (win ? " 🏆 وصل للهدف" : "");
+      var vl = curRoom.kind === "challenge"
+        ? arN(p) + " / " + arN(target) + " " + esc(unit)
+        : arN(p) + " / ٦٠٤ صفحة";
+      h += '<div class="c1member"><div class="c1member-h"><span>' + nm + "</span><span>" + vl + '</span></div><div class="progress-line"><i style="width:' + pct + '%"></i></div></div>';
+    });
+    box.innerHTML = h;
+  }
+  function renderKhatma(){
+    var mp = $("rmMyPages"); if (mp) mp.textContent = arN(myPages);
+    var mb = $("rmMyBar"); if (mb) mb.style.width = Math.round(myPages / TOTAL_PAGES * 100) + "%";
+    var src = curMembers.length ? curMembers : [{ progress: myPages }];
+    var g = groupPct(src);
+    var gb = $("rmGroupBar"); if (gb) gb.style.width = g.pct + "%";
+    var gl = $("rmGroupLbl"); if (gl) gl.textContent = "أنجزت المجموعة " + arN(g.sum) + " من ٦٠٤ صفحة (" + arN(g.pct) + "٪)";
+  }
+  function renderChallenge(p){
+    if (!curRoom) return;
+    var meta = curRoom.meta || {};
+    var unit = METRIC_LBL[meta.metric] || "";
+    var left = challengeDaysLeft(meta);
+    var info = $("rmChInfo");
+    if (info) info.textContent = "الهدف: " + arN(parseInt(meta.target, 10) || 0) + " " + unit + " خلال " + arN(parseInt(meta.days, 10) || 7) + " أيام — " + (left > 0 ? ("باقي " + arN(left) + " يوم") : "انتهت مدة التحدي");
+    var mp = $("rmMyProg"); if (mp) mp.textContent = arN(p) + " " + unit;
+  }
+  function renderOfflineRoom(){
+    if (!curRoom) return;
+    if (curRoom.kind === "khatma"){ myPages = cachedProgress(curRoom.code); renderKhatma(); }
+    else renderChallenge(challengeProgress(curRoom.meta));
+    var mb = $("rmMembers");
+    if (mb && !curMembers.length) mb.innerHTML = '<p class="muted" style="margin:0">' + OFFLINE_MSG + "</p>";
+  }
+  function refreshRoom(){
+    if (!curRoom) return;
+    fetchMembers(curRoom.code).then(function(members){
+      curMembers = members || [];
+      showErr("rmErr", "");
+      var did = deviceId(), me = null;
+      curMembers.forEach(function(m){ if (m.device_id === did) me = m; });
+      if (curRoom.kind === "challenge"){
+        var p = challengeProgress(curRoom.meta);
+        setCachedProgress(curRoom.code, p);
+        renderChallenge(p);
+        renderMembers();
+        if (!me || (me.progress || 0) !== p){
+          pushProgress(curRoom.code, p).then(function(res){
+            if (res && res.ok){
+              if (me) me.progress = p;
+              else curMembers.push({ device_id: did, name: storedName() || "أنا", progress: p });
+              renderMembers();
+            }
+          }, function(){});
+        }
+      } else {
+        myPages = me ? clampPages(me.progress) : cachedProgress(curRoom.code);
+        renderKhatma();
+        renderMembers();
+      }
+    }, function(){
+      showErr("rmErr", OFFLINE_MSG);
+      renderOfflineRoom();
+    });
+  }
+  function pushMyPages(){
+    if (!curRoom) return;
+    var p = myPages, did = deviceId();
+    setCachedProgress(curRoom.code, p);
+    pushProgress(curRoom.code, p).then(function(res){
+      if (res && res.ok){
+        showErr("rmErr", "");
+        for (var i = 0; i < curMembers.length; i++) if (curMembers[i].device_id === did) curMembers[i].progress = p;
+        renderKhatma();
+        renderMembers();
+      } else {
+        showErr("rmErr", OFFLINE_MSG);
+      }
+    }, function(){ showErr("rmErr", OFFLINE_MSG); });
+  }
+  function adjustPages(d){
+    if (!curRoom || curRoom.kind !== "khatma") return;
+    myPages = clampPages(myPages + d);
+    renderKhatma();
+    if (pgTimer) clearTimeout(pgTimer);
+    pgTimer = setTimeout(pushMyPages, 700);
+  }
+  function shareRoom(){
+    if (!curRoom) return;
+    var text = "انضم إلى " + (curRoom.kind === "challenge" ? "تحدي" : "ختمة") + " «" + (curRoom.title || "") + "» في تطبيق «خير رفيق» 📖\nكود المجموعة: " + curRoom.code + "\nافتح التطبيق واختر «المجموعات والتحديات» ثم «انضم بكود».\nحمّل التطبيق: " + APP_LINK;
+    try {
+      if (navigator.share){ navigator.share({ title: "خير رفيق", text: text }).then(function(){}, function(){}); return; }
+    } catch(e){}
+    try {
+      if (typeof shareCard === "function"){ shareCard({ text: text, ref: "مجموعتي في خير رفيق", font: 34 }); return; }
+    } catch(e){}
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ say("تم نسخ نص المشاركة"); }, function(){ say("كود المجموعة: " + curRoom.code); });
+        return;
+      }
+    } catch(e){}
+    say("كود المجموعة: " + curRoom.code);
+  }
+  function leaveRoom(){
+    if (!curRoom) return;
+    dropMembership(curRoom.code);
+    curRoom = null; curMembers = [];
+    say("غادرت المجموعة (من جهازك فقط)");
+    renderMyRooms();
+    goSafe("groups");
+  }
+
+  /* ---------------- delegated clicks ---------------- */
+  document.addEventListener("click", function(e){
+    if (!e.target || !e.target.closest) return;
+    var ro = e.target.closest("[data-room-open]");
+    if (ro){ openRoom(ro.getAttribute("data-room-open")); return; }
+    if (e.target.closest('[data-goto="groups"]')) setTimeout(renderGroupsHome, 60);
+  });
+
+  /* ---------------- boot ---------------- */
+  function bind(id, ev, fn){ var el = $(id); if (el && el.addEventListener) el.addEventListener(ev, fn); }
+  function boot(){
+    var nm = $("grpMyName");
+    if (nm){
+      nm.value = storedName();
+      nm.addEventListener("change", function(){ lsS("kr_my_name", (nm.value || "").trim()); });
+    }
+    bind("grpCreateKhatma", "click", onCreateKhatma);
+    bind("grpCreateChallenge", "click", onCreateChallenge);
+    bind("grpJoinBtn", "click", onJoin);
+    bind("rmShare", "click", shareRoom);
+    bind("rmRefresh", "click", function(){ refreshRoom(); });
+    bind("rmLeave", "click", leaveRoom);
+    var pgs = document.querySelectorAll(".c1pgbtn");
+    for (var i = 0; i < pgs.length; i++){
+      pgs[i].addEventListener("click", function(){ adjustPages(parseInt(this.getAttribute("data-d"), 10) || 0); });
+    }
+    renderMyRooms();
+    setTimeout(function(){ try { sendPing(); } catch(e){} }, 3000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
+  /* test hooks (used by the staging smoke test only) */
+  window.KR_WAVE_C1 = {
+    KR_VER: KR_VER, deviceId: deviceId, platformOf: platformOf, genCode: genCode,
+    clampPages: clampPages, groupPct: groupPct, challengeProgress: challengeProgress,
+    challengeDaysLeft: challengeDaysLeft, postMember: postMember, pushProgress: pushProgress,
+    createRoomFlow: createRoomFlow, joinFlow: joinFlow, sendPing: sendPing,
+    memberFilter: memberFilter, METRIC_LBL: METRIC_LBL,
+    setRoom: function(r){ curRoom = r; curMembers = []; },
+    adjustPages: adjustPages,
+    getMyPages: function(){ return myPages; }
   };
 })();
 </script>
