@@ -403,6 +403,38 @@
       .inapp-note.show{ display:block; }
       #installCard.ios-prominent{ border:2px solid var(--gold); background:linear-gradient(180deg, var(--gold-soft), var(--card) 72%); box-shadow:var(--shadow); }
       #installCard.ios-prominent h3{ color:var(--gold-ink); font-size:19px; }
+
+      /* ---------- Mushaf pages ---------- */
+      .mushaf-modes{ display:flex; gap:8px; margin-bottom:12px; }
+      .msh-mode{ flex:1; padding:11px; border-radius:12px; border:1px solid var(--line); background:var(--card-2); color:var(--ink); font-weight:800; font-size:15px; cursor:pointer; }
+      .msh-mode.on{ background:var(--brand-2); color:#fff; border-color:var(--brand-2); }
+      .mushaf-colors{ display:flex; gap:9px; flex-wrap:wrap; margin-bottom:10px; align-items:center; }
+      .msh-swatch{ width:42px; height:42px; border-radius:50%; border:2px solid var(--line); cursor:pointer; padding:0; flex:0 0 42px; }
+      .msh-swatch.on{ border-color:var(--gold); box-shadow:0 0 0 3px var(--gold-soft); }
+      .msh-swatch.sw-light{ background:#ffffff; }
+      .msh-swatch.sw-sepia{ background:#f3e5c3; }
+      .msh-swatch.sw-dark{ background:#101613; }
+      .msh-swatch.sw-green{ background:#dcead8; }
+      .msh-chip.on{ background:var(--gold); border-color:var(--gold); color:#231a00; }
+      .mushaf-info{ text-align:center; font-weight:800; margin:2px 0 10px; font-size:15.5px; }
+      .mushaf-imgwrap{ text-align:center; }
+      .mushaf-imgwrap img{ max-width:100%; border-radius:10px; box-shadow:0 4px 18px rgba(0,0,0,.25); background:#fff; }
+      .mushaf-imgwrap img.sepia{ filter:sepia(.38) contrast(.97) brightness(1.02); }
+      .mushaf-txtwrap{ border-radius:14px; padding:20px 18px; border:1px solid var(--line); }
+      .mushaf-txtwrap.t-white{ background:#ffffff; color:#191919; }
+      .mushaf-txtwrap.t-cream{ background:#f7ecd2; color:#3a2c14; }
+      .mushaf-txtwrap.t-green{ background:#e6f1e2; color:#14301c; }
+      .mushaf-txtwrap.t-dark{ background:#0c130e; color:#e9f2e9; }
+      .mushaf-text{ font-family:"Amiri Quran","Amiri",serif; line-height:2.25; text-align:justify; direction:rtl; }
+      .mushaf-text .msh-surah-head{ display:block; text-align:center; font-weight:800; background:rgba(180,140,40,.16); border:1px solid rgba(180,140,40,.45); border-radius:10px; padding:6px 10px; margin:14px 0 10px; font-size:.8em; }
+      .mushaf-text .msh-basmala{ display:block; text-align:center; margin:4px 0 8px; }
+      .mushaf-text .msh-ayah-end{ color:#a07d1c; font-size:.76em; white-space:nowrap; }
+      .mushaf-txtwrap.t-dark .msh-ayah-end{ color:var(--gold); }
+      .mushaf-fontrow{ display:flex; gap:8px; justify-content:center; margin-top:14px; }
+      .mushaf-nav{ display:flex; gap:8px; align-items:center; justify-content:space-between; margin-top:12px; }
+      .mushaf-jump{ display:flex; gap:6px; align-items:center; }
+      .mushaf-jump input{ width:76px; text-align:center; padding:9px; border-radius:10px; border:1px solid var(--line); background:var(--card-2); color:var(--ink); font-weight:700; }
+
       /* ---------- Audio player bar ---------- */
       .player{
         position:fixed; right:10px; left:10px; z-index:55;
@@ -730,6 +762,7 @@
         <div class="grid2">
           <button class="tile" data-goto="reciters" type="button"><span class="ic">🎙️</span><span class="tt">القرّاء</span><div class="ds">اختر شيخك بالصورة والاسم — والضغط عليه يفتح المصحف بصوته</div></button>
           <button class="tile" data-goto="quran" type="button"><span class="ic">📖</span><span class="tt">المصحف الكامل</span><div class="ds">١١٤ سورة — قراءة واستماع</div></button>
+          <button class="tile" data-goto="mushaf" type="button"><span class="ic">📖</span><span class="tt">المصحف بالصفحات</span><div class="ds">مصحف المدينة ٦٠٤ صفحة — مصوّر ونصّي وبألوان مريحة للعين</div></button>
           <button class="tile" data-goto="azkar" type="button"><span class="ic">🌅</span><span class="tt">الأذكار</span><div class="ds">الصباح والمساء وبعد الصلاة</div></button>
           <button class="tile" data-goto="tasbih" type="button"><span class="ic">📿</span><span class="tt">السبحة الإلكترونية</span><div class="ds">عدّاد تسبيح بلمسة واحدة</div></button>
           <button class="tile" data-goto="more" type="button"><span class="ic">🕋</span><span class="tt">القبلة ورمضان</span><div class="ds">اتجاه القبلة وعدّاد رمضان</div></button>
@@ -797,6 +830,7 @@
         <div id="surahListBox">
           <h2 class="sec-title"><span class="bar"></span>المصحف الشريف — ١١٤ سورة</h2>
           <button class="btn gold" type="button" data-open-reciters style="width:100%; justify-content:center; margin:0 0 12px">🎙️ القارئ الحالي: <span id="curReciterName">مشاري راشد العفاسي</span> — اضغط لتغييره من معرض الشيوخ بالصور</button>
+          <button class="btn" type="button" data-goto="mushaf" style="width:100%; justify-content:center; margin:0 0 12px">📖 قراءة بالصفحات — مصحف المدينة (٦٠٤ صفحة)</button>
           <div class="toolbar">
             <input type="search" id="surahSearch" placeholder="ابحث باسم السورة أو رقمها…" aria-label="بحث في السور" />
           </div>
@@ -834,6 +868,55 @@
             <button class="btn" id="prevSurah" type="button">السورة السابقة</button>
             <button class="btn" id="nextSurah" type="button">السورة التالية ←</button>
           </div>
+        </div>
+      </section>
+
+      <!-- ================= MUSHAF PAGES ================= -->
+      <section class="view" id="view-mushaf">
+        <h2 class="sec-title"><span class="bar"></span>📖 المصحف بالصفحات — مصحف المدينة المنورة</h2>
+        <div class="card" style="margin-bottom:14px">
+          <div class="mushaf-modes">
+            <button type="button" class="msh-mode on" id="mshModeImg">🖼️ المصحف المصوّر</button>
+            <button type="button" class="msh-mode" id="mshModeTxt">✍️ المصحف النصّي</button>
+          </div>
+          <div id="mshImgOpts">
+            <div class="mushaf-colors">
+              <span class="muted" style="font-weight:700">لون الصفحة:</span>
+              <button type="button" class="msh-swatch sw-light" data-imgtheme="light" aria-label="فاتح"></button>
+              <button type="button" class="msh-swatch sw-sepia" data-imgtheme="sepia" aria-label="كريمي"></button>
+              <button type="button" class="msh-swatch sw-dark" data-imgtheme="dark" aria-label="ليلي"></button>
+              <span class="muted" style="font-weight:700">النسخة:</span>
+              <button type="button" class="btn msh-chip on" id="mshStyleMadani">عادية</button>
+              <button type="button" class="btn msh-chip" id="mshStyleTajweed">🌈 تجويد ملوّن</button>
+            </div>
+          </div>
+          <div id="mshTxtOpts" style="display:none">
+            <div class="mushaf-colors">
+              <span class="muted" style="font-weight:700">لون الصفحة:</span>
+              <button type="button" class="msh-swatch sw-light" data-txttheme="white" aria-label="أبيض"></button>
+              <button type="button" class="msh-swatch sw-sepia" data-txttheme="cream" aria-label="كريمي"></button>
+              <button type="button" class="msh-swatch sw-green" data-txttheme="green" aria-label="أخضر فاتح"></button>
+              <button type="button" class="msh-swatch sw-dark" data-txttheme="dark" aria-label="ليلي"></button>
+            </div>
+          </div>
+          <div class="mushaf-info" id="mshInfo">الصفحة ١ من ٦٠٤</div>
+          <div class="mushaf-imgwrap" id="mshImgWrap">
+            <img id="mshImg" alt="صفحة من مصحف المدينة المنورة">
+            <p class="muted" id="mshImgErr" style="display:none">تعذّر تحميل صورة الصفحة — الصور تُجلب من الإنترنت، تحقق من الاتصال ثم قلّب الصفحة.</p>
+          </div>
+          <div class="mushaf-txtwrap t-white" id="mshTxtWrap" style="display:none">
+            <div class="mushaf-text" id="mshTxt"></div>
+            <div class="mushaf-fontrow">
+              <button type="button" class="btn" id="mshFontMinus">A− تصغير الخط</button>
+              <button type="button" class="btn" id="mshFontPlus">A+ تكبير الخط</button>
+            </div>
+          </div>
+          <div class="mushaf-nav">
+            <button type="button" class="btn" id="mshPrev">الصفحة السابقة</button>
+            <span class="mushaf-jump"><input id="mshJump" type="number" min="1" max="604" inputmode="numeric" aria-label="رقم الصفحة"><button type="button" class="btn" id="mshGo">اذهب</button></span>
+            <button type="button" class="btn" id="mshNext">الصفحة التالية</button>
+          </div>
+          <p class="muted" style="text-align:center; margin:10px 0 0">اسحب بإصبعك يمينًا أو يسارًا لتقليب الصفحات — وآخر صفحة وقفت عندها بتتحفظ لوحدها.</p>
         </div>
       </section>
 
@@ -1182,9 +1265,22 @@
           <div class="set-row">
             <div class="grow"><div class="t" data-i18n="adhanVoiceT">صوت الأذان</div><div class="d" data-i18n="adhanVoiceD">اختر المؤذن واستمع لمعاينته. يُستخدم نفس الصوت لكل الصلوات المفعّلة.</div></div>
             <select id="adhanVoiceSel" aria-label="صوت الأذان">
-              <option value="azan1">الأذان — النغمة الأولى</option>
-              <option value="azan2">الأذان — النغمة الثانية</option>
-              <option value="azan3">الأذان — النغمة الثالثة</option>
+              <option value="makkah">أذان الحرم المكي — الشيخ علي أحمد ملا</option>
+              <option value="madina">أذان الحرم المدني — المسجد النبوي</option>
+              <option value="aqsa">أذان المسجد الأقصى — القدس</option>
+              <option value="alafasy">مشاري راشد العفاسي</option>
+              <option value="rifaat">محمد رفعت</option>
+              <option value="toubar">نصر الدين طوبار</option>
+              <option value="toubarfajr">نصر الدين طوبار — أذان الفجر</option>
+              <option value="naqshbandi">الشيخ سيد النقشبندي</option>
+              <option value="abdulbasit">عبد الباسط عبد الصمد</option>
+              <option value="mustafaismail">مصطفى إسماعيل</option>
+              <option value="minshawi">محمد صديق المنشاوي</option>
+              <option value="banna">محمود علي البنا</option>
+              <option value="shuaisha">أبو العينين شعيشع</option>
+              <option value="naina">أحمد نعينع</option>
+              <option value="qatami">ناصر القطامي</option>
+              <option value="dosari">ياسر الدوسري</option>
             </select>
             <button class="btn" id="adhanPreviewBtn" type="button">▶ <span data-i18n="preview">معاينة</span></button>
           </div>
@@ -1239,7 +1335,7 @@
 
       <footer>
         «خير رفيق» — مصحف كامل بالرسم العثماني وتلاوات صوتية.<br />
-        نص المصحف والصوتيات من شبكة AlQuran Cloud وmp3quran، ومواقيت الصلاة من Aladhan، وحلقات السيرة الصوتية من مواقع أصحابها الرسمية وبودكاست السيرة النبوية، ومقاطع «أجمل المقاطع الصوتية» من أرشيف الإنترنت archive.org، وصور القرّاء من ويكيميديا كومنز. صدقة جارية — لا تنسونا من دعائكم.
+        نص المصحف والصوتيات من شبكة AlQuran Cloud وmp3quran، ومواقيت الصلاة من Aladhan، وحلقات السيرة الصوتية من مواقع أصحابها الرسمية وبودكاست السيرة النبوية، ومقاطع «أجمل المقاطع الصوتية» من أرشيف الإنترنت archive.org، وصور القرّاء من ويكيميديا كومنز، وصفحات المصحف المصوّرة من أرشيف صفحات مصحف المدينة (KFGQPC) عبر GitHub، وأصوات الأذان من أرشيف المؤذنين على GitHub وislamcan. صدقة جارية — لا تنسونا من دعائكم.
       </footer>
     </div>
 
@@ -1362,7 +1458,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "2.6";
+    var APP_VERSION = "2.7";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest";
     function versionIsNewer(remote, local){
@@ -1763,6 +1859,121 @@
       b.addEventListener("click", function(){ renderReciters(); go("reciters"); });
     });
     renderReciters();
+
+
+    /* ============ Mushaf pages (images + text, colour themes) ============ */
+    var MSH = {
+      mode: lsGet("kr_msh_mode", "img"),
+      page: Math.min(604, Math.max(1, parseInt(lsGet("kr_msh_page", 1), 10) || 1)),
+      imgTheme: lsGet("kr_msh_imgtheme", "light"),
+      style: lsGet("kr_msh_style", "madani"),
+      txtTheme: lsGet("kr_msh_txttheme", "white"),
+      font: parseInt(lsGet("kr_msh_font", 27), 10) || 27,
+      pages: null, started: false
+    };
+    var _mshP = null;
+    function loadMushafPages(){
+      if (!_mshP) _mshP = fetchJsonAsset("assets/mushaf-pages.json").catch(function(e){ _mshP = null; throw e; });
+      return _mshP;
+    }
+    function mshImgUrls(page){
+      var repo = MSH.style === "tajweed" ? "mushaf-tajweed-cdn" : "mushaf-madani-cdn";
+      var theme = MSH.imgTheme === "dark" ? "dark" : "light";
+      return {
+        js: "https://cdn.jsdelivr.net/gh/SakinaDevGroup/" + repo + "@main/" + theme + "/p" + page + ".png",
+        raw: "https://raw.githubusercontent.com/SakinaDevGroup/" + repo + "/main/" + theme + "/p" + page + ".png"
+      };
+    }
+    function mshRender(){
+      var entry = MSH.pages ? MSH.pages[MSH.page - 1] : null;
+      var surahName = entry ? SURAHS[entry.seg[0][0] - 1][0] : "";
+      $("mshInfo").textContent = "الصفحة " + toArDigits(MSH.page) + " من ٦٠٤" + (entry ? " — الجزء " + toArDigits(entry.j) + " — سورة " + surahName : "");
+      $("mshModeImg").classList.toggle("on", MSH.mode === "img");
+      $("mshModeTxt").classList.toggle("on", MSH.mode === "txt");
+      $("mshImgOpts").style.display = MSH.mode === "img" ? "" : "none";
+      $("mshTxtOpts").style.display = MSH.mode === "txt" ? "" : "none";
+      $("mshImgWrap").style.display = MSH.mode === "img" ? "" : "none";
+      $("mshTxtWrap").style.display = MSH.mode === "txt" ? "" : "none";
+      document.querySelectorAll("[data-imgtheme]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-imgtheme") === MSH.imgTheme); });
+      document.querySelectorAll("[data-txttheme]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-txttheme") === MSH.txtTheme); });
+      $("mshStyleMadani").classList.toggle("on", MSH.style === "madani");
+      $("mshStyleTajweed").classList.toggle("on", MSH.style === "tajweed");
+      if (MSH.mode === "img"){
+        var u = mshImgUrls(MSH.page), img = $("mshImg");
+        $("mshImgErr").style.display = "none";
+        img.classList.toggle("sepia", MSH.imgTheme === "sepia");
+        img.onerror = function(){
+          if (img.src !== u.raw){ img.src = u.raw; }
+          else { $("mshImgErr").style.display = ""; }
+        };
+        img.src = u.js;
+        [MSH.page - 1, MSH.page + 1].forEach(function(p){
+          if (p >= 1 && p <= 604){ var pre = new Image(); pre.src = mshImgUrls(p).js; }
+        });
+      } else {
+        mshRenderText();
+      }
+      lsSet("kr_msh_page", MSH.page);
+    }
+    function mshRenderText(){
+      var wrap = $("mshTxtWrap"), box = $("mshTxt");
+      wrap.className = "mushaf-txtwrap t-" + MSH.txtTheme;
+      box.style.fontSize = MSH.font + "px";
+      if (!MSH.pages){ box.textContent = "جارٍ التحميل…"; return; }
+      var entry = MSH.pages[MSH.page - 1];
+      loadQuranText().then(function(Q){
+        var out = "";
+        entry.seg.forEach(function(seg){
+          var sn = seg[0], from = seg[1], to = seg[2];
+          if (from === 1){
+            out += '<span class="msh-surah-head">سورة ' + SURAHS[sn - 1][0] + '</span>';
+            if (sn !== 1 && sn !== 9) out += '<span class="msh-basmala">' + Q.s[0][0] + '</span>';
+          }
+          for (var a = from; a <= to; a++){
+            out += Q.s[sn - 1][a - 1] + ' <span class="msh-ayah-end">﴿' + toArDigits(a) + '﴾</span> ';
+          }
+        });
+        box.innerHTML = out;
+      }).catch(function(){ box.textContent = "تعذّر تحميل نص المصحف — تحقق من الاتصال."; });
+    }
+    function mshGo(page){
+      MSH.page = Math.min(604, Math.max(1, page));
+      mshRender();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function initMushaf(){
+      if (MSH.started){ mshRender(); return; }
+      MSH.started = true;
+      $("mshModeImg").addEventListener("click", function(){ MSH.mode = "img"; lsSet("kr_msh_mode", "img"); mshRender(); });
+      $("mshModeTxt").addEventListener("click", function(){ MSH.mode = "txt"; lsSet("kr_msh_mode", "txt"); mshRender(); });
+      document.querySelectorAll("[data-imgtheme]").forEach(function(b){
+        b.addEventListener("click", function(){ MSH.imgTheme = b.getAttribute("data-imgtheme"); lsSet("kr_msh_imgtheme", MSH.imgTheme); mshRender(); });
+      });
+      document.querySelectorAll("[data-txttheme]").forEach(function(b){
+        b.addEventListener("click", function(){ MSH.txtTheme = b.getAttribute("data-txttheme"); lsSet("kr_msh_txttheme", MSH.txtTheme); mshRender(); });
+      });
+      $("mshStyleMadani").addEventListener("click", function(){ MSH.style = "madani"; lsSet("kr_msh_style", "madani"); mshRender(); });
+      $("mshStyleTajweed").addEventListener("click", function(){ MSH.style = "tajweed"; lsSet("kr_msh_style", "tajweed"); mshRender(); });
+      $("mshPrev").addEventListener("click", function(){ mshGo(MSH.page - 1); });
+      $("mshNext").addEventListener("click", function(){ mshGo(MSH.page + 1); });
+      $("mshGo").addEventListener("click", function(){ var v = parseInt($("mshJump").value, 10); if (v) mshGo(v); });
+      $("mshFontPlus").addEventListener("click", function(){ MSH.font = Math.min(44, MSH.font + 2); lsSet("kr_msh_font", MSH.font); mshRenderText(); });
+      $("mshFontMinus").addEventListener("click", function(){ MSH.font = Math.max(18, MSH.font - 2); lsSet("kr_msh_font", MSH.font); mshRenderText(); });
+      var sx = null;
+      ["mshImgWrap", "mshTxtWrap"].forEach(function(id){
+        var el = $(id);
+        el.addEventListener("touchstart", function(e){ sx = e.changedTouches[0].clientX; }, { passive: true });
+        el.addEventListener("touchend", function(e){
+          if (sx === null) return;
+          var dx = e.changedTouches[0].clientX - sx; sx = null;
+          if (dx <= -48) mshGo(MSH.page + 1);
+          else if (dx >= 48) mshGo(MSH.page - 1);
+        }, { passive: true });
+      });
+      loadMushafPages().then(function(P){ MSH.pages = P; mshRender(); }).catch(function(){});
+      mshRender();
+    }
+    document.querySelectorAll('[data-goto="mushaf"]').forEach(function(b){ b.addEventListener("click", initMushaf); });
 
     /* ============ Audio player ============ */
     var audio = $("audioEl");
@@ -3414,15 +3625,54 @@
 
     /* ---------- Notifications + adhan scheduler ---------- */
     var ADHAN_URLS = {
+      makkah: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Ali_Ibn_Ahmad_Mala_1_-_Al_Haram_Al_Maki_%28%D8%B9%D9%84%D9%8A_%D8%A8%D9%86_%D8%A3%D8%AD%D9%85%D8%AF_%D9%85%D9%84%D8%A7_-_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D9%83%D9%8A%29.mp3",
+      madina: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Adhan_Al_Haram_Al_Madani_-_Al_Madinah_1_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A_-_%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9%29.mp3",
+      aqsa: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Adhan_Al_Aqsa_-_Jerusalem_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D9%89_-_%D8%A7%D9%84%D9%82%D8%AF%D8%B3%29.mp3",
+      alafasy: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Mishary_Al_Afasy_-_HQ_%28%D9%85%D8%B4%D8%A7%D8%B1%D9%8A_%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D8%B3%D9%8A%29.mp3",
+      rifaat: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Muhammad_Refaat_-_Cairo_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%B1%D9%81%D8%B9%D8%AA_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3",
+      toubar: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Nasreddine_Toubar_%28%D9%86%D8%B5%D8%B1_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%B7%D9%88%D8%A8%D8%A7%D8%B1%29.mp3",
+      toubarfajr: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Fajr_Adhan_by_Nasreddine_Toubar_%28%D8%A7%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%81%D8%AC%D8%B1_%D8%A8%D8%B5%D9%88%D8%AA_%D9%86%D8%B5%D8%B1_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%B7%D9%88%D8%A8%D8%A7%D8%B1%29.mp3",
+      naqshbandi: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Sheikh_Al_Naqshbandi_%28%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%A7%D9%84%D9%86%D9%82%D8%B4%D8%A8%D9%86%D8%AF%D9%89%29.mp3",
+      abdulbasit: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Abdulbasit_Abdusamad_1_-_Egypt_%28%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%A8%D8%A7%D8%B3%D8%B7_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B5%D9%85%D8%AF_-_%D9%85%D8%B5%D8%B1%29.mp3",
+      mustafaismail: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Mustafa_Ismail_-_Egypt_%28%D9%85%D8%B5%D8%B7%D9%81%D9%89_%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84_-_%D9%85%D8%B5%D8%B1%29.mp3",
+      minshawi: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Mohamed_Siddiq_El-Minshawi_-_Egypt_1_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%B5%D8%AF%D9%8A%D9%82_%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A7%D9%88%D9%8A_-_%D9%85%D8%B5%D8%B1%29.mp3",
+      banna: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Mahmoud_Ali_Al_Banna_-_Cairo_%28%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%B9%D9%84%D9%8A_%D8%A7%D9%84%D8%A8%D9%86%D8%A7_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3",
+      shuaisha: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Abul_Ainain_Shuaisha_-_Cairo_%28%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D8%B9%D9%8A%D9%86%D9%8A%D9%86_%D8%B4%D8%B9%D9%8A%D8%B4%D8%B9_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3",
+      naina: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Ahmed_Nuinaa_1_-_Egypt_%28%D8%A3%D8%AD%D9%85%D8%AF_%D9%86%D8%B9%D9%8A%D9%86%D8%B9_-_%D9%85%D8%B5%D8%B1%29.mp3",
+      qatami: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Nasser_Al_Qatami_-_HQ_%28%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%85%D9%8A%29.mp3",
+      dosari: "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Yasser_Al-Dosari_-_Saudi_Arabia_%28%D9%8A%D8%A7%D8%B3%D8%B1_%D8%A7%D9%84%D8%AF%D9%88%D8%B3%D8%B1%D9%8A_-_%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%29.mp3",
       azan1: "https://www.islamcan.com/audio/adhan/azan1.mp3",
       azan2: "https://www.islamcan.com/audio/adhan/azan2.mp3",
       azan3: "https://www.islamcan.com/audio/adhan/azan3.mp3"
     };
+    var ADHAN_ALT = {
+      makkah: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Ali_Ibn_Ahmad_Mala_1_-_Al_Haram_Al_Maki_%28%D8%B9%D9%84%D9%8A_%D8%A8%D9%86_%D8%A3%D8%AD%D9%85%D8%AF_%D9%85%D9%84%D8%A7_-_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D9%83%D9%8A%29.mp3",
+      madina: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Adhan_Al_Haram_Al_Madani_-_Al_Madinah_1_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A_-_%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9%29.mp3",
+      aqsa: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Adhan_Al_Aqsa_-_Jerusalem_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D9%89_-_%D8%A7%D9%84%D9%82%D8%AF%D8%B3%29.mp3",
+      alafasy: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Mishary_Al_Afasy_-_HQ_%28%D9%85%D8%B4%D8%A7%D8%B1%D9%8A_%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D8%B3%D9%8A%29.mp3",
+      rifaat: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Muhammad_Refaat_-_Cairo_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%B1%D9%81%D8%B9%D8%AA_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3",
+      toubar: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Nasreddine_Toubar_%28%D9%86%D8%B5%D8%B1_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%B7%D9%88%D8%A8%D8%A7%D8%B1%29.mp3",
+      toubarfajr: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Fajr_Adhan_by_Nasreddine_Toubar_%28%D8%A7%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%81%D8%AC%D8%B1_%D8%A8%D8%B5%D9%88%D8%AA_%D9%86%D8%B5%D8%B1_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%B7%D9%88%D8%A8%D8%A7%D8%B1%29.mp3",
+      naqshbandi: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Sheikh_Al_Naqshbandi_%28%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%A7%D9%84%D9%86%D9%82%D8%B4%D8%A8%D9%86%D8%AF%D9%89%29.mp3",
+      abdulbasit: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Abdulbasit_Abdusamad_1_-_Egypt_%28%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%A8%D8%A7%D8%B3%D8%B7_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B5%D9%85%D8%AF_-_%D9%85%D8%B5%D8%B1%29.mp3",
+      mustafaismail: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Mustafa_Ismail_-_Egypt_%28%D9%85%D8%B5%D8%B7%D9%81%D9%89_%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84_-_%D9%85%D8%B5%D8%B1%29.mp3",
+      minshawi: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Mohamed_Siddiq_El-Minshawi_-_Egypt_1_%28%D9%85%D8%AD%D9%85%D8%AF_%D8%B5%D8%AF%D9%8A%D9%82_%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A7%D9%88%D9%8A_-_%D9%85%D8%B5%D8%B1%29.mp3",
+      banna: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Mahmoud_Ali_Al_Banna_-_Cairo_%28%D9%85%D8%AD%D9%85%D9%88%D8%AF_%D8%B9%D9%84%D9%8A_%D8%A7%D9%84%D8%A8%D9%86%D8%A7_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3",
+      shuaisha: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Abul_Ainain_Shuaisha_-_Cairo_%28%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D8%B9%D9%8A%D9%86%D9%8A%D9%86_%D8%B4%D8%B9%D9%8A%D8%B4%D8%B9_-_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%29.mp3",
+      naina: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Ahmed_Nuinaa_1_-_Egypt_%28%D8%A3%D8%AD%D9%85%D8%AF_%D9%86%D8%B9%D9%8A%D9%86%D8%B9_-_%D9%85%D8%B5%D8%B1%29.mp3",
+      qatami: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Nasser_Al_Qatami_-_HQ_%28%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%85%D9%8A%29.mp3",
+      dosari: "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Yasser_Al-Dosari_-_Saudi_Arabia_%28%D9%8A%D8%A7%D8%B3%D8%B1_%D8%A7%D9%84%D8%AF%D9%88%D8%B3%D8%B1%D9%8A_-_%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%29.mp3"
+    };
+    var _adhanKey = null;
     var NOTIF = lsGet("kr_notif", null) || {
       pre: { Fajr: 10, Dhuhr: 10, Asr: 10, Maghrib: 10, Isha: 10 },
       adhan: { Fajr: true, Dhuhr: false, Asr: false, Maghrib: true, Isha: false },
-      voice: "azan1", morning: true, evening: true, wird: true, wirdTime: "21:00", kahf: true, fast: true
+      voice: "makkah", morning: true, evening: true, wird: true, wirdTime: "21:00", kahf: true, fast: true
     };
+    if (NOTIF.voice === "azan1") NOTIF.voice = "makkah";
+    else if (NOTIF.voice === "azan2") NOTIF.voice = "madina";
+    else if (NOTIF.voice === "azan3") NOTIF.voice = "aqsa";
+    if (!ADHAN_URLS[NOTIF.voice]) NOTIF.voice = "makkah";
     function saveNotif(){ lsSet("kr_notif", NOTIF); }
     var PRAYER_EN = { Fajr:"Fajr", Sunrise:"Sunrise", Dhuhr:"Dhuhr", Asr:"Asr", Maghrib:"Maghrib", Isha:"Isha" };
     function prayerName(key){
@@ -3438,9 +3688,16 @@
       } catch(e){}
     }
     var adhanEl = $("adhanEl");
+    adhanEl.addEventListener("error", function(){
+      if (_adhanKey && ADHAN_ALT[_adhanKey] && adhanEl.src !== ADHAN_ALT[_adhanKey]){
+        adhanEl.src = ADHAN_ALT[_adhanKey];
+        adhanEl.play().catch(function(){});
+      }
+    });
     function playAdhan(key){
       try { if (audio && !audio.paused) audio.pause(); } catch(e){}
-      adhanEl.src = ADHAN_URLS[NOTIF.voice] || ADHAN_URLS.azan1;
+      _adhanKey = ADHAN_URLS[NOTIF.voice] ? NOTIF.voice : "makkah";
+      adhanEl.src = ADHAN_URLS[_adhanKey];
       $("adhanBannerTxt").textContent = (KR_LANG === "en" ? "It is time for " : "حان الآن وقت صلاة ") + prayerName(key) + (KR_LANG === "en" ? " prayer" : "");
       $("adhanBanner").classList.add("show");
       adhanEl.play().catch(function(){
@@ -3593,7 +3850,8 @@
       if (previewOn){ stopAdhan(); previewOn = false; this.innerHTML = "▶ " + T("preview"); return; }
       previewOn = true;
       this.innerHTML = "⏸ " + (KR_LANG === "en" ? "Stop" : "إيقاف");
-      adhanEl.src = ADHAN_URLS[NOTIF.voice] || ADHAN_URLS.azan1;
+      _adhanKey = ADHAN_URLS[NOTIF.voice] ? NOTIF.voice : "makkah";
+      adhanEl.src = ADHAN_URLS[_adhanKey];
       adhanEl.play().catch(function(){ toast(KR_LANG === "en" ? "Preview needs an internet connection" : "المعاينة تحتاج اتصالًا بالإنترنت"); });
       adhanEl.onended = function(){ previewOn = false; var b = $("adhanPreviewBtn"); if (b) b.innerHTML = "▶ " + T("preview"); };
     });
