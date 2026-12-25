@@ -1669,7 +1669,7 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.11";
+    var APP_VERSION = "3.12";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest";
     function versionIsNewer(remote, local){
@@ -1938,9 +1938,15 @@
     });
 
     /* ============ Reciter select (synced) ============ */
+    /* Reciter keys in Arabic alphabetical order of the displayed name (Sabry, 2026-12-25) */
+    function sortedReciterKeys(){
+      return Object.keys(RECITERS).sort(function(a, b){
+        return RECITERS[a].name.localeCompare(RECITERS[b].name, "ar");
+      });
+    }
     (function buildReciterOptions(){
       var html = "";
-      Object.keys(RECITERS).forEach(function(k){
+      sortedReciterKeys().forEach(function(k){
         var r = RECITERS[k];
         var tag = "";
         if (r.surahs) tag = " — " + toArDigits(r.surahs.length) + " سورة متاحة";
@@ -2017,7 +2023,7 @@
       strip.innerHTML = "";
       var seen = {};
       var curBase = recBaseName(RECITERS[reciterKey].name);
-      Object.keys(RECITERS).forEach(function(k){
+      sortedReciterKeys().forEach(function(k){
         var r = RECITERS[k];
         var base = recBaseName(r.name);
         if (seen[base]) return;
@@ -2048,7 +2054,7 @@
       renderReciterStrip();
       var box = $("reciterGrid"); if (!box) return;
       box.innerHTML = "";
-      Object.keys(RECITERS).forEach(function(k){
+      sortedReciterKeys().forEach(function(k){
         var r = RECITERS[k];
         var card = document.createElement("button");
         card.type = "button";
