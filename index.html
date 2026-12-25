@@ -1803,9 +1803,9 @@
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.18";
+    var APP_VERSION = "3.19";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
-    var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest";
+    var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest/download/Khair-Rafeeq.apk";
     function versionIsNewer(remote, local){
       var a = String(remote).split("."), b = String(local).split(".");
       var n = Math.max(a.length, b.length);
@@ -1817,7 +1817,7 @@
       return false;
     }
     function showUpdateDialog(v){
-      if (location.protocol !== "file:") return; /* the dialog is for the Android APK only — web/iPhone updates itself silently */
+      if (location.protocol !== "file:" && !window.__SHELL_VERSION) return; /* APK only (old file shell or new remote shell) — web/iPhone updates itself silently */
       var m = $("updateModal"); if(!m) return;
       $("updateVer").textContent = "الإصدار " + toArDigits(v);
       m.classList.add("show");
@@ -1851,10 +1851,29 @@
           })
           .catch(function(){});
       }
+      /* Inside the v3.19+ Android shell (which loads this page from the web):
+         content is already fresh, but if the SHELL itself is old, offer the
+         APK update — the shell downloads and installs it in-app. */
+      if (window.__SHELL_VERSION) {
+        fetch(UPDATE_VERSION_URL + "?t=" + Date.now(), { cache:"no-store" })
+          .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
+          .then(function(j){
+            var v = (j && j.v != null) ? String(j.v) : "";
+            if (v && versionIsNewer(v, window.__SHELL_VERSION)) showUpdateDialog(v);
+          })
+          .catch(function(){});
+      }
     }
     $("updateNow").addEventListener("click", function(){
-      window.open(UPDATE_RELEASES_URL, "_blank");
       $("updateModal").classList.remove("show");
+      if (window.__SHELL_VERSION) {
+        /* the shell intercepts the .apk navigation: downloads it in-app and
+           opens the system installer when done — no browser, no file hunting */
+        toast("جارٍ تنزيل التحديث…");
+        window.location.href = UPDATE_RELEASES_URL;
+      } else {
+        window.open(UPDATE_RELEASES_URL, "_blank");
+      }
     });
     $("updateLater").addEventListener("click", function(){
       $("updateModal").classList.remove("show"); /* shows again on next launch while outdated */
