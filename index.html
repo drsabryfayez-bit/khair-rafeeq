@@ -1092,11 +1092,13 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
         <div class="grid2 compact">
           <button class="tile" data-goto="azkar" type="button"><span class="ic">🌅</span><span class="tt">الأذكار</span><div class="ds">الصباح والمساء وبعد الصلاة</div></button>
           <button class="tile" data-goto="hisn" type="button"><span class="ic">🤲</span><span class="tt" data-i18n="tHisn">أدعية حصن المسلم</span><div class="ds" data-i18n="tHisnD">الأدعية والأذكار بالمناسبة — ١٣٥ بابًا</div></button>
+          <button class="tile" data-goto="ruqyah" type="button"><span class="ic">🛡️</span><span class="tt">الرقية والأدعية</span><div class="ds">الرقية الشرعية من القرآن والسنة + أدعية لكل حال</div></button>
           <button class="tile" data-goto="dua" type="button"><span class="ic">🤲</span><span class="tt">الأدعية</span><div class="ds">أدعية قرآنية بصوت قارئك + أدعية نبوية من حصن المسلم</div></button>
           <button class="tile" data-goto="tasbih" type="button"><span class="ic">📿</span><span class="tt">السبحة الإلكترونية</span><div class="ds">خرز مرسوم وعدّاد تسبيح بلمسة واحدة</div></button>
           <button class="tile" data-goto="salawat" type="button"><span class="ic">🌹</span><span class="tt">مليون صلاة على النبي ﷺ</span><div class="ds">هدف جماعي لكل مستخدمي «خير رفيق» — صلِّ وساهم بعدّادك</div></button>
           <button class="tile" data-goto="ayahdesign" type="button"><span class="ic">🎨</span><span class="tt">تصميم الآية</span><div class="ds">آية أو آيات متتالية في بطاقة جميلة للمشاركة — قوالب زجاجية وطبيعية وكلاسيكية</div></button>
           <button class="tile" data-goto="tracker" type="button"><span class="ic">✅</span><span class="tt" data-i18n="tTracker">متابعة الصلوات</span><div class="ds" data-i18n="tTrackerD">جدول أسبوعي من السبت إلى الجمعة</div></button>
+          <button class="tile" data-goto="qada" type="button"><span class="ic">🌙</span><span class="tt">قضاء الصلوات</span><div class="ds">عدّاد الصلوات الفائتة — ما عليك وما قضيته</div></button>
           <button class="tile" data-goto="wird" type="button"><span class="ic">📗</span><span class="tt" data-i18n="tWird">الورد والختمة</span><div class="ds" data-i18n="tWirdD">وردك اليومي وخطة ختمة رمضان ٣٠ يومًا</div></button>
           <button class="tile" data-goto="favs" type="button"><span class="ic">⭐</span><span class="tt">المفضلة والعلامات</span><div class="ds">سور وآيات وصفحات وأدعية حفظتها</div></button>
         </div>
@@ -1236,6 +1238,7 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
           </div>
         </div>
         <div class="pt-grid" id="ptGrid"></div>
+        <div id="ptIqama"></div>
         <button class="pt-qibla" id="ptQiblaStrip" type="button">
           <span class="pt-qibla-ic">🕋</span>
           <span class="pt-qibla-tx"><b>القبلة</b><small id="ptQiblaDeg">— من الشمال</small></span>
@@ -1246,7 +1249,31 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
           <div class="pt-night-card"><div class="pt-night-lbl">🤲 الثلث الأخير من الليل</div><div class="pt-night-tm" id="ptLastThird">—</div></div>
         </div>
         <button class="pt-settings" id="ptSettingsRow" type="button"><span>⚙️ الإعدادات وطريقة الحساب</span><span class="pt-qibla-go">‹</span></button>
-        <p class="loc-note">طريقة الحساب: أم القرى — مكة المكرمة • منتصف الليل والثلث الأخير محسوبان من وقت المغرب إلى الفجر</p>
+        <p class="loc-note" id="ptMethodNote">طريقة الحساب: أم القرى — مكة المكرمة • منتصف الليل والثلث الأخير محسوبان من وقت المغرب إلى الفجر</p>
+        <div class="card" id="ptSetPanel" style="margin-bottom:14px">
+          <p style="font-weight:800; margin:0 0 4px">⚙️ طريقة الحساب ومذهب العصر</p>
+          <p class="muted" style="margin:0 0 10px">تُحفظ على جهازك وتُطبَّق فورًا على المواقيت هنا وفي الشاشة الرئيسية وإمساكية رمضان.</p>
+          <label style="display:block; font-weight:700; font-size:14px; margin-bottom:10px">طريقة الحساب
+            <select class="kr-select" id="psMethod" style="width:100%; margin-top:5px">
+              <option value="4">أم القرى — مكة المكرمة</option>
+              <option value="3">رابطة العالم الإسلامي</option>
+              <option value="2">الجمعية الإسلامية لأمريكا الشمالية</option>
+              <option value="5">الهيئة المصرية العامة للمساحة</option>
+              <option value="13">رئاسة الشؤون الدينية التركية (ديانت)</option>
+              <option value="1">جامعة العلوم الإسلامية — كراتشي</option>
+              <option value="8">دبي / الخليج</option>
+            </select>
+          </label>
+          <label style="display:block; font-weight:700; font-size:14px; margin-bottom:12px">مذهب صلاة العصر
+            <select class="kr-select" id="psAsr" style="width:100%; margin-top:5px">
+              <option value="standard">الشافعي والمالكي والحنبلي — الظل مثله</option>
+              <option value="hanafi">الحنفي — الظل مثليه (العصر أطول)</option>
+            </select>
+          </label>
+          <p style="font-weight:800; margin:0 0 4px">⏱️ الإقامة بعد الأذان (بالدقائق)</p>
+          <p class="muted" style="margin:0 0 10px">اضبط فاصل الإقامة لكل صلاة (٠–٣٠ دقيقة) وسيظهر وقت الإقامة تحت المواقيت أعلاه.</p>
+          <div id="psIqamaRows"></div>
+        </div>
       </section>
 
       <!-- ================= QURAN ================= -->
@@ -1660,6 +1687,14 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
           <p class="muted" style="margin:0" data-i18n="hisnIntro">الأدعية والأذكار مرتّبة بالمناسبة كما في كتاب «حصن المسلم» للشيخ سعيد بن وهف القحطاني رحمه الله — اختر الباب لعرض أذكاره، وكل ذكر قابل للمشاركة كصورة.</p>
           <label for="hisnSel" style="font-weight:800; font-size:14px; display:block; margin-top:10px" data-i18n="hisnPick">اختر الباب:</label>
           <select id="hisnSel" style="margin-top:8px; width:100%"></select>
+        </div>
+        <div class="card" id="hisnProgCard" style="margin-bottom:12px" hidden>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px">
+            <span style="font-weight:800" id="hisnProgTxt">—</span>
+            <button class="mini-btn" id="hisnReset" type="button">↺ إعادة الباب</button>
+          </div>
+          <div class="progress-line" style="margin:10px 0 0"><i id="hisnProgBar"></i></div>
+          <p class="muted" style="margin:8px 0 0">اضغط زر العدّ في كل ذكر حتى يكتمل عدده — وسينتقل بك التطبيق تلقائيًا إلى الذكر التالي.</p>
         </div>
         <div id="hisnList"></div>
       </section>
@@ -2207,6 +2242,35 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
         </div>
       </section>
 
+      <!-- ================= QADA TRACKER (v3.32) ================= -->
+      <section class="view" id="view-qada">
+        <h2 class="sec-title"><span class="bar"></span>🌙 قضاء الصلوات الفائتة</h2>
+        <div class="card" style="margin-bottom:12px">
+          <p class="muted" style="margin:0">سجّل ما فاتك من الصلوات لكل وقت، وعدّل الرقم بأزرار + و−، وكلما قضيتَ صلاةً اضغط اسمها في «صلّيتُ اليوم» بالأسفل فينقص ما عليك. كل شيء محفوظ على جهازك فقط.</p>
+          <div class="sal-big">
+            <div class="muted">مجموع الصلوات المتبقّية عليك</div>
+            <div class="sal-num" id="qadaTotal">٠</div>
+          </div>
+          <p class="muted center" id="qadaToday" style="margin:0"></p>
+        </div>
+        <div id="qadaList"></div>
+        <div class="card">
+          <p style="font-weight:800; margin:0 0 10px">✅ صلّيتُ اليوم قضاءً — اضغط اسم الصلاة:</p>
+          <div class="chips" id="qadaQuick"></div>
+        </div>
+      </section>
+
+      <!-- ================= RUQYAH + MOOD DUAS (v3.32) ================= -->
+      <section class="view" id="view-ruqyah">
+        <h2 class="sec-title"><span class="bar"></span>🛡️ الرقية الشرعية والأدعية</h2>
+        <div class="seg" role="tablist" id="rqSeg">
+          <button type="button" data-rq="quran" class="on">📖 من القرآن</button>
+          <button type="button" data-rq="sunnah">🤲 من السنة</button>
+          <button type="button" data-rq="mood">💚 أدعية حسب الحال</button>
+        </div>
+        <div id="rqBody"><p class="muted">جارٍ التحميل…</p></div>
+      </section>
+
       <!-- ================= RAMADAN (v3.30) ================= -->
       <section class="view" id="view-ramadan">
         <h2 class="sec-title"><span class="bar"></span>🌙 رمضان ١٤٤٨هـ</h2>
@@ -2341,9 +2405,11 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
 
     <!-- Audio player bar -->
     <div class="player" id="playerBar">
+      <div class="pb-prog" aria-hidden="true"><i id="pbProgFill"></i></div>
       <div class="in">
         <div class="row-top">
           <button id="playerClose" type="button" aria-label="إيقاف وإغلاق المشغل">✕</button>
+          <span class="pb-thumb" id="pbThumb" aria-hidden="true"><img id="pbThumbImg" alt="" style="display:none" /><span id="pbThumbMedal" style="display:none"></span></span>
           <div class="info">
             <div class="t" id="playerBarTitle">—</div>
             <div class="s" id="playerSub">—</div>
@@ -2536,7 +2602,7 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.31";
+    var APP_VERSION = "3.32";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest/download/Khair-Rafeeq.apk";
     function versionIsNewer(remote, local){
@@ -2898,7 +2964,13 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
       budair: "assets/reciters/budair.jpg",
       kalbani: "assets/reciters/kalbani.jpg",
       qasim: "assets/reciters/qasim.jpg",
-      badrturki: "assets/reciters/badrturki.jpg"
+      badrturki: "assets/reciters/badrturki.jpg",
+      luhaidan: "assets/reciters/luhaidan.jpg",
+      jalil: "assets/reciters/jalil.jpg",
+      abkar: "assets/reciters/abkar.jpg",
+      hassansaleh: "assets/reciters/hassansaleh.jpg",
+      mousa: "assets/reciters/mousa.jpg",
+      buaijan: "assets/reciters/buaijan.jpg"
     };
     /* Home strip: one entry per sheikh (first riwaya key), photo + name,
        horizontally scrollable under the hero. Tap = pickReciter, same as gallery. */
@@ -3577,7 +3649,12 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
     }
     function loadPrayers(lat, lon, label){
       var ts = Math.floor(Date.now()/1000);
-      fetch("https://api.aladhan.com/v1/timings/" + ts + "?latitude=" + lat + "&longitude=" + lon + "&method=4")
+      /* v3.32: calculation method + Asr school from kr_pray_settings
+         (defaults = Umm al-Qura / Shafi'i, i.e. the pre-3.32 behaviour) */
+      var _ps32 = {}; try { _ps32 = JSON.parse(localStorage.getItem("kr_pray_settings") || "{}") || {}; } catch(e){}
+      var _pm32 = [1,2,3,4,5,8,13].indexOf(+_ps32.method) >= 0 ? +_ps32.method : 4;
+      var _sc32 = _ps32.asr === "hanafi" ? 1 : 0;
+      fetch("https://api.aladhan.com/v1/timings/" + ts + "?latitude=" + lat + "&longitude=" + lon + "&method=" + _pm32 + "&school=" + _sc32)
         .then(function(r){ return r.json(); })
         .then(function(j){
           var t = j.data.timings, d = j.data.date;
@@ -3588,7 +3665,7 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
           if (label) $("cityChip").textContent = "📍 " + label;
           try {
             localStorage.setItem("kr_ptimes", JSON.stringify({
-              day: new Date().toDateString(), lat: lat, lon: lon,
+              day: new Date().toDateString(), lat: lat, lon: lon, method: _pm32, school: _sc32,
               times: prayerTimes, hijri: $("hijriDate").textContent
             }));
           } catch(e){}
@@ -4780,8 +4857,9 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
     }
 
     /* ---------- Local prayer-time calculation (Umm al-Qura) ----------
-       Standard solar algorithm (PrayTimes method): Fajr 18.5°,
+       Standard solar algorithm (PrayTimes method): defaults Fajr 18.5°,
        Isha = Maghrib + 90 min, Asr Shafi'i (factor 1). Used offline.
+       v3.32: angles/Asr factor come from kr_pray_settings when set.
        Results are expressed in the LOCATION's timezone — the same basis
        as the Aladhan API — never the viewer's device timezone. */
     function calcPrayerTimes(lat, lon, date){
@@ -4820,16 +4898,22 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
       var tzLon = Math.round(lon / 15);
       var tz = Math.abs(tzDevice - tzLon) <= 1 ? tzDevice : tzLon;
       function conv(t){ return t == null || isNaN(t) ? null : fix24(t + tz - lon / 15); }
-      var fajr = conv(sunAngleTime(18.5, "ccw"));
+      /* v3.32: method parameters from kr_pray_settings — [fajrAngle, ishaAngle | ishaMinutes>=60].
+         Default (4, Umm al-Qura) reproduces the pre-3.32 numbers exactly. */
+      var _ps32 = {}; try { _ps32 = JSON.parse(localStorage.getItem("kr_pray_settings") || "{}") || {}; } catch(e){}
+      var _MP32 = { 1:[18,18], 2:[15,15], 3:[18,17], 4:[18.5,90], 5:[19.5,17.5], 8:[18.2,18.2], 13:[18,17] };
+      var _mp32 = _MP32[_ps32.method] || _MP32[4];
+      var _asrF32 = _ps32.asr === "hanafi" ? 2 : 1;
+      var fajr = conv(sunAngleTime(_mp32[0], "ccw"));
       var sunrise = conv(sunAngleTime(0.833, "ccw"));
       var dhuhr = conv(midDay);
-      var asrAlt = deg(Math.atan(1 / (1 + Math.tan(rad(Math.abs(lat - sp.decl))))));
+      var asrAlt = deg(Math.atan(1 / (_asrF32 + Math.tan(rad(Math.abs(lat - sp.decl))))));
       /* sunAngleTime's angle is the negative of the sun's altitude (its
          -sin(angle) term), so Asr takes -asrAlt — passing 90 - asrAlt
          pushed Asr to late evening. */
       var asr = conv(sunAngleTime(-asrAlt, "cw"));
       var maghrib = conv(sunAngleTime(0.833, "cw"));
-      var isha = maghrib == null ? null : fix24(maghrib + 1.5);
+      var isha = _mp32[1] >= 60 ? (maghrib == null ? null : fix24(maghrib + _mp32[1] / 60)) : conv(sunAngleTime(_mp32[1], "cw"));
       function fmt(t){
         if (t == null) return "--:--";
         var hh = Math.floor(t), mm = Math.floor((t - hh) * 60);
@@ -4860,7 +4944,9 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
     function applyOfflinePrayers(lat, lon){
       try {
         var c = lsGet("kr_ptimes", null);
-        if (c && c.day === new Date().toDateString() && Math.abs(c.lat - lat) < 0.05 && Math.abs(c.lon - lon) < 0.05){
+        var _ps32 = {}; try { _ps32 = JSON.parse(localStorage.getItem("kr_pray_settings") || "{}") || {}; } catch(e){}
+        var _pm32 = [1,2,3,4,5,8,13].indexOf(+_ps32.method) >= 0 ? +_ps32.method : 4;
+        if (c && c.day === new Date().toDateString() && Math.abs(c.lat - lat) < 0.05 && Math.abs(c.lon - lon) < 0.05 && (c.method == null ? 4 : c.method) === _pm32){
           prayerTimes = c.times;
           if (c.hijri) $("hijriDate").textContent = c.hijri;
           renderPrayerGrid(); startCountdown();
@@ -7572,8 +7658,8 @@ body.parents-on .sec-title{ font-size:1.32em; }
   }
 
   /* ================= activity log (kr_actlog) ================= */
-  var LOG_KINDS = { listen: 1, read: 1, azkar: 1, salawat: 1 };
-  function emptyDay(){ return { listen: 0, read: 0, azkar: 0, salawat: 0 }; }
+  var LOG_KINDS = { listen: 1, read: 1, azkar: 1, salawat: 1, qada: 1 };
+  function emptyDay(){ return { listen: 0, read: 0, azkar: 0, salawat: 0, qada: 0 }; }
   function loadLog(){
     var L = lsG("kr_actlog", null);
     if (!L || typeof L !== "object") L = {};
@@ -8495,7 +8581,7 @@ body.parents-on .sec-title{ font-size:1.32em; }
 (function(){
   "use strict";
 
-  var KR_VER = "3.31";
+  var KR_VER = "3.32";
   var SB_URL = "https://sindyylflxajfqbeatkc.supabase.co";
   var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpbmR5eWxmbHhhamZxYmVhdGtjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMzA4ODQsImV4cCI6MjExMzgwNjg4NH0.g_CHH4msAveO9kIWYXCC4J7onpvLSNZkUdQ7KXwhv_o";
   var APP_LINK = "https://drsabryfayez-bit.github.io/khair-rafeeq/";
@@ -9751,7 +9837,7 @@ window.KR_V327 = {
     var m2 = new Date(start.getFullYear(), start.getMonth() + 1, 1);
     months.push([m2.getFullYear(), m2.getMonth() + 1]);
     var reqs = months.map(function(ym){
-      return fetch("https://api.aladhan.com/v1/calendar/" + ym[0] + "/" + ym[1] + "?latitude=" + userLat + "&longitude=" + userLon + "&method=4")
+      return fetch("https://api.aladhan.com/v1/calendar/" + ym[0] + "/" + ym[1] + "?latitude=" + userLat + "&longitude=" + userLon + "&method=" + (typeof window.krPrayParams === "function" ? window.krPrayParams().method : 4) + "&school=" + (typeof window.krPrayParams === "function" ? window.krPrayParams().school : 0))
         .then(function(r){ return r.json(); })
         .then(function(j){ return (j && j.data) || []; })
         .catch(function(){ return []; });
@@ -10576,6 +10662,641 @@ window.KR_V327 = {
   });
   try { renderRecGrid30(); } catch(e){}
   window.KR30 = { renderReciters: renderRecGrid30, lpOpen: lpOpen, initRamadan: initRamadan, initHadith: initHadith, initSalawat: initSalawat, salState: SAL, ramState: ramState, hadState: HAD };
+})();
+</script>
+<style>
+  /* ================= v3.32 additions ================= */
+  .player{ overflow:hidden; }
+  .pb-prog{ position:absolute; top:0; left:0; right:0; height:3px; background:rgba(255,255,255,.16); z-index:2; }
+  .pb-prog i{ display:block; height:100%; width:0%; background:var(--gold); transition:width .35s linear; }
+  .pb-thumb{ flex:0 0 auto; display:flex; align-items:center; }
+  .pb-thumb img{ width:46px; height:46px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); box-shadow:0 2px 8px rgba(0,0,0,.35); }
+  .pb-thumb span{ width:46px; height:46px; border-radius:50%; align-items:center; justify-content:center; font-size:20px; font-weight:800; color:#07331f; background:radial-gradient(circle at 35% 30%, #f3d98b, #d9a92f 70%); border:2px solid rgba(255,255,255,.5); }
+  #ptIqama{ margin:-2px 0 12px; }
+  .pt-iq-row{ display:flex; justify-content:space-between; gap:8px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px 12px; margin-bottom:6px; font-size:13.5px; }
+  .pt-iq-row b{ color:var(--brand); }
+  .ps-iq-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 0; border-top:1px dashed var(--line); }
+  .ps-iq-row input{ width:76px; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-weight:700; text-align:center; }
+  .dhikr.hs-flash{ animation:hsFlash 1.6s ease; }
+  @keyframes hsFlash{ 0%,60%{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(217,169,47,.45); } }
+  .qada-card{ margin-bottom:10px; }
+  .qada-head{ display:flex; justify-content:space-between; align-items:center; }
+  .qada-nm{ font-weight:800; font-size:17px; }
+  .qada-left b{ color:var(--brand); font-size:17px; }
+  .qada-steps{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .listen-view.bg-photo .listen-shade{ background:linear-gradient(180deg, rgba(3,25,15,.66), rgba(3,25,15,.84) 55%, rgba(2,20,12,.97)); }
+  .listen-bglbl{ text-align:center; font-size:12.5px; font-weight:700; opacity:.85; margin-top:14px; }
+  #lpBgPhotoBtn{ font:inherit; font-weight:800; color:#07331f; font-size:15px; }
+  .rq-moods{ display:flex; flex-wrap:wrap; gap:8px; }
+  .rq-moods .chipbtn{ font-size:15px; padding:10px 14px; }
+</style>
+<script>
+"use strict";
+/* ================= Khair Rafeeq v3.32 =================
+   Remaining approved roadmap gaps, batch 1 (Sabry approved the full
+   roadmap 25 Dec «بالكل», reminded 26 Dec «باقى شغل التطبيق لسه مخلصش»):
+   1) Prayer settings (kr_pray_settings): Aladhan calculation method +
+      Asr madhhab + per-prayer iqama offsets — wired into loadPrayers
+      (API), calcPrayerTimes (local fallback, edited in place) and the
+      Ramadan calendar fetch. Defaults reproduce pre-3.32 behaviour.
+   2) Hisn azkar auto-counter: completing a dhikr's repeat count
+      auto-advances to the next dhikr (highlight + vibration), with
+      chapter progress + per-chapter reset (wraps renderHisn).
+   3) Qada tracker (kr_qada) with kr_actlog "qada" logging.
+   4) Ruqyah + mood duas (view-ruqyah): Quran ayahs resolved from
+      quran-text.json only (never retyped) + Hisn chapters 131/132 +
+      mood mapping by actual Hisn chapter title.
+   5) Streaming strip (Sabry, 26 Dec 18:57): the bottom bar shows the
+      reciter photo thumbnail + a top-edge progress line and opens the
+      full-screen player on tap; the player's default background is
+      the current reciter's PHOTO (nature backgrounds stay selectable
+      in the existing switcher as alternatives). */
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function on(id, ev, fn){ var el = $(id); if (el) el.addEventListener(ev, fn); }
+  function arN(n){ return toArDigits(String(n)); }
+  function say(m){ try { toast(m); } catch(e){} }
+  function logAct(kind, n){ try { if (window.krLog) window.krLog(kind, n); } catch(e){} }
+  function metaOf(it){
+    var bits = [];
+    if (it[1] > 1) bits.push("التكرار: " + arN(it[1]));
+    if (it[2]) bits.push(it[2]);
+    return bits.join(" • ");
+  }
+
+  /* ---------- 1. Prayer settings ---------- */
+  var PRAY_METHODS = {
+    1: "جامعة العلوم الإسلامية — كراتشي",
+    2: "الجمعية الإسلامية لأمريكا الشمالية",
+    3: "رابطة العالم الإسلامي",
+    4: "أم القرى — مكة المكرمة",
+    5: "الهيئة المصرية العامة للمساحة",
+    8: "دبي / الخليج",
+    13: "رئاسة الشؤون الدينية التركية (ديانت)"
+  };
+  var IQAMA_KEYS = [["Fajr","الفجر"],["Dhuhr","الظهر"],["Asr","العصر"],["Maghrib","المغرب"],["Isha","العشاء"]];
+  function praySettings(){
+    var s = lsGet("kr_pray_settings", null) || {};
+    var out = {
+      method: [1,2,3,4,5,8,13].indexOf(+s.method) >= 0 ? +s.method : 4,
+      asr: s.asr === "hanafi" ? "hanafi" : "standard",
+      iqama: {}
+    };
+    IQAMA_KEYS.forEach(function(k){
+      var v = s.iqama ? parseInt(s.iqama[k[0]], 10) : 0;
+      out.iqama[k[0]] = isFinite(v) ? Math.max(0, Math.min(30, v)) : 0;
+    });
+    return out;
+  }
+  /* used by the Ramadan calendar fetch (v3.30 block) */
+  window.krPrayParams = function(){
+    var s = praySettings();
+    return { method: s.method, school: s.asr === "hanafi" ? 1 : 0 };
+  };
+  var iqSig = "";
+  function renderIqamaStrip(){
+    var box = $("ptIqama"); if (!box) return;
+    var s = praySettings();
+    var any = IQAMA_KEYS.some(function(k){ return s.iqama[k[0]] > 0; });
+    if (!any){ if (iqSig !== "none"){ iqSig = "none"; box.innerHTML = ""; } return; }
+    var times = null;
+    try { times = (typeof prayerTimes !== "undefined") ? prayerTimes : null; } catch(e){}
+    if (!times || !times.length) return;
+    var byKey = {};
+    times.forEach(function(p){ byKey[p.key] = p; });
+    var sig = IQAMA_KEYS.map(function(k){ return s.iqama[k[0]] + ":" + (byKey[k[0]] ? byKey[k[0]].time : ""); }).join("|");
+    if (sig === iqSig) return; iqSig = sig;
+    var html = '<p style="font-weight:800; margin:0 0 6px">⏱️ أوقات الإقامة اليوم</p>';
+    IQAMA_KEYS.forEach(function(k){
+      var off = s.iqama[k[0]];
+      if (!off || !byKey[k[0]]) return;
+      var p = byKey[k[0]].time.split(":");
+      var mins = parseInt(p[0], 10) * 60 + parseInt(p[1], 10) + off;
+      var t24 = ("0" + (Math.floor(mins / 60) % 24)).slice(-2) + ":" + ("0" + (mins % 60)).slice(-2);
+      html += '<div class="pt-iq-row"><span>' + k[1] + '</span><span>الإقامة <b>' + fmt12(t24) + '</b> — بعد الأذان بـ ' + arN(off) + ' دقيقة</span></div>';
+    });
+    box.innerHTML = html;
+  }
+  function applyPraySettings(reload){
+    var s = praySettings();
+    var note = $("ptMethodNote");
+    if (note) note.textContent = "طريقة الحساب: " + PRAY_METHODS[s.method] + (s.asr === "hanafi" ? " • العصر على المذهب الحنفي" : "") + " • منتصف الليل والثلث الأخير محسوبان من وقت المغرب إلى الفجر";
+    var rn = $("ramCalNote");
+    if (rn) rn.textContent = "مواقيت " + PRAY_METHODS[s.method] + " لموقعك المحفوظ — اضغط أي يوم لعرض مواقيته كاملة وخطة اليوم.";
+    renderIqamaStrip();
+    if (reload){
+      try { localStorage.removeItem("kr_ptimes"); } catch(e){}
+      try { localStorage.removeItem("kr_ramadan_cal"); } catch(e){}
+      try { if (typeof loadPrayers === "function") loadPrayers(userLat, userLon, null); } catch(e){}
+    }
+  }
+  (function initPraySettingsUI(){
+    var selM = $("psMethod"), selA = $("psAsr"), rows = $("psIqamaRows");
+    if (!selM || !selA) return;
+    var s = praySettings();
+    selM.value = String(s.method);
+    selA.value = s.asr;
+    if (rows){
+      IQAMA_KEYS.forEach(function(k){
+        var row = document.createElement("div");
+        row.className = "ps-iq-row";
+        var lab = document.createElement("span");
+        lab.style.fontWeight = "700";
+        lab.textContent = k[1];
+        row.appendChild(lab);
+        var inp = document.createElement("input");
+        inp.type = "number"; inp.min = "0"; inp.max = "30"; inp.step = "1";
+        inp.value = s.iqama[k[0]];
+        inp.setAttribute("aria-label", "دقائق الإقامة بعد أذان " + k[1]);
+        inp.addEventListener("change", function(){
+          var cur = praySettings();
+          var v = parseInt(inp.value, 10);
+          if (!isFinite(v)) v = 0;
+          v = Math.max(0, Math.min(30, v));
+          inp.value = v;
+          cur.iqama[k[0]] = v;
+          lsSet("kr_pray_settings", cur);
+          applyPraySettings(false);
+        });
+        row.appendChild(inp);
+        rows.appendChild(row);
+      });
+    }
+    selM.addEventListener("change", function(){
+      var cur = praySettings();
+      cur.method = +selM.value;
+      lsSet("kr_pray_settings", cur);
+      applyPraySettings(true);
+      say("تم تطبيق طريقة الحساب: " + PRAY_METHODS[cur.method]);
+    });
+    selA.addEventListener("change", function(){
+      var cur = praySettings();
+      cur.asr = selA.value;
+      lsSet("kr_pray_settings", cur);
+      applyPraySettings(true);
+    });
+    applyPraySettings(false);
+  })();
+  setInterval(function(){ try { renderIqamaStrip(); } catch(e){} }, 2000);
+
+  /* ---------- 2. Hisn azkar auto-counter ---------- */
+  var HS_COUNT = {}; /* chapterIdx -> { itemIdx: remaining } */
+  function hsData(){ try { return (typeof hisnData !== "undefined") ? hisnData : null; } catch(e){ return null; } }
+  function hsCat(){ try { return (typeof hisnCat !== "undefined") ? hisnCat : 0; } catch(e){ return 0; } }
+  function hsDoneCount(cat){
+    var d = hsData(); if (!d || !d[cat]) return 0;
+    var st = HS_COUNT[cat] || {}, n = 0;
+    d[cat][1].forEach(function(it, ii){
+      var t = it[1] > 0 ? it[1] : 1;
+      if ((st[ii] == null ? t : st[ii]) === 0) n++;
+    });
+    return n;
+  }
+  function hsProgress(){
+    var card = $("hisnProgCard"), txt = $("hisnProgTxt"), bar = $("hisnProgBar");
+    var d = hsData(); if (!card || !d) return;
+    var cat = hsCat();
+    if (!d[cat]){ card.hidden = true; return; }
+    card.hidden = false;
+    var total = d[cat][1].length, done = hsDoneCount(cat);
+    if (txt) txt.textContent = done === total
+      ? "🎉 أتممتَ باب «" + d[cat][0] + "» كاملًا — تقبّل الله"
+      : "أنجزت " + arN(done) + " من " + arN(total) + " من أذكار هذا الباب";
+    if (bar) bar.style.width = (total ? Math.round(done / total * 100) : 0) + "%";
+  }
+  function hsEnhance(){
+    var list = $("hisnList"); if (!list) return;
+    var d = hsData(); if (!d) return;
+    var cat = hsCat(); if (!d[cat]) return;
+    if (!HS_COUNT[cat]) HS_COUNT[cat] = {};
+    var st = HS_COUNT[cat];
+    var cards = list.querySelectorAll(".dhikr");
+    d[cat][1].forEach(function(it, ii){
+      var cardEl = cards[ii]; if (!cardEl) return;
+      var target = it[1] > 0 ? it[1] : 1;
+      if (st[ii] == null) st[ii] = target;
+      var foot = cardEl.querySelector(".foot"); if (!foot) return;
+      if (foot.querySelector(".hs-cnt")) return; /* already enhanced */
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cnt-btn hs-cnt";
+      foot.appendChild(btn);
+      function paint(){
+        var left = st[ii];
+        btn.textContent = left === 0 ? "✓ تم — اكتمل العدّ" : "اضغط للعدّ • يتبقّى " + arN(left);
+        btn.disabled = left === 0;
+        cardEl.classList.toggle("done", left === 0);
+      }
+      btn.addEventListener("click", function(){
+        if (st[ii] <= 0) return;
+        st[ii]--;
+        if (navigator.vibrate) navigator.vibrate(12);
+        if (st[ii] === 0){
+          if (navigator.vibrate) navigator.vibrate([40, 40, 40]);
+          logAct("azkar", 1);
+          var items = d[cat][1];
+          for (var j = ii + 1; j < items.length; j++){
+            var tj = items[j][1] > 0 ? items[j][1] : 1;
+            if ((st[j] == null ? tj : st[j]) > 0){
+              var el = $("hisn-item-" + j);
+              if (el){
+                el.scrollIntoView({ block: "center", behavior: "smooth" });
+                el.classList.remove("hs-flash");
+                void el.offsetWidth;
+                el.classList.add("hs-flash");
+              }
+              break;
+            }
+          }
+        }
+        paint();
+        hsProgress();
+      });
+      paint();
+    });
+    hsProgress();
+  }
+  if (typeof renderHisn === "function"){
+    var _renderHisn32 = renderHisn;
+    renderHisn = function(scrollIdx){
+      _renderHisn32(scrollIdx);
+      try { hsEnhance(); } catch(e){}
+    };
+  }
+  on("hisnReset", "click", function(){
+    HS_COUNT[hsCat()] = {};
+    if (typeof renderHisn === "function") renderHisn();
+    say("تمت إعادة عدّادات هذا الباب");
+  });
+  setTimeout(function(){ try { hsEnhance(); } catch(e){} }, 1800);
+
+  /* ---------- 3. Qada tracker ---------- */
+  var QADA_PS = [["Fajr","الفجر"],["Dhuhr","الظهر"],["Asr","العصر"],["Maghrib","المغرب"],["Isha","العشاء"]];
+  function qadaState(){
+    var s = lsGet("kr_qada", null) || {};
+    var out = { owed: {}, done: {} };
+    QADA_PS.forEach(function(k){
+      out.owed[k[0]] = Math.max(0, parseInt((s.owed || {})[k[0]], 10) || 0);
+      out.done[k[0]] = Math.max(0, parseInt((s.done || {})[k[0]], 10) || 0);
+    });
+    return out;
+  }
+  function renderQada(){
+    var list = $("qadaList"); if (!list) return;
+    var s = qadaState();
+    var totalOwed = 0, totalDone = 0;
+    QADA_PS.forEach(function(k){ totalOwed += s.owed[k[0]]; totalDone += s.done[k[0]]; });
+    var tot = $("qadaTotal"); if (tot) tot.textContent = arN(totalOwed);
+    var td = $("qadaToday"); if (td) td.textContent = "مجموع ما قضيتَه حتى الآن: " + arN(totalDone) + " صلاة — تقبّل الله منك.";
+    list.innerHTML = "";
+    QADA_PS.forEach(function(k){
+      var card = document.createElement("div");
+      card.className = "card qada-card";
+      card.innerHTML = '<div class="qada-head"><span class="qada-nm">' + k[1] + '</span><span class="qada-left">المتبقّي عليك: <b>' + arN(s.owed[k[0]]) + '</b></span></div>' +
+        '<div class="muted" style="margin:2px 0 10px">قضيتَ منه حتى الآن: ' + arN(s.done[k[0]]) + '</div>';
+      var steps = document.createElement("div");
+      steps.className = "qada-steps";
+      var cap = document.createElement("span");
+      cap.className = "muted";
+      cap.style.fontWeight = "700";
+      cap.textContent = "عدّل ما عليك:";
+      steps.appendChild(cap);
+      [-10, -1, 1, 10].forEach(function(dlt){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chipbtn";
+        b.textContent = (dlt > 0 ? "+" : "−") + arN(Math.abs(dlt));
+        b.addEventListener("click", function(){
+          var cur = qadaState();
+          cur.owed[k[0]] = Math.max(0, cur.owed[k[0]] + dlt);
+          lsSet("kr_qada", cur);
+          renderQada();
+        });
+        steps.appendChild(b);
+      });
+      card.appendChild(steps);
+      list.appendChild(card);
+    });
+    var quick = $("qadaQuick");
+    if (quick && !quick.children.length){
+      QADA_PS.forEach(function(k){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chipbtn";
+        b.textContent = k[1];
+        b.addEventListener("click", function(){
+          var cur = qadaState();
+          if (cur.owed[k[0]] > 0) cur.owed[k[0]]--;
+          cur.done[k[0]]++;
+          lsSet("kr_qada", cur);
+          renderQada();
+          if (navigator.vibrate) navigator.vibrate(15);
+          logAct("qada", 1);
+          say("قضيتَ " + k[1] + " — تقبّل الله");
+        });
+        quick.appendChild(b);
+      });
+    }
+  }
+
+  /* ---------- 4. Ruqyah + mood duas ---------- */
+  var RQ_SEGS = [
+    ["سورة الفاتحة", 1, 1, 7],
+    ["أوائل سورة البقرة", 2, 1, 5],
+    ["آية الكرسي", 2, 255, 255],
+    ["خواتيم سورة البقرة", 2, 284, 286],
+    ["آية الشفاء — التوبة", 9, 14, 14],
+    ["آية الشفاء — يونس", 10, 57, 57],
+    ["آية الشفاء — النحل", 16, 69, 69],
+    ["آية الشفاء — الإسراء", 17, 82, 82],
+    ["آية الشفاء — الشعراء", 26, 80, 80],
+    ["آية الشفاء — فصّلت", 41, 44, 44],
+    ["آية العين — القلم", 68, 51, 52],
+    ["سورة الكافرون", 109, 1, 6],
+    ["سورة الإخلاص", 112, 1, 4],
+    ["سورة الفلق", 113, 1, 5],
+    ["سورة الناس", 114, 1, 6]
+  ];
+  var RQ_MOODS = [
+    ["😔", "همّ وحزن", ["الهم والحزن"]],
+    ["😣", "كرب وضيق", ["الكرب"]],
+    ["😨", "خوف وفزع", ["خاف قوما", "الفزع"]],
+    ["🤒", "مرض ووجع", ["المريض", "وجعا"]],
+    ["💰", "ضيق رزق ودَين", ["قضاء الدين"]],
+    ["😠", "غضب", ["الغضب"]]
+  ];
+  var rqTab = "quran", rqStarted = false, rqMoodSel = -1;
+  function rqCard(title, text, meta, virtue){
+    var card = document.createElement("div");
+    card.className = "dhikr";
+    var h = "";
+    if (title) h += '<p style="font-weight:800; margin:0 0 6px; color:var(--brand)">' + title + '</p>';
+    h += '<p class="txt"></p>';
+    if (virtue) h += '<p class="virtue"></p>';
+    h += '<div class="foot"><span class="left"></span><button class="mini-btn shr" type="button">🖼️ صورة</button></div>';
+    card.innerHTML = h;
+    card.querySelector(".txt").textContent = text;
+    if (virtue) card.querySelector(".virtue").textContent = virtue;
+    card.querySelector(".left").textContent = meta || "";
+    card.querySelector(".shr").addEventListener("click", function(){
+      if (typeof shareCard === "function") shareCard({ text: text, ref: title || "الرقية الشرعية" });
+    });
+    return card;
+  }
+  function rqChapterHead(box, title){
+    var h = document.createElement("p");
+    h.style.cssText = "font-weight:800; margin:14px 0 8px; color:var(--brand)";
+    h.textContent = "📖 " + title + " — حصن المسلم";
+    box.appendChild(h);
+  }
+  function rqRenderQuran(){
+    var body = $("rqBody"); if (!body) return;
+    body.innerHTML = '<p class="muted">جارٍ تجهيز آيات الرقية من المصحف…</p>';
+    loadQuranText().then(function(Q){
+      body.innerHTML = "";
+      var intro = document.createElement("p");
+      intro.className = "muted";
+      intro.textContent = "آيات الرقية الشرعية كما في «حصن المسلم» وآيات الشفاء المشهورة وآية العين — النص من مصحف المدينة داخل التطبيق:";
+      body.appendChild(intro);
+      RQ_SEGS.forEach(function(sg){
+        var ayahs = (Q.s[sg[1] - 1] || []).slice(sg[2] - 1, sg[3]);
+        var parts = [];
+        ayahs.forEach(function(t, i){ parts.push(t + " ﴿" + arN(sg[2] + i) + "﴾"); });
+        var ref = "سورة " + SURAHS[sg[1] - 1][0] + (sg[2] === sg[3] ? " — الآية " + arN(sg[2]) : " — الآيات " + arN(sg[2]) + "–" + arN(sg[3]));
+        body.appendChild(rqCard(sg[0], parts.join(" "), ref));
+      });
+    }).catch(function(){
+      body.innerHTML = '<p class="err">تعذّر تحميل نص المصحف — تحقق من الاتصال وحاول مجددًا.</p>';
+    });
+  }
+  function rqRenderSunnah(){
+    var body = $("rqBody"); if (!body) return;
+    body.innerHTML = '<p class="muted">جارٍ التحميل…</p>';
+    loadHisn().then(function(H){
+      body.innerHTML = "";
+      var found = false;
+      H.forEach(function(g){
+        if (g[0].indexOf("الرقية الشرعية من السنة") === -1) return;
+        found = true;
+        rqChapterHead(body, g[0]);
+        g[1].forEach(function(it){ body.appendChild(rqCard(null, it[0], metaOf(it), it[3])); });
+      });
+      if (!found) body.innerHTML = '<p class="muted">باب الرقية من السنة غير موجود في البيانات.</p>';
+    }).catch(function(){
+      body.innerHTML = '<p class="err">تعذّر تحميل حصن المسلم — تحقق من الاتصال وحاول مجددًا.</p>';
+    });
+  }
+  function rqRenderMood(){
+    var body = $("rqBody"); if (!body) return;
+    body.innerHTML = "";
+    var wrap = document.createElement("div");
+    wrap.className = "rq-moods";
+    RQ_MOODS.forEach(function(m, mi){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chipbtn" + (rqMoodSel === mi ? " on" : "");
+      b.textContent = m[0] + " " + m[1];
+      b.addEventListener("click", function(){ rqMoodSel = mi; rqRenderMood(); });
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap);
+    var box = document.createElement("div");
+    box.style.marginTop = "12px";
+    body.appendChild(box);
+    if (rqMoodSel < 0){
+      box.innerHTML = '<p class="muted">اختر حالك بالأعلى وستظهر أدعيتها من «حصن المسلم».</p>';
+      return;
+    }
+    box.innerHTML = '<p class="muted">جارٍ التحميل…</p>';
+    loadHisn().then(function(H){
+      box.innerHTML = "";
+      var m = RQ_MOODS[rqMoodSel], found = 0;
+      H.forEach(function(g){
+        var hit = m[2].some(function(f){ return g[0].indexOf(f) !== -1; });
+        if (!hit) return;
+        found++;
+        rqChapterHead(box, g[0]);
+        g[1].forEach(function(it){ box.appendChild(rqCard(null, it[0], metaOf(it), it[3])); });
+      });
+      if (!found) box.innerHTML = '<p class="muted">لا توجد أبواب مطابقة في البيانات.</p>';
+    }).catch(function(){
+      box.innerHTML = '<p class="err">تعذّر تحميل حصن المسلم — تحقق من الاتصال وحاول مجددًا.</p>';
+    });
+  }
+  function rqRender(){
+    if (rqTab === "quran") rqRenderQuran();
+    else if (rqTab === "sunnah") rqRenderSunnah();
+    else rqRenderMood();
+  }
+  function initRuqyah(){
+    if (rqStarted) return;
+    rqStarted = true;
+    rqRender();
+  }
+  var rqSeg = $("rqSeg");
+  if (rqSeg){
+    rqSeg.querySelectorAll("[data-rq]").forEach(function(b){
+      b.addEventListener("click", function(){
+        rqTab = b.getAttribute("data-rq");
+        rqSeg.querySelectorAll("[data-rq]").forEach(function(x){ x.classList.toggle("on", x === b); });
+        rqRender();
+      });
+    });
+  }
+
+  /* ---------- 5. Streaming strip + player photo background ---------- */
+  var PB_MODE_KEY = "kr_player_bgmode";
+  var pbMode = lsGet(PB_MODE_KEY, "photo"); /* "photo" | nature image URL */
+  function pbPhoto(){ try { return (typeof RECITER_PHOTOS !== "undefined" && RECITER_PHOTOS[reciterKey]) || null; } catch(e){ return null; } }
+  function pbRecName(){ try { return RECITERS[reciterKey].name || ""; } catch(e){ return ""; } }
+  function pbProgress(){
+    var fill = $("pbProgFill"); if (!fill) return;
+    var a = $("audioEl");
+    var pct = 0;
+    if (a && isFinite(a.duration) && a.duration > 0) pct = Math.min(100, (a.currentTime / a.duration) * 100);
+    fill.style.width = pct + "%";
+  }
+  function pbSyncBar(){
+    var img = $("pbThumbImg"), med = $("pbThumbMedal");
+    if (img && med){
+      var photo = pbPhoto();
+      if (photo){
+        if (img.getAttribute("src") !== photo) img.src = photo;
+        img.style.display = "";
+        med.style.display = "none";
+      } else {
+        img.style.display = "none";
+        med.style.display = "flex";
+        med.textContent = pbRecName().charAt(0);
+      }
+    }
+    pbProgress();
+  }
+  var pbAudio = $("audioEl");
+  if (pbAudio){
+    pbAudio.addEventListener("timeupdate", pbProgress);
+    pbAudio.addEventListener("loadedmetadata", pbProgress);
+    pbAudio.addEventListener("playing", function(){ pbSyncBar(); setTimeout(pbApplyBg, 40); });
+    pbAudio.addEventListener("pause", function(){ setTimeout(pbApplyBg, 40); });
+    pbAudio.addEventListener("ended", function(){ var f = $("pbProgFill"); if (f) f.style.width = "0%"; });
+  }
+  var pbBar = $("playerBar");
+  if (pbBar){
+    pbBar.addEventListener("click", function(e){
+      if (e.target.closest("button, input, select, a, label")) return;
+      if (window.lpOpen) window.lpOpen();
+      setTimeout(pbApplyBg, 60);
+    });
+  }
+  function pbDesiredBg(){
+    if (pbMode === "photo"){
+      var p = pbPhoto();
+      return p ? "url('" + p + "')" : "";
+    }
+    return "url('" + pbMode + "')";
+  }
+  function pbEnsureSwitcher(){
+    var bgs = $("listenBgs"); if (!bgs) return null;
+    var btn = $("lpBgPhotoBtn");
+    if (!btn){
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "lpBgPhotoBtn";
+      btn.title = "صورة الشيخ";
+      btn.setAttribute("aria-label", "خلفية صورة الشيخ");
+      btn.addEventListener("click", function(){
+        pbMode = "photo";
+        lsSet(PB_MODE_KEY, "photo");
+        pbApplyBg();
+      });
+      if (bgs.firstChild) bgs.insertBefore(btn, bgs.firstChild);
+      else bgs.appendChild(btn);
+      bgs.querySelectorAll("button").forEach(function(b){
+        if (b === btn) return;
+        b.addEventListener("click", function(){
+          var bgv = b.style.backgroundImage || "";
+          var m = /url\(["']?([^"')]+)["']?\)/.exec(bgv);
+          if (m){ pbMode = m[1]; lsSet(PB_MODE_KEY, pbMode); }
+          setTimeout(pbApplyBg, 40);
+        });
+      });
+      var lbl = document.createElement("div");
+      lbl.id = "lpBgName";
+      lbl.className = "listen-bglbl";
+      bgs.parentNode.insertBefore(lbl, bgs);
+    }
+    return btn;
+  }
+  function pbApplyBg(){
+    var view = $("listenView");
+    if (!view || view.hidden) return;
+    var bg = $("listenBg"); if (!bg) return;
+    var btn = pbEnsureSwitcher();
+    var photo = pbPhoto();
+    if (btn){
+      if (photo){
+        btn.style.backgroundImage = "url('" + photo + "')";
+        btn.textContent = "";
+      } else {
+        btn.style.backgroundImage = "";
+        btn.textContent = pbRecName().charAt(0);
+      }
+    }
+    var want = pbDesiredBg();
+    if (bg.style.backgroundImage !== want) bg.style.backgroundImage = want;
+    view.classList.toggle("bg-photo", pbMode === "photo" && !!photo);
+    var media = $("listenMedia");
+    if (media){
+      var img = media.querySelector("img");
+      if (img) img.style.display = (pbMode === "photo" && photo) ? "none" : "";
+    }
+    var bgs = $("listenBgs");
+    if (bgs){
+      bgs.querySelectorAll("button").forEach(function(b){
+        if (b.id === "lpBgPhotoBtn") b.classList.toggle("on", pbMode === "photo");
+        else if (pbMode !== "photo") b.classList.toggle("on", (b.style.backgroundImage || "").indexOf(pbMode) !== -1);
+        else b.classList.remove("on");
+      });
+    }
+    var lbl = $("lpBgName");
+    if (lbl) lbl.textContent = pbMode === "photo" ? "الخلفية: صورة الشيخ " + pbRecName() : "الخلفية: منظر طبيعي";
+  }
+  var lvEl = $("listenView");
+  if (lvEl && window.MutationObserver){
+    new MutationObserver(function(){
+      if (!lvEl.hidden){ pbApplyBg(); setTimeout(pbApplyBg, 120); }
+    }).observe(lvEl, { attributes: true, attributeFilter: ["hidden"] });
+  }
+  setInterval(function(){ try { pbSyncBar(); } catch(e){} }, 1500);
+  setInterval(function(){ try { pbApplyBg(); } catch(e){} }, 900);
+
+  /* ---------- view-open hooks ---------- */
+  var HOOKS32 = {
+    qada: renderQada,
+    ruqyah: initRuqyah,
+    hisn: function(){ try { hsEnhance(); } catch(e){} }
+  };
+  Object.keys(HOOKS32).forEach(function(v){
+    document.querySelectorAll('[data-goto="' + v + '"], [data-nav="' + v + '"]').forEach(function(b){
+      b.addEventListener("click", function(){
+        setTimeout(function(){ try { HOOKS32[v](); } catch(e){} }, 30);
+      });
+    });
+  });
+  try { pbSyncBar(); } catch(e){}
+  window.KR32 = {
+    praySettings: praySettings,
+    renderQada: renderQada,
+    qadaState: qadaState,
+    initRuqyah: initRuqyah,
+    rqRenderQuran: rqRenderQuran,
+    rqSegs: RQ_SEGS,
+    hsEnhance: hsEnhance,
+    hsCount: HS_COUNT,
+    pbApplyBg: pbApplyBg,
+    pbSyncBar: pbSyncBar,
+    pbMode: function(){ return pbMode; }
+  };
 })();
 </script>
 
