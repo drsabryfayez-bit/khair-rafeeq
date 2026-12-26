@@ -1428,6 +1428,17 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
         </div>
         <div class="rec-grid" id="reciterGrid"></div>
         <p style="margin-top:14px"><button class="btn" type="button" data-goto="quran" style="width:100%; justify-content:center">→ الذهاب إلى المصحف بالقارئ الحالي</button></p>
+        <!-- v3.35: expanded reciters library (mp3quran), lazy-loaded on demand -->
+        <div class="card" style="margin-top:14px">
+          <p style="font-weight:800; margin:0 0 6px">📚 كل القرّاء — المكتبة الموسّعة</p>
+          <p class="muted" style="margin:0 0 10px">مكتبة قرّاء موسّعة (بث مباشر من mp3quran) برواية حفص عن عاصم — مرتّل. تُحمَّل عند الطلب فقط، والتشغيل بنفس مشغّل التطبيق. لا صور للقرّاء هنا — أسماء فقط.</p>
+          <button class="btn gold" id="xrecOpen" type="button" style="width:100%; justify-content:center">📚 عرض كل القرّاء</button>
+          <div id="xrecBox" hidden>
+            <input type="search" class="rec-search" id="xrecSearch" placeholder="🔍 ابحث باسم الشيخ…" aria-label="بحث في المكتبة الموسعة" style="margin-top:12px" />
+            <p class="muted" id="xrecStatus" style="margin:8px 0"></p>
+            <div id="xrecList"></div>
+          </div>
+        </div>
       </section>
 
       <!-- ================= AZKAR ================= -->
@@ -1660,6 +1671,17 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
         <div id="liveChannels"><p class="muted center">جارٍ التحميل…</p></div>
         <h3 style="margin:16px 0 8px">📻 إذاعات القرآن الكريم</h3>
         <div id="liveRadios"><p class="muted center">جارٍ التحميل…</p></div>
+        <!-- v3.35: expanded radios library (mp3quran), lazy-loaded on demand -->
+        <h3 style="margin:16px 0 8px">📻 كل الإذاعات — المكتبة الموسّعة</h3>
+        <div class="card">
+          <p class="muted" style="margin:0 0 10px">كل الإذاعات (بث مباشر من mp3quran): إذاعات القرّاء والمصاحف المرتلة والمجودة على مدار الساعة. تُحمَّل عند الطلب فقط.</p>
+          <button class="btn gold" id="xradOpen" type="button" style="width:100%; justify-content:center">📻 عرض كل الإذاعات</button>
+          <div id="xradBox" hidden>
+            <input type="search" class="rec-search" id="xradSearch" placeholder="🔍 ابحث باسم الإذاعة أو القارئ…" aria-label="بحث في إذاعات المكتبة الموسعة" style="margin-top:12px" />
+            <p class="muted" id="xradStatus" style="margin:8px 0"></p>
+            <div id="xradList"></div>
+          </div>
+        </div>
         <p class="muted center" style="margin-top:12px">البث من القنوات والإذاعات الرسمية لأصحابها، وحقوقه محفوظة لهم.</p>
       </section>
 
@@ -2489,7 +2511,7 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
         </div>
         <div class="rep-row">
           <label for="repAyahSel">🔁 تكرار الآية:</label>
-          <select id="repAyahSel"><option value="0">بدون</option><option value="3">٣ مرات</option><option value="5">٥ مرات</option><option value="10">١٠ مرات</option></select>
+          <select id="repAyahSel"><option value="1">بدون</option><option value="3">٣ مرات</option><option value="5">٥ مرات</option><option value="10">١٠ مرات</option></select>
           <button class="rep-chip" id="repSurahBtn" type="button">🔁 تكرار السورة: لا</button>
         </div>
       </div>
@@ -2519,6 +2541,13 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
           <button class="lc-main" id="listenToggle" type="button" aria-label="تشغيل أو إيقاف مؤقت">⏸</button>
           <button class="lc-nav" id="listenPrev" type="button" aria-label="السورة السابقة">⏮</button>
           <button class="lc-skip" id="listenFwd" type="button" aria-label="تقديم ١٠ ثوانٍ">⏩</button>
+        </div>
+        <!-- v3.35: playback speed + sleep timer + ayah-repeat (hifz) -->
+        <div class="listen-extra" id="listenExtra">
+          <div class="lx-row"><span class="lx-lbl">⏩ سرعة التشغيل</span><span class="lx-chips" id="speedChips"></span></div>
+          <div class="lx-row"><span class="lx-lbl">🌙 مؤقّت النوم</span><span class="lx-chips" id="sleepChips"></span><span class="lx-state" id="sleepState"></span></div>
+          <div class="lx-row"><span class="lx-lbl">🔁 تكرار الآية للحفظ</span><span class="lx-chips" id="repChips"></span></div>
+          <p class="lx-note" id="repNote"></p>
         </div>
         <div class="listen-bgs" id="listenBgs" aria-label="خلفية المشغّل"></div>
       </div>
@@ -2665,7 +2694,7 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.34";
+    var APP_VERSION = "3.35";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest/download/Khair-Rafeeq.apk";
     function versionIsNewer(remote, local){
@@ -6192,14 +6221,20 @@ function krSyncReaderBtns(){
 function krOnSurahOpen(n){ krSyncReaderBtns(); }
 
 /* ---------- Player repeat (hifz) ---------- */
-window.__repSurah = false; window.__repLeft = 0; window.__repIdx = -1;
+window.__repSurah = false; window.__repPlayed = 0; window.__repIdx = -1;
+/* v3.35: repAyahSel values are now TOTAL plays per ayah (1 = no repeat,
+   3/5/10 = the ayah is heard that many times before advancing) — the
+   chips in the full player write to the same select, one source of truth. */
+function krRepTimes(){
+  var sel = document.getElementById("repAyahSel");
+  return sel ? (parseInt(sel.value, 10) || 1) : 1;
+}
 function krAyahEnded(){
   if (window.__repIdx !== playCtx.idx){
     window.__repIdx = playCtx.idx;
-    var sel = document.getElementById("repAyahSel");
-    window.__repLeft = sel ? (parseInt(sel.value, 10) || 0) : 0;
+    window.__repPlayed = 1;
   }
-  if (window.__repLeft > 0){ window.__repLeft--; playFromAyah(playCtx.ayahs, playCtx.idx, playCtx.surah); }
+  if (window.__repPlayed < krRepTimes()){ window.__repPlayed++; playFromAyah(playCtx.ayahs, playCtx.idx, playCtx.surah); }
   else playFromAyah(playCtx.ayahs, playCtx.idx + 1, playCtx.surah);
 }
 function krFullEnded(){
@@ -8644,7 +8679,7 @@ body.parents-on .sec-title{ font-size:1.32em; }
 (function(){
   "use strict";
 
-  var KR_VER = "3.34";
+  var KR_VER = "3.35";
   var SB_URL = "https://sindyylflxajfqbeatkc.supabase.co";
   var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpbmR5eWxmbHhhamZxYmVhdGtjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMzA4ODQsImV4cCI6MjExMzgwNjg4NH0.g_CHH4msAveO9kIWYXCC4J7onpvLSNZkUdQ7KXwhv_o";
   var APP_LINK = "https://drsabryfayez-bit.github.io/khair-rafeeq/";
@@ -11858,6 +11893,385 @@ window.KR_V327 = {
     pbApplyBg: pbApplyBg,
     pbSyncBar: pbSyncBar,
     pbMode: function(){ return pbMode; }
+  };
+})();
+</script>
+
+<style>
+  /* ============ v3.35: listen-view extras + expanded libraries ============ */
+  .listen-extra{ margin-top:14px; display:flex; flex-direction:column; gap:9px; }
+  .lx-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center; }
+  .lx-lbl{ color:#fff; font-weight:800; font-size:14px; text-shadow:0 1px 6px rgba(0,0,0,.45); }
+  .lx-chips{ display:inline-flex; gap:6px; flex-wrap:wrap; justify-content:center; }
+  .lx-chips button{ background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.28); color:#fff; border-radius:999px; padding:6px 13px; font:inherit; font-size:13.5px; font-weight:700; cursor:pointer; min-height:34px; }
+  .lx-chips button.on{ background:var(--gold); color:#07331f; border-color:var(--gold); }
+  .lx-state{ color:#ffe9a8; font-size:13px; font-weight:700; }
+  .lx-note{ margin:0; text-align:center; color:rgba(255,255,255,.88); font-size:12.5px; line-height:1.8; }
+  .xrow{ display:flex; align-items:center; gap:10px; width:100%; box-sizing:border-box; text-align:right; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin:0 0 8px; cursor:pointer; font:inherit; color:inherit; }
+  .xrow .xg{ flex:1; min-width:0; }
+  .xrow .xn{ font-weight:800; display:block; }
+  .xrow .xm{ font-size:12px; opacity:.7; display:block; margin-top:2px; }
+  .xrow .xp{ flex:none; width:38px; height:38px; border-radius:999px; border:1px solid var(--line); background:rgba(13,106,69,.10); font-size:15px; display:grid; place-items:center; }
+  .xrow.playing{ outline:2px solid #0e5a41; background:rgba(14,90,65,.07); }
+  .xrow.sel{ outline:2px solid var(--gold); }
+</style>
+<script>
+(function(){
+  "use strict";
+  /* ================= v3.35 =================
+     1) Expanded reciters library — assets/reciters-full.json (mp3quran API
+        v3, Hafs murattal), lazy-loaded only from «كل القرّاء».
+     2) Expanded radios library — assets/radios-full.json (mp3quran API
+        v3), lazy-loaded only from «كل الإذاعات» in the live view.
+     3) Full-player upgrades: playback speed, sleep timer, ayah-repeat
+        chips (hifz) writing to the existing #repAyahSel.
+     Top level only defines functions/vars and registers listeners;
+     cross-block helpers ($, RECITERS, playCtx, setReciter, pickReciter,
+     renderReciters, lsGet/lsSet, toArDigits, toast, showPlayer) are
+     touched inside handlers only. */
+
+  function arNum(n){ try { return toArDigits(n); } catch(e){ return String(n); } }
+  function normAr(s){
+    return String(s || "").replace(/[ً-ٰٟ]/g, "").replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").trim();
+  }
+
+  /* ---------- 1) Expanded reciters ---------- */
+  var XR_KEY = "__xr";
+  var XR = { data: null, loading: false, open: false };
+  function xrLoad(){
+    if (XR.data) return Promise.resolve(XR.data);
+    if (XR.loading) return XR.loading;
+    var p = (typeof fetchJsonAsset === "function")
+      ? fetchJsonAsset("assets/reciters-full.json")
+      : fetch("assets/reciters-full.json").then(function(r){ if (!r.ok) throw new Error("http"); return r.json(); });
+    XR.loading = p.then(function(d){ XR.data = d; XR.loading = false; return d; })
+                  .catch(function(e){ XR.loading = false; throw e; });
+    return XR.loading;
+  }
+  function xrAvail(x){ return x.surahs ? (arNum(x.surahs.length) + " سورة متاحة") : "مصحف كامل — ١١٤ سورة"; }
+  function xrRender(filter){
+    var box = $("xrecList"); if (!box || !XR.data) return;
+    var q = normAr(filter || "");
+    box.innerHTML = "";
+    var list = XR.data.reciters.slice().sort(function(a, b){ return a.name.localeCompare(b.name, "ar"); });
+    var shown = 0;
+    list.forEach(function(x){
+      if (q && normAr(x.name).indexOf(q) === -1) return;
+      shown++;
+      var row = document.createElement("button");
+      row.type = "button";
+      row.className = "xrow" + (reciterKey === XR_KEY && RECITERS[XR_KEY] && RECITERS[XR_KEY].name === x.name ? " sel" : "");
+      row.setAttribute("aria-label", "اختيار القارئ " + x.name + " من المكتبة الموسعة");
+      var grow = document.createElement("span"); grow.className = "xg";
+      var nm = document.createElement("span"); nm.className = "xn"; nm.textContent = x.name;
+      var mt = document.createElement("span"); mt.className = "xm"; mt.textContent = "حفص عن عاصم — مرتّل • " + xrAvail(x);
+      grow.appendChild(nm); grow.appendChild(mt);
+      var pl = document.createElement("span"); pl.className = "xp"; pl.textContent = "▶";
+      row.appendChild(grow); row.appendChild(pl);
+      row.addEventListener("click", function(){ xrPick(x); });
+      box.appendChild(row);
+    });
+    var st = $("xrecStatus");
+    if (st) st.textContent = q
+      ? ("نتائج البحث: " + arNum(shown) + " من " + arNum(XR.data.count) + " قارئًا")
+      : ("المكتبة الموسّعة: " + arNum(XR.data.count) + " قارئًا برواية حفص عن عاصم — مرتّل (بث مباشر من mp3quran)");
+    if (!shown) box.innerHTML = '<p class="muted center">لا يوجد قارئ مطابق لبحثك.</p>';
+  }
+  function xrEnsureOption(name){
+    ["reciterSel", "reciterSel2"].forEach(function(id){
+      var sel = $(id); if (!sel) return;
+      var old = sel.querySelector('option[value="' + XR_KEY + '"]');
+      if (old) sel.removeChild(old);
+      var op = document.createElement("option");
+      op.value = XR_KEY;
+      op.textContent = name + " — من المكتبة الموسّعة";
+      sel.appendChild(op);
+    });
+  }
+  function xrRemoveOption(){
+    ["reciterSel", "reciterSel2"].forEach(function(id){
+      var sel = $(id); if (!sel) return;
+      var old = sel.querySelector('option[value="' + XR_KEY + '"]');
+      if (old) sel.removeChild(old);
+    });
+  }
+  function xrPick(x){
+    RECITERS[XR_KEY] = { name: x.name, edition: null, br: 0, full: x.server, surahs: x.surahs || undefined };
+    xrEnsureOption(x.name);
+    pickReciter(XR_KEY);
+    xrRender($("xrecSearch") ? $("xrecSearch").value : "");
+  }
+  /* Keep the curated gallery/strip exactly the 46: hide the injected
+     expanded entry while the original renderer runs, restore after. */
+  var __xrOrigRender = window.renderReciters;
+  if (typeof __xrOrigRender === "function"){
+    window.renderReciters = function(){
+      var saved = RECITERS[XR_KEY];
+      if (saved) delete RECITERS[XR_KEY];
+      try { __xrOrigRender(); } finally { if (saved) RECITERS[XR_KEY] = saved; }
+    };
+  }
+  /* Picking any curated reciter drops the temporary expanded <option>. */
+  var __xrOrigSet = window.setReciter;
+  if (typeof __xrOrigSet === "function"){
+    window.setReciter = function(k){
+      if (k !== XR_KEY) xrRemoveOption();
+      __xrOrigSet(k);
+    };
+  }
+  var xrBtn = $("xrecOpen");
+  if (xrBtn) xrBtn.addEventListener("click", function(){
+    var box = $("xrecBox"); if (!box) return;
+    if (XR.open){ box.hidden = true; XR.open = false; xrBtn.textContent = "📚 عرض كل القرّاء"; return; }
+    xrBtn.textContent = "⏳ جارٍ تحميل المكتبة…";
+    xrLoad().then(function(d){
+      box.hidden = false; XR.open = true;
+      xrBtn.textContent = "📚 إخفاء المكتبة الموسّعة (" + arNum(d.count) + " قارئًا)";
+      xrRender("");
+    }).catch(function(){
+      xrBtn.textContent = "📚 عرض كل القرّاء";
+      toast("تعذّر تحميل المكتبة الموسّعة — تحقق من الاتصال وحاول مجددًا");
+    });
+  });
+  var xrSearch = $("xrecSearch");
+  if (xrSearch) xrSearch.addEventListener("input", function(){ xrRender(this.value); });
+
+  /* ---------- 2) Expanded radios ---------- */
+  var XRAD = { data: null, loading: false, open: false, idx: -1 };
+  function xradLoad(){
+    if (XRAD.data) return Promise.resolve(XRAD.data);
+    if (XRAD.loading) return XRAD.loading;
+    var p = (typeof fetchJsonAsset === "function")
+      ? fetchJsonAsset("assets/radios-full.json")
+      : fetch("assets/radios-full.json").then(function(r){ if (!r.ok) throw new Error("http"); return r.json(); });
+    XRAD.loading = p.then(function(d){ XRAD.data = d; XRAD.loading = false; return d; })
+                    .catch(function(e){ XRAD.loading = false; throw e; });
+    return XRAD.loading;
+  }
+  function xradRender(filter){
+    var box = $("xradList"); if (!box || !XRAD.data) return;
+    var q = normAr(filter || "");
+    box.innerHTML = "";
+    var shown = 0;
+    XRAD.data.radios.forEach(function(rd, i){
+      if (q && normAr(rd.name).indexOf(q) === -1) return;
+      shown++;
+      var row = document.createElement("div");
+      row.className = "xrow"; row.id = "xradRow" + i;
+      row.setAttribute("role", "button"); row.setAttribute("tabindex", "0");
+      var grow = document.createElement("span"); grow.className = "xg";
+      var nm = document.createElement("span"); nm.className = "xn"; nm.textContent = rd.name;
+      var mt = document.createElement("span"); mt.className = "xm"; mt.textContent = "بث صوتي مباشر على مدار الساعة — mp3quran";
+      grow.appendChild(nm); grow.appendChild(mt);
+      var pl = document.createElement("span"); pl.className = "xp"; pl.id = "xradPlay" + i; pl.textContent = "▶";
+      row.appendChild(grow); row.appendChild(pl);
+      var act = function(){ xradPlay(i); };
+      row.addEventListener("click", act);
+      row.addEventListener("keydown", function(ev){ if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); act(); } });
+      box.appendChild(row);
+    });
+    var st = $("xradStatus");
+    if (st) st.textContent = q
+      ? ("نتائج البحث: " + arNum(shown) + " من " + arNum(XRAD.data.count) + " إذاعة")
+      : ("كل الإذاعات: " + arNum(XRAD.data.count) + " إذاعة (بث مباشر من mp3quran)");
+    if (!shown) box.innerHTML = '<p class="muted center">لا توجد إذاعة مطابقة لبحثك.</p>';
+    xradSyncUI();
+  }
+  function xradSyncUI(){
+    if (!XRAD.data) return;
+    XRAD.data.radios.forEach(function(rd, i){
+      var row = $("xradRow" + i), btn = $("xradPlay" + i);
+      if (!row || !btn) return;
+      var on = false;
+      try { on = playCtx.mode === "radio" && XRAD.idx === i; } catch(e){}
+      row.classList.toggle("playing", on);
+      var a = $("audioEl");
+      btn.textContent = on && a && !a.paused ? "⏸" : "▶";
+    });
+  }
+  function xradPlay(i){
+    var rd = XRAD.data && XRAD.data.radios[i]; if (!rd) return;
+    var a = $("audioEl"); if (!a) return;
+    if (playCtx.mode === "radio" && XRAD.idx === i){
+      if (a.paused) a.play().catch(function(){}); else a.pause();
+      xradSyncUI(); return;
+    }
+    if (typeof stopTilawaPlayer === "function") stopTilawaPlayer();
+    playCtx = { mode: "radio", surah: 0, ayahs: [], idx: -1 };
+    try { liveRadioIdx = -1; } catch(e){}
+    XRAD.idx = i;
+    a.src = rd.url;
+    a.play().catch(function(){ toast("تعذّر تشغيل الإذاعة — تحقق من الاتصال"); });
+    showPlayer(rd.name, "بث مباشر — مكتبة mp3quran الإذاعية");
+    var sk = $("playerSeek"); if (sk) sk.disabled = true;
+    var td = $("timeDur"); if (td) td.textContent = "مباشر";
+    if (typeof liveSyncRadioUI === "function") liveSyncRadioUI();
+    xradSyncUI();
+  }
+  var xradBtn = $("xradOpen");
+  if (xradBtn) xradBtn.addEventListener("click", function(){
+    var box = $("xradBox"); if (!box) return;
+    if (XRAD.open){ box.hidden = true; XRAD.open = false; xradBtn.textContent = "📻 عرض كل الإذاعات"; return; }
+    xradBtn.textContent = "⏳ جارٍ تحميل الإذاعات…";
+    xradLoad().then(function(d){
+      box.hidden = false; XRAD.open = true;
+      xradBtn.textContent = "📻 إخفاء كل الإذاعات (" + arNum(d.count) + ")";
+      xradRender("");
+    }).catch(function(){
+      xradBtn.textContent = "📻 عرض كل الإذاعات";
+      toast("تعذّر تحميل قائمة الإذاعات — تحقق من الاتصال وحاول مجددًا");
+    });
+  });
+  var xradSearch = $("xradSearch");
+  if (xradSearch) xradSearch.addEventListener("input", function(){ xradRender(this.value); });
+  var __xrAudio = $("audioEl");
+  if (__xrAudio){
+    __xrAudio.addEventListener("play", xradSyncUI);
+    __xrAudio.addEventListener("pause", xradSyncUI);
+  }
+
+  /* ---------- 3a) Playback speed ---------- */
+  var SPEEDS = [0.75, 1, 1.25, 1.5, 2];
+  var SPEED_LBL = { "0.75": "٠٫٧٥×", "1": "١×", "1.25": "١٫٢٥×", "1.5": "١٫٥×", "2": "٢×" };
+  function krSpeed(){ var v = parseFloat(lsGet("kr_speed", 1)); return SPEEDS.indexOf(v) !== -1 ? v : 1; }
+  function krApplySpeed(){
+    var a = $("audioEl"); if (!a) return;
+    var v = krSpeed();
+    try { a.playbackRate = v; a.defaultPlaybackRate = v; } catch(e){}
+    var box = $("speedChips");
+    if (box) box.querySelectorAll("button").forEach(function(b){
+      b.classList.toggle("on", parseFloat(b.getAttribute("data-speed")) === v);
+    });
+  }
+  function krSetSpeed(v){
+    lsSet("kr_speed", v);
+    krApplySpeed();
+  }
+  (function buildSpeedChips(){
+    var box = $("speedChips"); if (!box) return;
+    SPEEDS.forEach(function(v){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("data-speed", String(v));
+      b.textContent = SPEED_LBL[String(v)];
+      b.setAttribute("aria-label", "سرعة التشغيل " + SPEED_LBL[String(v)]);
+      b.addEventListener("click", function(){ krSetSpeed(v); });
+      box.appendChild(b);
+    });
+    krApplySpeed();
+  })();
+  if (__xrAudio){
+    __xrAudio.addEventListener("loadedmetadata", krApplySpeed);
+    __xrAudio.addEventListener("play", krApplySpeed);
+  }
+
+  /* ---------- 3b) Sleep timer ---------- */
+  var SLEEP = { started: 0, end: 0, tmo: null, iv: null };
+  function krSleepLeftMs(){ return SLEEP.end ? Math.max(0, SLEEP.end - Date.now()) : 0; }
+  function krSleepLabel(){
+    var el = $("sleepState"); if (!el) return;
+    if (!SLEEP.end){ el.textContent = ""; return; }
+    var ms = krSleepLeftMs();
+    if (ms <= 0){ el.textContent = ""; return; }
+    var mins = Math.ceil(ms / 60000);
+    el.textContent = "⏳ يتوقّف بعد " + arNum(mins) + (mins === 1 ? " دقيقة" : " د");
+  }
+  function krSleepSyncChips(){
+    var box = $("sleepChips"); if (!box) return;
+    var cur = SLEEP.end ? String(Math.round((SLEEP.end - SLEEP.started) / 60000)) : "0";
+    box.querySelectorAll("button").forEach(function(b){
+      b.classList.toggle("on", b.getAttribute("data-sleep") === cur);
+    });
+  }
+  function krSleepClear(){
+    if (SLEEP.tmo){ clearTimeout(SLEEP.tmo); SLEEP.tmo = null; }
+    if (SLEEP.iv){ clearInterval(SLEEP.iv); SLEEP.iv = null; }
+    SLEEP.started = 0; SLEEP.end = 0;
+    krSleepSyncChips();
+    krSleepLabel();
+  }
+  function krSetSleep(mins){
+    krSleepClear();
+    if (!mins || mins <= 0){ krSleepLabel(); return; }
+    SLEEP.started = Date.now();
+    SLEEP.end = SLEEP.started + mins * 60000;
+    SLEEP.tmo = setTimeout(function(){
+      var a = $("audioEl");
+      var wasPlaying = a && !a.paused;
+      if (a) a.pause();
+      krSleepClear();
+      if (wasPlaying) toast("🌙 انتهت مدّة مؤقّت النوم — توقّف التشغيل");
+    }, mins * 60000);
+    SLEEP.iv = setInterval(krSleepLabel, 10000);
+    krSleepSyncChips();
+    krSleepLabel();
+  }
+  (function buildSleepChips(){
+    var box = $("sleepChips"); if (!box) return;
+    [[0, "بدون"], [10, "١٠ د"], [20, "٢٠ د"], [30, "٣٠ د"], [60, "٦٠ د"]].forEach(function(pair){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("data-sleep", String(pair[0]));
+      b.textContent = pair[1];
+      b.setAttribute("aria-label", pair[0] ? ("إيقاف التشغيل بعد " + pair[1]) : "بدون مؤقّت نوم");
+      b.addEventListener("click", function(){ krSetSleep(pair[0]); });
+      box.appendChild(b);
+    });
+    krSleepSyncChips();
+  })();
+
+  /* ---------- 3c) Ayah-repeat chips (mirror of #repAyahSel) ---------- */
+  function krRepNote(){
+    var el = $("repNote"); if (!el) return;
+    var msg;
+    try {
+      var r = RECITERS[reciterKey];
+      if (r && r.edition) msg = "تكرار الآية يعمل الآن: تُعاد كل آية قبل الانتقال للي بعدها — بتلاوة «" + r.name + "» آيةً آية.";
+      else msg = "تكرار الآية يحتاج تلاوة آيةً آية، وهي متاحة لقرّاء «مصحف كامل» أعلاه؛ أما «" + (r ? r.name : "") + "» فتلاوته للسورة كاملة — استخدم 🔁 تكرار السورة بدلًا منه.";
+    } catch(e){ msg = ""; }
+    el.textContent = msg;
+    var box = $("repChips");
+    if (box){
+      var sel = $("repAyahSel");
+      var cur = sel ? sel.value : "1";
+      box.querySelectorAll("button").forEach(function(b){
+        b.classList.toggle("on", b.getAttribute("data-rep") === cur);
+      });
+    }
+  }
+  (function buildRepChips(){
+    var box = $("repChips"); if (!box) return;
+    [["1", "×١"], ["3", "×٣"], ["5", "×٥"], ["10", "×١٠"]].forEach(function(pair){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("data-rep", pair[0]);
+      b.textContent = pair[1];
+      b.setAttribute("aria-label", "تكرار الآية " + pair[1]);
+      b.addEventListener("click", function(){
+        var sel = $("repAyahSel");
+        if (sel){ sel.value = pair[0]; sel.dispatchEvent(new Event("change")); }
+        window.__repIdx = -1; window.__repPlayed = 0;
+        krRepNote();
+      });
+      box.appendChild(b);
+    });
+    var sel = $("repAyahSel");
+    if (sel) sel.addEventListener("change", krRepNote);
+    krRepNote();
+  })();
+  var lv35 = $("listenView");
+  if (lv35 && window.MutationObserver){
+    new MutationObserver(function(){ if (!lv35.hidden){ krRepNote(); krSleepLabel(); krApplySpeed(); } })
+      .observe(lv35, { attributes: true, attributeFilter: ["hidden"] });
+  }
+  if (__xrAudio) __xrAudio.addEventListener("playing", function(){ setTimeout(krRepNote, 60); });
+
+  window.KR35 = {
+    xrLoad: xrLoad, xrRender: xrRender, xrPick: xrPick, XR_KEY: XR_KEY,
+    xradLoad: xradLoad, xradRender: xradRender, xradPlay: xradPlay,
+    setSpeed: krSetSpeed, speed: krSpeed,
+    setSleep: krSetSleep, sleepLeftMs: krSleepLeftMs,
+    repNote: krRepNote
   };
 })();
 </script>
