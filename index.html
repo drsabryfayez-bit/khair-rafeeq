@@ -1043,7 +1043,29 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
           </div>
           <div class="ramadan-banner" id="ramadanBanner" style="display:none"></div>
         </div>
-<p class="loc-note">مواقيت الصلاة بتوقيت أم القرى — <button id="locateBtn" type="button">استخدم موقعي</button> لتحديثها حسب مدينتك.</p>
+<div class="prayers" id="prayerGrid"></div>
+<button class="pt-open" type="button" data-goto="prayers"><span>🕌 مواقيت الصلاة بالتفصيل</span><small>العدّاد التنازلي • القبلة • منتصف الليل والثلث الأخير</small></button>
+        <p class="loc-note">مواقيت الصلاة بتوقيت أم القرى — <button id="locateBtn" type="button">استخدم موقعي</button> لتحديثها حسب مدينتك.</p>
+<div class="card" id="wdHomeCard" style="margin-bottom:12px; display:flex; align-items:center; gap:12px">
+  <span style="font-size:28px">📗</span>
+  <div style="flex:1">
+    <div style="font-weight:800">وردي اليومي</div>
+    <div class="muted" id="wdHomeTxt" style="font-size:13.5px; margin-bottom:6px">…</div>
+    <div class="progress-line" style="margin:0"><i id="wdHomeBar"></i></div>
+  </div>
+  <button class="btn primary" type="button" data-goto="wird">افتح</button>
+</div>
+<div class="card daily-card ayah-banner" style="margin:0">
+            <p style="font-weight:800; margin:0 0 6px">🌤️ آية اليوم</p>
+            <div class="txt" id="dailyAyahTxt">…</div>
+            <div class="ref" id="myAyahRef"></div>
+            <p class="muted" id="dailyAyahTaf" style="margin:6px 0 0; line-height:1.9"></p>
+            <div class="mini-actions">
+              <button class="btn" type="button" id="dailyAyahPlay">▶ استماع</button>
+              <button class="btn" type="button" id="dailyAyahShare">🖼️ مشاركة كصورة</button>
+              <button class="btn" type="button" id="dailyAyahFav">⭐ حفظ</button>
+            </div>
+          </div>
 <div class="card" id="friCard" style="display:none; margin-bottom:12px; border:1px solid rgba(201,162,39,.55)">
   <p style="font-weight:800; margin:0 0 4px">🕌 يوم الجمعة — يوم مبارك</p>
   <p class="muted" style="margin:0 0 10px">سورة الكهف نورٌ ما بين الجمعتين، وأكثروا من الصلاة على النبي ﷺ في هذا اليوم.</p>
@@ -1062,41 +1084,78 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
     <button class="btn" type="button" data-fri-sal="0" style="padding:6px 12px">تصفير</button>
   </div>
 </div>
-<div class="card" id="wdHomeCard" style="margin-bottom:12px; display:flex; align-items:center; gap:12px">
-  <span style="font-size:28px">📗</span>
-  <div style="flex:1">
-    <div style="font-weight:800">وردي اليومي</div>
-    <div class="muted" id="wdHomeTxt" style="font-size:13.5px; margin-bottom:6px">…</div>
-    <div class="progress-line" style="margin:0"><i id="wdHomeBar"></i></div>
-  </div>
-  <button class="btn primary" type="button" data-goto="wird">افتح</button>
+<h2 class="sec-title"><span class="bar"></span>📖 القرآن والتلاوة</h2>
+        <div class="grid2 compact">
+          <button class="tile" data-goto="reciters" type="button"><span class="ic">🎙️</span><span class="tt">القرّاء</span><div class="ds">اختر شيخك بالصورة والاسم — والضغط عليه يفتح المصحف بصوته</div></button>
+          <button class="tile" data-goto="quran" type="button"><span class="ic">📖</span><span class="tt">المصحف الكامل</span><div class="ds">١١٤ سورة — قراءة واستماع</div></button>
+          <button class="tile" data-goto="mushaf" type="button"><span class="ic">📖</span><span class="tt">المصحف بالصفحات</span><div class="ds">مصحف المدينة ٦٠٤ صفحة — مصوّر ونصّي وبألوان مريحة للعين</div></button>
+          <button class="tile" data-goto="seerah" type="button"><span class="ic">📜</span><span class="tt">السيرة النبوية</span><div class="ds">قراءة في ١٥ محطة + استماع بصوت المشاري والسويدان وعامر</div></button>
+        </div>
+        <h2 class="sec-title"><span class="bar"></span>🌿 عبادتي اليومية</h2>
+        <div class="grid2 compact">
+          <button class="tile" data-goto="azkar" type="button"><span class="ic">🌅</span><span class="tt">الأذكار</span><div class="ds">الصباح والمساء وبعد الصلاة</div></button>
+          <button class="tile" data-goto="hisn" type="button"><span class="ic">🤲</span><span class="tt" data-i18n="tHisn">أدعية حصن المسلم</span><div class="ds" data-i18n="tHisnD">الأدعية والأذكار بالمناسبة — ١٣٥ بابًا</div></button>
+          <button class="tile" data-goto="ruqyah" type="button"><span class="ic">🛡️</span><span class="tt">الرقية والأدعية</span><div class="ds">الرقية الشرعية من القرآن والسنة + أدعية لكل حال</div></button>
+          <button class="tile" data-goto="dua" type="button"><span class="ic">🤲</span><span class="tt">الأدعية</span><div class="ds">أدعية قرآنية بصوت قارئك + أدعية نبوية من حصن المسلم</div></button>
+          <button class="tile" data-goto="tasbih" type="button"><span class="ic">📿</span><span class="tt">السبحة الإلكترونية</span><div class="ds">خرز مرسوم وعدّاد تسبيح بلمسة واحدة</div></button>
+          <button class="tile" data-goto="salawat" type="button"><span class="ic">🌹</span><span class="tt">مليون صلاة على النبي ﷺ</span><div class="ds">هدف جماعي لكل مستخدمي «خير رفيق» — صلِّ وساهم بعدّادك</div></button>
+          <button class="tile" data-goto="ayahdesign" type="button"><span class="ic">🎨</span><span class="tt">تصميم الآية</span><div class="ds">آية أو آيات متتالية في بطاقة جميلة للمشاركة — قوالب زجاجية وطبيعية وكلاسيكية</div></button>
+          <button class="tile" data-goto="tracker" type="button"><span class="ic">✅</span><span class="tt" data-i18n="tTracker">متابعة الصلوات</span><div class="ds" data-i18n="tTrackerD">جدول أسبوعي من السبت إلى الجمعة</div></button>
+          <button class="tile" data-goto="qada" type="button"><span class="ic">🌙</span><span class="tt">قضاء الصلوات</span><div class="ds">عدّاد الصلوات الفائتة — ما عليك وما قضيته</div></button>
+          <button class="tile" data-goto="wird" type="button"><span class="ic">📗</span><span class="tt" data-i18n="tWird">الورد والختمة</span><div class="ds" data-i18n="tWirdD">وردك اليومي وخطة ختمة رمضان ٣٠ يومًا</div></button>
+          <button class="tile" data-goto="favs" type="button"><span class="ic">⭐</span><span class="tt">المفضلة والعلامات</span><div class="ds">سور وآيات وصفحات وأدعية حفظتها</div></button>
+        </div>
+        <h2 class="sec-title"><span class="bar"></span>🧰 أدوات ومعرفة</h2>
+        <div class="grid2 compact">
+          <button class="tile" data-goto="tajweed" type="button"><span class="ic">🌈</span><span class="tt">التجويد</span><div class="ds">أحكام التجويد ببساطة + المصحف الملوّن</div></button>
+          <button class="tile" data-goto="asma" type="button"><span class="ic">✨</span><span class="tt" data-i18n="tAsma">أسماء الله الحسنى</span><div class="ds" data-i18n="tAsmaD">الأسماء التسعة والتسعون ومعانيها</div></button>
+          <button class="tile" data-goto="calendar" type="button"><span class="ic">🗓️</span><span class="tt" data-i18n="tCal">التقويم الهجري</span><div class="ds" data-i18n="tCalD">الأيام البيض وصيام الاثنين والخميس</div></button>
+          <button class="tile" data-goto="more" type="button"><span class="ic">🕋</span><span class="tt">القبلة ورمضان</span><div class="ds">اتجاه القبلة وعدّاد رمضان</div></button>
+          <button class="tile" data-goto="ramadan" type="button"><span class="ic">🌙</span><span class="tt">رمضان</span><div class="ds">إمساكية ١٤٤٨هـ كاملة + رحلة رمضان يومًا بيوم</div></button>
+          <button class="tile" data-goto="hadith" type="button"><span class="ic">📚</span><span class="tt">مكتبة الحديث</span><div class="ds">صحيح البخاري وصحيح مسلم كاملين — تصفّح وبحث</div></button>
+          <button class="tile" data-goto="mosques" type="button"><span class="ic">🕌</span><span class="tt">المساجد القريبة</span><div class="ds">أقرب المساجد حولك مع المسافة والاتجاهات</div></button>
+          <button class="tile" data-goto="hajj" type="button"><span class="ic">🕋</span><span class="tt" data-i18n="tHajj">الحج والعمرة</span><div class="ds" data-i18n="tHajjD">المناسك خطوة بخطوة مع الأدعية وعدّاد الأشواط</div></button>
+          <button class="tile" data-goto="zakat" type="button"><span class="ic">🧮</span><span class="tt" data-i18n="tZakat">حاسبة الزكاة</span><div class="ds" data-i18n="tZakatD">نقد وذهب وفضة وعروض تجارة</div></button>
+          <button class="tile" data-goto="search" type="button"><span class="ic">🔍</span><span class="tt" data-i18n="tSearch">البحث الشامل</span><div class="ds" data-i18n="tSearchD">في القرآن والأذكار وأدعية حصن المسلم</div></button>
+          <button class="tile" data-goto="downloads" type="button"><span class="ic">⬇️</span><span class="tt">التنزيلات</span><div class="ds">سور نزّلتها للاستماع دون إنترنت</div></button>
+          <button class="tile" data-goto="cards" type="button"><span class="ic">🎉</span><span class="tt">بطاقات المناسبات</span><div class="ds">بطاقة تهنئة باسم من تحب — جمعة، رمضان، عيد…</div></button>
+          <button class="tile" data-goto="parents" id="tileParents" type="button"><span class="ic">👴</span><span class="tt">وضع الوالدين</span><div class="ds">خط كبير وأزرار ضخمة — قرآن وأذكار ومواقيت الصلاة ببساطة</div></button>
+          <button class="tile" data-goto="kids" type="button"><span class="ic">🧒</span><span class="tt">ركن الأطفال</span><div class="ds">قصص الأنبياء وأذكار اليوم وتسبيح ممتع بالنجوم</div></button>
+          <button class="tile" data-goto="year" type="button"><span class="ic">📖</span><span class="tt">سنتك مع القرآن</span><div class="ds">ملخص نشاطك: أيام الالتزام والاستماع والقراءة والأذكار — وبطاقة مشاركة</div></button>
+          <button class="tile" data-goto="ask" type="button"><span class="ic">❓</span><span class="tt">اسأل المصحف</span><div class="ds">ماذا يقول القرآن عن الصبر والرزق والهم والتوبة؟ آيات مع التفسير الميسّر</div></button>
+          <button class="tile" data-goto="tilawa-check" type="button"><span class="ic">🎙️</span><span class="tt">مصحح التلاوة</span><div class="ds">تجريبي — سمّع من حفظك أو صحّح تلاوتك بالصوت وكلمات ملونة</div></button>
+          <button class="tile" data-goto="voice" type="button"><span class="ic">🗣️</span><span class="tt">الأوامر الصوتية</span><div class="ds">تجريبي — قل: افتح سورة الكهف، شغّل سورة يس، أذكار الصباح…</div></button>
+          <button class="tile" data-goto="groups" type="button"><span class="ic">👥</span><span class="tt">المجموعات والتحديات</span><div class="ds">ختمة جماعية مع أهلك وأصحابك وتحديات أذكار واستماع — بكود مشاركة بسيط وبدون حسابات</div></button>
+          <button class="tile" data-goto="settings" type="button"><span class="ic">⚙️</span><span class="tt" data-i18n="tSettings">الإعدادات والتنبيهات والأذان</span><div class="ds" data-i18n="tSettingsD">الوضع الليلي • اللغة • تنبيهات الصلاة والأذان • العمل دون إنترنت • مصادر المحتوى</div></button>
+        </div>
+
+        
+<div class="featured-zone">
+          <button class="tile tilawa-tile" data-goto="tilawa" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><img loading="lazy" src="assets/tilawa-logo.jpg" alt="دولة التلاوة" style="width:100%; height:158px; object-fit:cover; object-position:center 38%; display:block"><span style="display:block; padding:10px 14px 12px"><span class="tt">دولة التلاوة</span><div class="ds">حلقات برنامج «دولة التلاوة» كاملة — الموسم الأول والموسم الثاني، وتُضاف الحلقات الجديدة تلقائيًا</div></span></button>
+          <button class="tile" data-goto="clips" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><img loading="lazy" src="assets/clips-logo.jpg" alt="أجمل المقاطع الصوتية" style="width:100%; height:158px; object-fit:cover; object-position:center; display:block"><span style="display:block; padding:10px 14px 12px"><span class="tt">أجمل المقاطع الصوتية</span><div class="ds">أشهر التلاوات المسموعة على الميديا — الشحات أنور والليثي وعبد الباسط والمنشاوي وغيرهم</div></span></button>
+          <button class="tile" data-goto="programs" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><span style="display:block; height:120px; background:linear-gradient(135deg,#0b3d2e,#0e5a41 55%,#0b3d2e); position:relative"><span style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:44px">📺</span><span style="position:absolute; bottom:8px; right:14px; color:#e9c767; font-weight:900; font-size:20px">برامج إسلامية</span></span><span style="display:block; padding:10px 14px 12px"><span class="tt">برامج إسلامية</span><div class="ds">مسافر مع القرآن • خواطر الشعراوي • قصص الأنبياء • نور • قدوة وغيرها — الحلقات تُشاهد هنا داخل التطبيق</div></span></button>
+          <button class="tile" data-goto="nasheed" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><span style="display:block; height:120px; background:linear-gradient(135deg,#0b3d2e,#8a6d1f 55%,#0b3d2e); position:relative"><span style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:44px">🎵</span><span style="position:absolute; bottom:8px; right:14px; color:#e9c767; font-weight:900; font-size:20px">الأناشيد والابتهالات</span></span><span style="display:block; padding:10px 14px 12px"><span class="tt">الأناشيد والابتهالات</span><div class="ds">ماهر زين • العفاسي • سامي يوسف • النقشبندي • طوبار • بوخاطر وغيرهم — وقسم خاص «بدون موسيقى» بأصوات ودف فقط</div></span></button>
+          <button class="tile" data-goto="sahaba" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><span style="display:block; height:120px; background:#0b3d2e url('assets/sahaba/abubakr.jpg') center 30%/cover no-repeat; position:relative"><span style="position:absolute; inset:0; background:linear-gradient(to top, rgba(4,30,20,.55), rgba(4,30,20,0) 55%)"></span><span style="position:absolute; bottom:8px; right:14px; color:#e9c767; font-weight:900; font-size:20px">قصص الصحابة</span></span><span style="display:block; padding:10px 14px 12px"><span class="tt">قصص الصحابة</span><div class="ds">حكايات صوتية من سِيَر أصحاب النبي ﷺ — الخلفاء الراشدون • العشرة المبشرون بالجنة • الصحابيات • نزهة الأحباب</div></span></button>
+          <button class="tile" data-goto="live" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><span style="display:block; height:120px; background:linear-gradient(135deg,#3d0b0b,#7a1420 55%,#0b3d2e); position:relative"><span style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:44px">📡</span><span style="position:absolute; bottom:8px; right:14px; color:#ffd9d9; font-weight:900; font-size:20px">البث المباشر</span><span style="position:absolute; top:10px; left:12px; background:#c0272d; color:#fff; font-size:11px; font-weight:800; border-radius:999px; padding:3px 10px">● مباشر</span></span><span style="display:block; padding:10px 14px 12px"><span class="tt">البث المباشر</span><div class="ds">الحرم المكي • المسجد النبوي • دولة التلاوة على قناة الحياة • إذاعات القرآن الكريم — مباشرة من داخل التطبيق</div></span></button>
+        </div>
+<h2 class="sec-title"><span class="bar"></span>✨ أحدث الحلقات والمحتوى الرائج</h2>
+<div class="latest-strip" id="latestStrip">
+  <button class="latest-card" type="button" id="latestTilawaCard">
+    <span class="lc-tag">🏆 دولة التلاوة</span>
+    <span class="lc-t" id="latestTilawaTitle">أحدث حلقة من دولة التلاوة</span>
+    <span class="lc-s" id="latestTilawaSub">الموسم الثاني — اضغط للمشاهدة داخل التطبيق</span>
+  </button>
+  <button class="latest-card" type="button" data-goto="live">
+    <span class="lc-tag">📡 بث مباشر</span>
+    <span class="lc-t">البث المباشر الآن</span>
+    <span class="lc-s">الحرم المكي والمسجد النبوي وإذاعات القرآن الكريم — مباشرة من داخل التطبيق</span>
+  </button>
+  <button class="latest-card" type="button" data-goto="nasheed">
+    <span class="lc-tag">🎵 جديد</span>
+    <span class="lc-t">الأناشيد والابتهالات</span>
+    <span class="lc-s">مكتبة جديدة: أناشيد وابتهالات وتواشيح — وقسم خاص «بدون موسيقى» بأصوات ودف فقط</span>
+  </button>
 </div>
-<div class="card resume-card" id="homeResume" style="display:none; margin-bottom:12px">
-  <span style="font-size:28px" id="homeResumeIcon">▶️</span>
-  <div style="flex:1; min-width:0">
-    <div style="font-weight:800" id="homeResumeTitle">أكمل من حيث وقفت</div>
-    <div class="muted" id="homeResumeSub" style="font-size:13.5px"></div>
-  </div>
-  <button class="btn primary" type="button" id="homeResumeBtn">أكمل</button>
-</div>
-<h2 class="sec-title"><span class="bar"></span>أقسام التطبيق</h2>
-<div class="doors">
-  <button class="door" type="button" data-goto="quran"><span class="dic">📖</span><span class="dtt">القرآن والتلاوة</span><span class="dds">المصحف النصي وبالصفحات • القرّاء • دولة التلاوة • البث والإذاعات</span></button>
-  <button class="door" type="button" data-goto="prayers"><span class="dic">🕌</span><span class="dtt">الصلاة</span><span class="dds">المواقيت والعدّاد • القبلة • المساجد القريبة</span></button>
-  <button class="door" type="button" data-goto="azkar"><span class="dic">🌿</span><span class="dtt">الأذكار والعبادة</span><span class="dds">الأذكار وحصن المسلم والأدعية • السبحة • الصلوات على النبي ﷺ • الورد</span></button>
-  <button class="door" type="button" data-goto="library"><span class="dic">📚</span><span class="dtt">المكتبة والأدوات</span><span class="dds">مكتبة الحديث • المحتوى • مصمم الآيات • الحاسبات والمتابعات</span></button>
-</div>
-<div class="card daily-card ayah-banner" style="margin:0">
-            <p style="font-weight:800; margin:0 0 6px">🌤️ آية اليوم</p>
-            <div class="txt" id="dailyAyahTxt">…</div>
-            <div class="ref" id="myAyahRef"></div>
-            <p class="muted" id="dailyAyahTaf" style="margin:6px 0 0; line-height:1.9"></p>
-            <div class="mini-actions">
-              <button class="btn" type="button" id="dailyAyahPlay">▶ استماع</button>
-              <button class="btn" type="button" id="dailyAyahShare">🖼️ مشاركة كصورة</button>
-              <button class="btn" type="button" id="dailyAyahFav">⭐ حفظ</button>
-            </div>
-          </div>
 <div class="daily-grid"><div class="card daily-card" style="margin:0">
             <p style="font-weight:800; margin:0 0 6px">📜 حديث اليوم — من الأربعين النووية</p>
             <div class="txt" id="dailyHadithTxt" style="font-family:'Amiri',serif">…</div>
@@ -1106,12 +1165,71 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
               <button class="btn" type="button" id="dailyHadithFav">⭐ حفظ</button>
             </div>
           </div></div>
+<div class="card" id="streakCard" style="margin-bottom:12px; display:flex; align-items:center; gap:12px">
+          <span style="font-size:30px">🔥</span>
+          <div><div style="font-weight:800" id="streakTitle">سلسلة التزامك: ٠ يوم</div>
+          <div class="muted" id="streakSub" style="font-size:13.5px">افتح المصحف أو الأذكار كل يوم عشان تحافظ على السلسلة.</div></div>
+        </div>
+<h2 class="sec-title" style="margin-top:2px"><span class="bar"></span>🎙️ القرّاء — اختر شيخك</h2>
+        <div class="rec-strip" id="reciterStrip" aria-label="شريط القرّاء — مرّر أفقيًا واضغط على أي قارئ لاختياره وفتح المصحف بصوته"></div>
+
+
+        
+
+        
+
+        
+        
+        
+        
+        <h2 class="sec-title"><span class="bar"></span>تلاوة سريعة</h2>
+        <div class="card">
+          <p class="muted" style="margin-top:0">اختر من ٣٥ قارئًا واستمع لأي سورة كاملة من قائمة المصحف، أو اضغط على أي آية داخل السورة لسماعها منفردة وتتابع ما بعدها تلقائيًا. القرّاء المعلَّمون بـ«سورة كاملة» تتوفر تلاوتهم للسورة كاملة فقط، والمعلَّمون بعدد سور متاحة (مثل إسلام صبحي وهزاع البلوشي ومحمد رفعت) تظهر سورهم غير المتوفرة معلَّمة في القائمة ولا تُشغَّل.</p>
+          <button class="btn gold" type="button" data-open-reciters style="width:100%; justify-content:center; margin-bottom:10px">🎙️ اختر القارئ من معرض الشيوخ بالصور</button>
+          <label for="reciterSel" style="font-weight:800; font-size:14px">القارئ:</label>
+          <select id="reciterSel" style="margin-top:8px; width:100%">
+            <option value="alafasy">مشاري راشد العفاسي</option>
+            <option value="abdulbasit">عبد الباسط عبد الصمد (مرتل)</option>
+            <option value="husary">محمود خليل الحصري</option>
+            <option value="minshawi">محمد صديق المنشاوي</option>
+          </select>
+        </div>
+
+        <h2 class="sec-title install-only"><span class="bar"></span>ثبّت «خير رفيق» على جوالك</h2>
+        <div class="card install-only" id="installCard">
+          <p class="inapp-note" id="inappNote">⚠️ أنت تتصفّح من داخل تطبيق (واتساب / فيسبوك) — زر التثبيت لا يظهر هنا. انسخ رابط التطبيق وافتحه في متصفح <b>Safari</b> لتتمكّن من التثبيت.</p>
+          <div class="install-card">
+            <img loading="lazy" class="appicon" src="assets/app-icon.png" alt="أيقونة تطبيق خير رفيق — مصحف مفتوح على كرسي وقبة ذهبية" width="72" height="72" />
+            <div class="grow">
+              <h3>خير رفيق على شاشتك الرئيسية</h3>
+              <p class="muted" style="margin:0">ثبّته مرة واحدة وسيفتح بعدها بملء الشاشة مثل أي تطبيق — على الآيفون والأندرويد — بالمصحف والتلاوات والأذكار وكل الأقسام.</p>
+            </div>
+          </div>
+          <div class="install-tabs" role="tablist" aria-label="طريقة التثبيت حسب الجهاز">
+            <button type="button" id="tabIphone" class="on">🍎 آيفون (iPhone)</button>
+            <button type="button" id="tabAndroid">🤖 أندرويد</button>
+          </div>
+          <ol class="steps" id="stepsIphone">
+            <li>افتح رابط التطبيق في متصفح <b>سفاري Safari</b> — وإن كنت تتصفّح الآن من داخل <b>واتساب</b> أو أي تطبيق آخر، انسخ الرابط أولًا بزر «نسخ رابط التطبيق» بالأسفل ثم الصقه في سفاري وافتحه.</li>
+            <li>اضغط زر <b>المشاركة</b> <span class="share-ic" aria-hidden="true">⎋↑</span> أسفل الشاشة (المربع الذي يخرج منه سهم لأعلى).</li>
+            <li>مرّر لأسفل واختر <b>«إضافة إلى الشاشة الرئيسية»</b> Add to Home Screen.</li>
+            <li>اضغط <b>«إضافة»</b> — ستظهر أيقونة «خير رفيق» على شاشتك، وافتحه منها دائمًا.</li>
+          </ol>
+          <ol class="steps" id="stepsAndroid" style="display:none">
+            <li>افتح هذه الصفحة في متصفح <b>كروم Chrome</b> على الأندرويد.</li>
+            <li>اضغط زر <b>«ثبّت التطبيق»</b> بالأسفل إن ظهر، أو افتح قائمة النقاط الثلاث <b>⋮</b> أعلى المتصفح.</li>
+            <li>اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
+            <li>أكّد التثبيت — ستظهر أيقونة «خير رفيق» على شاشتك وتفتح بملء الشاشة.</li>
+          </ol>
+          <button class="btn primary" id="installBtn" type="button" style="width:100%; justify-content:center; margin-top:12px; display:none">⬇️ ثبّت التطبيق الآن</button>
+          <button class="btn gold" id="copyLinkBtn" type="button" style="width:100%; justify-content:center; margin-top:10px">🔗 نسخ رابط التطبيق</button>
+          <p class="muted center" id="installState" style="margin:10px 0 0; display:none">✓ أنت تستخدم «خير رفيق» الآن كتطبيق مثبّت على جهازك — تقبّل الله منك.</p>
+        </div>
       </section>
 
       <!-- ================= PRAYER TIMES (v3.29) ================= -->
       <section class="view" id="view-prayers">
         <h2 class="sec-title"><span class="bar"></span>🕌 مواقيت الصلاة</h2>
-        <div class="secnav" role="navigation" aria-label="أقسام هذا الباب"><button type="button" data-goto="prayers" class="on">🕌 المواقيت</button><button type="button" data-goto="mosques">📍 المساجد القريبة</button></div>
         <div class="pt-hero" id="ptHero">
           <svg class="pt-stars" viewBox="0 0 360 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g fill="#ffffff"><circle cx="30" cy="14" r="1.6" opacity=".9"/><circle cx="80" cy="30" r="1.1" opacity=".6"/><circle cx="130" cy="10" r="1.3" opacity=".8"/><circle cx="180" cy="24" r="1" opacity=".5"/><circle cx="225" cy="12" r="1.5" opacity=".9"/><circle cx="270" cy="32" r="1.1" opacity=".6"/><circle cx="315" cy="16" r="1.4" opacity=".8"/><circle cx="345" cy="40" r="1" opacity=".5"/><circle cx="55" cy="48" r="1" opacity=".45"/><circle cx="205" cy="46" r="1" opacity=".4"/><circle cx="300" cy="55" r="1" opacity=".4"/><circle cx="105" cy="55" r="1" opacity=".35"/></g></svg>
           <svg class="pt-skyline" viewBox="0 0 360 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g fill="#04231a"><rect x="0" y="38" width="54" height="32"/><rect x="48" y="28" width="40" height="42"/><rect x="84" y="42" width="58" height="28"/><rect x="146" y="32" width="44" height="38"/><rect x="232" y="40" width="54" height="30"/><rect x="282" y="30" width="42" height="40"/><rect x="320" y="44" width="40" height="26"/><rect x="197" y="10" width="10" height="60"/><rect x="192" y="20" width="20" height="5"/><polygon points="202,2 208,12 196,12"/><rect x="0" y="66" width="360" height="4"/></g><g fill="#ffd970"><rect x="12" y="46" width="5" height="6"/><rect x="28" y="52" width="5" height="6"/><rect x="58" y="36" width="5" height="6"/><rect x="72" y="48" width="5" height="6"/><rect x="100" y="50" width="5" height="6"/><rect x="160" y="40" width="5" height="6"/><rect x="199.5" y="30" width="5" height="8"/><rect x="246" y="48" width="5" height="6"/><rect x="296" y="38" width="5" height="6"/><rect x="308" y="50" width="5" height="6"/><rect x="334" y="52" width="5" height="6"/></g></svg>
@@ -1159,28 +1277,12 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
           <p class="muted" style="margin:0 0 10px">اضبط فاصل الإقامة لكل صلاة (٠–٣٠ دقيقة) وسيظهر وقت الإقامة تحت المواقيت أعلاه.</p>
           <div id="psIqamaRows"></div>
         </div>
-      
-        <h2 class="sec-title"><span class="bar"></span>🧭 اتجاه القبلة</h2>
-        <div id="qiblaCard">
-<div class="card center">
-          <div class="compass">
-            <span class="n">شمال</span>
-            <div class="ring"></div>
-            <div class="arrow" id="qiblaArrow">⬆️</div>
-            <div class="kaaba">🕋</div>
-          </div>
-          <p style="margin:6px 0 2px">اتجاه القبلة من موقعك: <b id="qiblaDeg">—</b></p>
-          <p class="muted" id="qiblaNote">جارٍ تحديد الموقع… على الجوال، فعّل البوصلة وحرّك الجهاز على شكل ∞ للمعايرة، وسيشير السهم الذهبي لاتجاه الكعبة مباشرة.</p>
-          <button class="btn primary" id="compassBtn" type="button">🧭 تفعيل البوصلة الحية</button>
-        </div>
-        </div>
       </section>
 
       <!-- ================= QURAN ================= -->
       <section class="view" id="view-quran">
         <div id="surahListBox">
           <h2 class="sec-title"><span class="bar"></span>المصحف الشريف — ١١٤ سورة</h2>
-        <div class="secnav" role="navigation" aria-label="أقسام هذا الباب"><button type="button" data-goto="quran" class="on">📖 المصحف النصي</button><button type="button" data-goto="mushaf">📄 المصحف بالصفحات</button><button type="button" data-goto="reciters">🎙️ القرّاء</button><button type="button" data-goto="tilawa">🏆 دولة التلاوة</button><button type="button" data-goto="live">📡 البث والإذاعات</button></div>
           <button class="btn gold" type="button" data-open-reciters style="width:100%; justify-content:center; margin:0 0 12px">🎙️ القارئ الحالي: <span id="curReciterName">مشاري راشد العفاسي</span> — اضغط لتغييره من معرض الشيوخ بالصور</button>
           <div class="card" id="reciterBioCard" style="display:none; margin:0 0 12px; padding:10px 14px">
             <div style="font-weight:800" id="reciterBioName"></div>
@@ -1237,7 +1339,6 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
       <!-- ================= MUSHAF PAGES ================= -->
       <section class="view" id="view-mushaf">
         <h2 class="sec-title"><span class="bar"></span>📖 المصحف بالصفحات — فهرس السور</h2>
-        <div class="secnav" role="navigation" aria-label="أقسام هذا الباب"><button type="button" data-goto="quran">📖 المصحف النصي</button><button type="button" data-goto="mushaf" class="on">📄 المصحف بالصفحات</button><button type="button" data-goto="reciters">🎙️ القرّاء</button><button type="button" data-goto="tilawa">🏆 دولة التلاوة</button><button type="button" data-goto="live">📡 البث والإذاعات</button></div>
         <div class="msh-seg" role="group" aria-label="وضع المصحف">
           <button type="button" id="mshModeImg">🖼️ المصحف المصوّر</button>
           <button type="button" id="mshModeTxt">✍️ المصحف النصّي</button>
@@ -1259,7 +1360,19 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
       </section>
 
       <!-- ================= DUA LIBRARY ================= -->
-      
+      <section class="view" id="view-dua">
+        <h2 class="sec-title"><span class="bar"></span>🤲 الأدعية</h2>
+        <div class="card" style="margin-bottom:12px">
+          <p style="font-weight:800; margin:0 0 4px">أدعية من القرآن الكريم</p>
+          <p class="muted" style="margin:0">استمع لأي دعاء بصوت القارئ الحالي، أو احفظه في مفضلتك.</p>
+        </div>
+        <div id="duaQuranBox"></div>
+        <div class="card" style="margin:14px 0 12px">
+          <p style="font-weight:800; margin:0 0 4px">أدعية نبوية — من حصن المسلم</p>
+          <p class="muted" style="margin:0">أبواب مختارة من «حصن المسلم» بنصها الكامل.</p>
+        </div>
+        <div id="duaHisnBox"></div>
+      </section>
 
       <!-- ================= DOWNLOADS ================= -->
       <section class="view" id="view-downloads">
@@ -1294,7 +1407,6 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
       <!-- ================= RECITERS GALLERY ================= -->
       <section class="view" id="view-reciters">
         <h2 class="sec-title"><span class="bar"></span>🎙️ القرّاء — اختر شيخك</h2>
-        <div class="secnav" role="navigation" aria-label="أقسام هذا الباب"><button type="button" data-goto="quran">📖 المصحف النصي</button><button type="button" data-goto="mushaf">📄 المصحف بالصفحات</button><button type="button" data-goto="reciters" class="on">🎙️ القرّاء</button><button type="button" data-goto="tilawa">🏆 دولة التلاوة</button><button type="button" data-goto="live">📡 البث والإذاعات</button></div>
         <button class="rec-hero" id="recHero" type="button" aria-label="القارئ الحالي — افتح المشغّل">
           <span id="recHeroMedia"></span>
           <span class="rh-tx">
@@ -1327,31 +1439,11 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
             <div id="xrecList"></div>
           </div>
         </div>
-      
-<h2 class="sec-title"><span class="bar"></span>تلاوة سريعة</h2>
-        <div class="card">
-          <p class="muted" style="margin-top:0">اختر من ٣٥ قارئًا واستمع لأي سورة كاملة من قائمة المصحف، أو اضغط على أي آية داخل السورة لسماعها منفردة وتتابع ما بعدها تلقائيًا. القرّاء المعلَّمون بـ«سورة كاملة» تتوفر تلاوتهم للسورة كاملة فقط، والمعلَّمون بعدد سور متاحة (مثل إسلام صبحي وهزاع البلوشي ومحمد رفعت) تظهر سورهم غير المتوفرة معلَّمة في القائمة ولا تُشغَّل.</p>
-          <button class="btn gold" type="button" data-open-reciters style="width:100%; justify-content:center; margin-bottom:10px">🎙️ اختر القارئ من معرض الشيوخ بالصور</button>
-          <label for="reciterSel" style="font-weight:800; font-size:14px">القارئ:</label>
-          <select id="reciterSel" style="margin-top:8px; width:100%">
-            <option value="alafasy">مشاري راشد العفاسي</option>
-            <option value="abdulbasit">عبد الباسط عبد الصمد (مرتل)</option>
-            <option value="husary">محمود خليل الحصري</option>
-            <option value="minshawi">محمد صديق المنشاوي</option>
-          </select>
-        </div>
       </section>
 
       <!-- ================= AZKAR ================= -->
       <section class="view" id="view-azkar">
         <h2 class="sec-title"><span class="bar"></span>الأذكار</h2>
-        <div class="secnav" role="navigation" aria-label="أقسام هذا الباب"><button type="button" data-goto="azkar" class="on">🌿 الأذكار وحصن المسلم</button><button type="button" data-goto="tasbih">📿 السبحة</button><button type="button" data-goto="salawat">🌹 الصلوات على النبي ﷺ</button><button type="button" data-goto="ruqyah">🛡️ الرقية والأدعية</button><button type="button" data-goto="wird">📗 الورد والختمة</button></div>
-        <div class="seg" role="tablist" aria-label="الأذكار وحصن المسلم والأدعية">
-          <button type="button" data-atab-btn="azkar" class="on">🌿 الأذكار</button>
-          <button type="button" data-atab-btn="hisn">🤲 حصن المسلم</button>
-          <button type="button" data-atab-btn="dua">📖 الأدعية</button>
-        </div>
-        <div id="atabPanelAzkar">
         <div class="seg" role="tablist">
           <button type="button" data-azkar="morning" class="on">أذكار الصباح</button>
           <button type="button" data-azkar="evening">أذكار المساء</button>
@@ -1361,41 +1453,11 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
         <p class="muted center" id="azkarStatus" style="margin:0 0 10px"></p>
         <div id="azkarList"></div>
         <button class="btn" id="azkarReset" type="button" style="width:100%; justify-content:center">↺ إعادة تعيين عدّادات هذه الأذكار</button>
-              </div>
-        <div id="atabPanelHisn" hidden>
-<div class="card" style="margin-bottom:12px">
-          <p class="muted" style="margin:0" data-i18n="hisnIntro">الأدعية والأذكار مرتّبة بالمناسبة كما في كتاب «حصن المسلم» للشيخ سعيد بن وهف القحطاني رحمه الله — اختر الباب لعرض أذكاره، وكل ذكر قابل للمشاركة كصورة.</p>
-          <label for="hisnSel" style="font-weight:800; font-size:14px; display:block; margin-top:10px" data-i18n="hisnPick">اختر الباب:</label>
-          <select id="hisnSel" style="margin-top:8px; width:100%"></select>
-        </div>
-        <div class="card" id="hisnProgCard" style="margin-bottom:12px" hidden>
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px">
-            <span style="font-weight:800" id="hisnProgTxt">—</span>
-            <button class="mini-btn" id="hisnReset" type="button">↺ إعادة الباب</button>
-          </div>
-          <div class="progress-line" style="margin:10px 0 0"><i id="hisnProgBar"></i></div>
-          <p class="muted" style="margin:8px 0 0">اضغط زر العدّ في كل ذكر حتى يكتمل عدده — وسينتقل بك التطبيق تلقائيًا إلى الذكر التالي.</p>
-        </div>
-        <div id="hisnList"></div>
-        </div>
-        <div id="atabPanelDua" hidden>
-<div class="card" style="margin-bottom:12px">
-          <p style="font-weight:800; margin:0 0 4px">أدعية من القرآن الكريم</p>
-          <p class="muted" style="margin:0">استمع لأي دعاء بصوت القارئ الحالي، أو احفظه في مفضلتك.</p>
-        </div>
-        <div id="duaQuranBox"></div>
-        <div class="card" style="margin:14px 0 12px">
-          <p style="font-weight:800; margin:0 0 4px">أدعية نبوية — من حصن المسلم</p>
-          <p class="muted" style="margin:0">أبواب مختارة من «حصن المسلم» بنصها الكامل.</p>
-        </div>
-        <div id="duaHisnBox"></div>
-        </div>
       </section>
 
       <!-- ================= TASBIH ================= -->
       <section class="view" id="view-tasbih">
         <h2 class="sec-title"><span class="bar"></span>السبحة الإلكترونية</h2>
-        <div class="secnav" role="navigation" aria-label="أقسام هذا الباب"><button type="button" data-goto="azkar">🌿 الأذكار وحصن المسلم</button><button type="button" data-goto="tasbih" class="on">📿 السبحة</button><button type="button" data-goto="salawat">🌹 الصلوات على النبي ﷺ</button><button type="button" data-goto="ruqyah">🛡️ الرقية والأدعية</button><button type="button" data-goto="wird">📗 الورد والختمة</button></div>
         <div class="card tasbih-wrap">
           <div class="chips" id="dhikrChips"></div>
           <p style="margin:0 0 8px"><select class="kr-select" id="tasbihDhikrSel" aria-label="اختر ذكرًا من الأذكار" style="width:100%"></select></p>
@@ -1424,48 +1486,35 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
       </section>
 
       <!-- ================= MORE ================= -->
-            <section class="view" id="view-library">
-        <h2 class="sec-title"><span class="bar"></span>📚 المكتبة والأدوات</h2>
-        <div class="seg" role="tablist" aria-label="أقسام المكتبة">
-          <button type="button" data-libtab="all" class="on">الكل</button>
-          <button type="button" data-libtab="media">🎬 المحتوى</button>
-          <button type="button" data-libtab="know">📖 المعرفة</button>
-          <button type="button" data-libtab="tools">🧰 الأدوات والعائلة</button>
+      <section class="view" id="view-more">
+        <h2 class="sec-title"><span class="bar"></span>اتجاه القبلة</h2>
+        <div class="card center">
+          <div class="compass">
+            <span class="n">شمال</span>
+            <div class="ring"></div>
+            <div class="arrow" id="qiblaArrow">⬆️</div>
+            <div class="kaaba">🕋</div>
+          </div>
+          <p style="margin:6px 0 2px">اتجاه القبلة من موقعك: <b id="qiblaDeg">—</b></p>
+          <p class="muted" id="qiblaNote">جارٍ تحديد الموقع… على الجوال، فعّل البوصلة وحرّك الجهاز على شكل ∞ للمعايرة، وسيشير السهم الذهبي لاتجاه الكعبة مباشرة.</p>
+          <button class="btn primary" id="compassBtn" type="button">🧭 تفعيل البوصلة الحية</button>
         </div>
-        <div data-libgroup="media">
-          <h2 class="sec-title"><span class="bar"></span>🎬 المحتوى</h2>
-          <button class="lib-row" type="button" data-goto="clips"><span class="lic">🎧</span><span class="ltx"><span class="ltt">أجمل المقاطع الصوتية</span><span class="lds">تلاوات مجوّدة مختارة تُشغَّل هنا داخل التطبيق</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="nasheed"><span class="lic">🎵</span><span class="ltx"><span class="ltt">الأناشيد والابتهالات</span><span class="lds">أناشيد وابتهالات وتواشيح — وقسم خاص «بدون موسيقى»</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="programs"><span class="lic">📺</span><span class="ltx"><span class="ltt">برامج إسلامية</span><span class="lds">حلقات برامج قرآنية وسيرة تُشاهد داخل التطبيق</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="sahaba"><span class="lic">🌟</span><span class="ltx"><span class="ltt">قصص الصحابة</span><span class="lds">حكايات صوتية من سِيَر أصحاب النبي ﷺ</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="seerah"><span class="lic">📜</span><span class="ltx"><span class="ltt">السيرة النبوية</span><span class="lds">قراءة في ١٥ محطة + استماع بصوت ثلاثة شيوخ</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="kids"><span class="lic">🧒</span><span class="ltx"><span class="ltt">ركن الأطفال</span><span class="lds">قصص الأنبياء وأذكار اليوم وتسبيح ممتع بالنجوم</span></span><span class="lgo">‹</span></button>
+
+        <h2 class="sec-title"><span class="bar"></span>العدّاد لرمضان</h2>
+        <div class="card center">
+          <p style="font-size:34px; margin:2px 0">🌙</p>
+          <div class="big-num" id="ramadanDays">—</div>
+          <p style="font-weight:800; margin:4px 0" id="ramadanLbl">يومًا تبقّى على شهر رمضان المبارك</p>
+          <p class="muted" id="ramadanDate"></p>
+          <p class="quote" style="font-size:19px; margin-top:10px">اللَّهُمَّ بَلِّغْنَا رَمَضَانَ، وَأَعِنَّا فِيهِ عَلَى الصِّيَامِ وَالْقِيَامِ وَتِلَاوَةِ الْقُرْآنِ</p>
         </div>
-        <div data-libgroup="know">
-          <h2 class="sec-title"><span class="bar"></span>📖 المعرفة</h2>
-          <button class="lib-row" type="button" data-goto="hadith"><span class="lic">📚</span><span class="ltx"><span class="ltt">مكتبة الحديث</span><span class="lds">صحيح البخاري وصحيح مسلم كاملين — تصفّح وبحث</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="tajweed"><span class="lic">🌈</span><span class="ltx"><span class="ltt">التجويد</span><span class="lds">أحكام التجويد ببساطة + المصحف الملوّن</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="asma"><span class="lic">✨</span><span class="ltx"><span class="ltt">أسماء الله الحسنى</span><span class="lds">الأسماء التسعة والتسعون ومعانيها</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="ask"><span class="lic">❓</span><span class="ltx"><span class="ltt">اسأل المصحف</span><span class="lds">ما يقوله القرآن عن الصبر والرزق والهم والتوبة — مع التفسير الميسّر</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="year"><span class="lic">📖</span><span class="ltx"><span class="ltt">سنتك مع القرآن</span><span class="lds">ملخص نشاطك: الاستماع والقراءة والأذكار — وبطاقة مشاركة</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="search"><span class="lic">🔍</span><span class="ltx"><span class="ltt">البحث الشامل</span><span class="lds">في القرآن والأذكار وأدعية حصن المسلم</span></span><span class="lgo">‹</span></button>
-        </div>
-        <div data-libgroup="tools">
-          <h2 class="sec-title"><span class="bar"></span>🧰 الأدوات والعائلة</h2>
-          <button class="lib-row" type="button" data-goto="ayahdesign"><span class="lic">🎨</span><span class="ltx"><span class="ltt">مصمم الآيات والفيديو</span><span class="lds">بطاقات وفيديوهات عمودية للآيات جاهزة للمشاركة</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="favs"><span class="lic">⭐</span><span class="ltx"><span class="ltt">المفضلة والعلامات</span><span class="lds">سور وآيات وصفحات وأدعية حفظتها</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="downloads"><span class="lic">⬇️</span><span class="ltx"><span class="ltt">التنزيلات</span><span class="lds">سور نزّلتها للاستماع دون إنترنت</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="tracker"><span class="lic">✅</span><span class="ltx"><span class="ltt">متابعة الصلوات</span><span class="lds">جدول أسبوعي للصلوات الخمس من السبت إلى الجمعة</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="qada"><span class="lic">🌙</span><span class="ltx"><span class="ltt">قضاء الصلوات</span><span class="lds">عدّاد الصلوات الفائتة — ما عليك وما قضيته</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="groups"><span class="lic">👥</span><span class="ltx"><span class="ltt">المجموعات والتحديات</span><span class="lds">ختمة جماعية وتحديات عبادة مع أهلك وأصحابك</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="tilawa-check"><span class="lic">🎙️</span><span class="ltx"><span class="ltt">مصحح التلاوة</span><span class="lds">تجريبي — سمّع من حفظك أو صحّح تلاوتك بالصوت</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="calendar"><span class="lic">🗓️</span><span class="ltx"><span class="ltt">التقويم الهجري</span><span class="lds">الأيام البيض وصيام الاثنين والخميس</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="ramadan"><span class="lic">🌙</span><span class="ltx"><span class="ltt">رمضان</span><span class="lds">إمساكية الشهر كاملة + رحلة رمضان يومًا بيوم</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="hajj"><span class="lic">🕋</span><span class="ltx"><span class="ltt">الحج والعمرة</span><span class="lds">المناسك خطوة بخطوة مع الأدعية وعدّاد الأشواط</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="zakat"><span class="lic">🧮</span><span class="ltx"><span class="ltt">حاسبة الزكاة</span><span class="lds">نقد وذهب وفضة وعروض تجارة</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="cards"><span class="lic">🎉</span><span class="ltx"><span class="ltt">بطاقات المناسبات</span><span class="lds">بطاقة تهنئة باسم من تحب — جمعة، رمضان، عيد…</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="parents"><span class="lic">👴</span><span class="ltx"><span class="ltt">وضع الوالدين</span><span class="lds">خط كبير وأزرار ضخمة — قرآن وأذكار ومواقيت</span></span><span class="lgo">‹</span></button>
-          <button class="lib-row" type="button" data-goto="settings"><span class="lic">⚙️</span><span class="ltx"><span class="ltt">الإعدادات</span><span class="lds">المظهر • اللغة • تنبيهات الصلاة والأذان • مصادر المحتوى</span></span><span class="lgo">‹</span></button>
+
+        <h2 class="sec-title"><span class="bar"></span>ركن الطفل المسلم</h2>
+        <div class="card">
+          <p class="quote" style="font-size:19px">أركان الإسلام خمسة: شهادة أن لا إله إلا الله وأن محمدًا رسول الله، وإقام الصلاة، وإيتاء الزكاة، والحج، وصوم رمضان.</p>
+          <p class="quote-ref">متفق عليه — حديث ابن عمر رضي الله عنهما</p>
+          <p class="muted">علّم طفلك اليوم: سورة الإخلاص — «قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ» — تعدل ثلث القرآن. افتحها من المصحف واستمعا إليها معًا بصوت العفاسي.</p>
+          <button class="btn gold" id="kidsIkhlas" type="button" style="width:100%; justify-content:center">▶ افتح سورة الإخلاص واستمع</button>
         </div>
       </section>
 
@@ -1512,7 +1561,6 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
       <!-- ================= DAWLAT AL-TILAWA ================= -->
       <section class="view" id="view-tilawa">
         <h2 class="sec-title"><span class="bar"></span>🏆 دولة التلاوة</h2>
-        <div class="secnav" role="navigation" aria-label="أقسام هذا الباب"><button type="button" data-goto="quran">📖 المصحف النصي</button><button type="button" data-goto="mushaf">📄 المصحف بالصفحات</button><button type="button" data-goto="reciters">🎙️ القرّاء</button><button type="button" data-goto="tilawa" class="on">🏆 دولة التلاوة</button><button type="button" data-goto="live">📡 البث والإذاعات</button></div>
         <p class="upd-stamp" id="updTilawa" hidden></p>
         <div style="margin-bottom:14px"><img loading="lazy" src="assets/tilawa-logo.jpg" alt="دولة التلاوة" style="width:100%; border-radius:18px; box-shadow:0 8px 26px rgba(0,0,0,.3); display:block"></div>
         <div class="card" style="margin-bottom:14px">
@@ -1615,7 +1663,6 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
       <!-- ================= LIVE BROADCAST (v3.17) ================= -->
       <section class="view" id="view-live">
         <h2 class="sec-title"><span class="bar"></span>📡 البث المباشر</h2>
-        <div class="secnav" role="navigation" aria-label="أقسام هذا الباب"><button type="button" data-goto="quran">📖 المصحف النصي</button><button type="button" data-goto="mushaf">📄 المصحف بالصفحات</button><button type="button" data-goto="reciters">🎙️ القرّاء</button><button type="button" data-goto="tilawa">🏆 دولة التلاوة</button><button type="button" data-goto="live" class="on">📡 البث والإذاعات</button></div>
         <p class="upd-stamp" id="updLive" hidden></p>
         <div class="card" style="margin-bottom:14px">
           <p class="muted" style="margin:0">بث مباشر من المصادر الرسمية: الحرم المكي والمسجد النبوي على مدار الساعة، وحلقات «دولة التلاوة» على قناة الحياة وقت إذاعتها، وإذاعات القرآن الكريم. اضغط أي قناة للمشاهدة هنا داخل التطبيق.</p>
@@ -1659,7 +1706,23 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
       </section>
 
       <!-- ================= HISN AL-MUSLIM ================= -->
-      
+      <section class="view" id="view-hisn">
+        <h2 class="sec-title"><span class="bar"></span>🤲 <span data-i18n="hisnTitle">أدعية حصن المسلم</span></h2>
+        <div class="card" style="margin-bottom:12px">
+          <p class="muted" style="margin:0" data-i18n="hisnIntro">الأدعية والأذكار مرتّبة بالمناسبة كما في كتاب «حصن المسلم» للشيخ سعيد بن وهف القحطاني رحمه الله — اختر الباب لعرض أذكاره، وكل ذكر قابل للمشاركة كصورة.</p>
+          <label for="hisnSel" style="font-weight:800; font-size:14px; display:block; margin-top:10px" data-i18n="hisnPick">اختر الباب:</label>
+          <select id="hisnSel" style="margin-top:8px; width:100%"></select>
+        </div>
+        <div class="card" id="hisnProgCard" style="margin-bottom:12px" hidden>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px">
+            <span style="font-weight:800" id="hisnProgTxt">—</span>
+            <button class="mini-btn" id="hisnReset" type="button">↺ إعادة الباب</button>
+          </div>
+          <div class="progress-line" style="margin:10px 0 0"><i id="hisnProgBar"></i></div>
+          <p class="muted" style="margin:8px 0 0">اضغط زر العدّ في كل ذكر حتى يكتمل عدده — وسينتقل بك التطبيق تلقائيًا إلى الذكر التالي.</p>
+        </div>
+        <div id="hisnList"></div>
+      </section>
 
       <!-- ================= ASMA AL-HUSNA ================= -->
       <section class="view" id="view-asma">
@@ -1709,7 +1772,6 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
       <!-- ================= WIRD & KHATMA ================= -->
       <section class="view" id="view-wird">
         <h2 class="sec-title"><span class="bar"></span>📗 <span data-i18n="wirdTitle">الورد اليومي والختمة</span></h2>
-        <div class="secnav" role="navigation" aria-label="أقسام هذا الباب"><button type="button" data-goto="azkar">🌿 الأذكار وحصن المسلم</button><button type="button" data-goto="tasbih">📿 السبحة</button><button type="button" data-goto="salawat">🌹 الصلوات على النبي ﷺ</button><button type="button" data-goto="ruqyah">🛡️ الرقية والأدعية</button><button type="button" data-goto="wird" class="on">📗 الورد والختمة</button></div>
         <div class="card" style="margin-bottom:12px">
           <p style="font-weight:800; margin:0 0 4px">🌿 وردي اليومي — عبادات اليوم</p>
           <p class="muted" style="margin:0 0 6px">علّم على ما أتممتَه اليوم. «الصلوات الخمس» تُقرأ تلقائيًا من جدول «متابعة الصلوات».</p>
@@ -1823,12 +1885,6 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
       <!-- ================= KIDS CORNER ================= -->
       <section class="view" id="view-kids">
         <h2 class="sec-title"><span class="bar"></span>🧒 ركن الأطفال</h2>
-        <div class="card">
-          <p class="quote" style="font-size:19px">أركان الإسلام خمسة: شهادة أن لا إله إلا الله وأن محمدًا رسول الله، وإقام الصلاة، وإيتاء الزكاة، والحج، وصوم رمضان.</p>
-          <p class="quote-ref">متفق عليه — حديث ابن عمر رضي الله عنهما</p>
-          <p class="muted">علّم طفلك اليوم: سورة الإخلاص — «قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ» — تعدل ثلث القرآن. افتحها من المصحف واستمعا إليها معًا بصوت العفاسي.</p>
-          <button class="btn gold" id="kidsIkhlas" type="button" style="width:100%; justify-content:center">▶ افتح سورة الإخلاص واستمع</button>
-        </div>
         <div class="card" style="margin-bottom:12px">
           <p style="font-weight:800; margin:0 0 8px">📚 قصص الأنبياء للأطفال</p>
           <div id="kidStoryList"></div>
@@ -1960,7 +2016,22 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
       </section>
 
       <!-- ================= VOICE COMMANDS (الأوامر الصوتية — تجريبي) ================= -->
-      
+      <section class="view" id="view-voice">
+        <h2 class="sec-title"><span class="bar"></span>🗣️ الأوامر الصوتية <span class="b2badge">تجريبي</span></h2>
+        <p class="muted" style="margin:0 0 10px">تحكّم في التطبيق بصوتك: قل «افتح سورة الكهف» أو «شغّل سورة يس» أو «أذكار الصباح».</p>
+        <p class="b2note" id="vcSrNote" style="display:none"></p>
+        <div class="card" style="text-align:center; margin-bottom:12px">
+          <button class="b2mic" type="button" id="vcMicBtn">🎙️</button>
+          <p style="margin:10px 0 0; font-weight:700" id="vcStatus">اضغط الميكروفون وقل أمرك</p>
+          <p class="muted" id="vcHeard" style="margin:6px 0 0; min-height:22px"></p>
+          <p style="margin:4px 0 0; font-weight:800; color:var(--brand)" id="vcResult"></p>
+        </div>
+        <div class="card">
+          <p style="font-weight:800; margin:0 0 8px">الأوامر المدعومة — اضغط أي أمر لتنفيذه مباشرة</p>
+          <div class="chips" id="vcChips"></div>
+          <p class="muted" style="margin:10px 0 0; font-size:13px">تعمل الأزرار دائمًا حتى لو لم يتوفر التعرف على الصوت على جهازك.</p>
+        </div>
+      </section>
 
       <!-- ================= GROUPS & CHALLENGES (المجموعات والتحديات) ================= -->
       <section class="view" id="view-groups">
@@ -2194,37 +2265,6 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
           <p style="margin:0 0 8px; font-weight:800">خير رفيق — <span data-i18n="aboutFree">تطبيق خالٍ من الإعلانات تمامًا، اليوم ودائمًا بإذن الله؛ لا إعلانات ولا تتبّع ولا محتوى مدفوع.</span></p>
           <p class="muted" style="margin:0" id="aboutVer">الإصدار ٢٫٣ — مصحف كامل بالرسم العثماني، تلاوات ٣٥ قارئًا، تفسير ميسّر، حصن المسلم، مواقيت وتنبيهات وأذان، ويعمل دون إنترنت بعد أول تحميل. صدقة جارية — لا تنسونا من دعائكم.</p>
         </div>
-      
-<h2 class="sec-title install-only"><span class="bar"></span>ثبّت «خير رفيق» على جوالك</h2>
-        <div class="card install-only" id="installCard">
-          <p class="inapp-note" id="inappNote">⚠️ أنت تتصفّح من داخل تطبيق (واتساب / فيسبوك) — زر التثبيت لا يظهر هنا. انسخ رابط التطبيق وافتحه في متصفح <b>Safari</b> لتتمكّن من التثبيت.</p>
-          <div class="install-card">
-            <img loading="lazy" class="appicon" src="assets/app-icon.png" alt="أيقونة تطبيق خير رفيق — مصحف مفتوح على كرسي وقبة ذهبية" width="72" height="72" />
-            <div class="grow">
-              <h3>خير رفيق على شاشتك الرئيسية</h3>
-              <p class="muted" style="margin:0">ثبّته مرة واحدة وسيفتح بعدها بملء الشاشة مثل أي تطبيق — على الآيفون والأندرويد — بالمصحف والتلاوات والأذكار وكل الأقسام.</p>
-            </div>
-          </div>
-          <div class="install-tabs" role="tablist" aria-label="طريقة التثبيت حسب الجهاز">
-            <button type="button" id="tabIphone" class="on">🍎 آيفون (iPhone)</button>
-            <button type="button" id="tabAndroid">🤖 أندرويد</button>
-          </div>
-          <ol class="steps" id="stepsIphone">
-            <li>افتح رابط التطبيق في متصفح <b>سفاري Safari</b> — وإن كنت تتصفّح الآن من داخل <b>واتساب</b> أو أي تطبيق آخر، انسخ الرابط أولًا بزر «نسخ رابط التطبيق» بالأسفل ثم الصقه في سفاري وافتحه.</li>
-            <li>اضغط زر <b>المشاركة</b> <span class="share-ic" aria-hidden="true">⎋↑</span> أسفل الشاشة (المربع الذي يخرج منه سهم لأعلى).</li>
-            <li>مرّر لأسفل واختر <b>«إضافة إلى الشاشة الرئيسية»</b> Add to Home Screen.</li>
-            <li>اضغط <b>«إضافة»</b> — ستظهر أيقونة «خير رفيق» على شاشتك، وافتحه منها دائمًا.</li>
-          </ol>
-          <ol class="steps" id="stepsAndroid" style="display:none">
-            <li>افتح هذه الصفحة في متصفح <b>كروم Chrome</b> على الأندرويد.</li>
-            <li>اضغط زر <b>«ثبّت التطبيق»</b> بالأسفل إن ظهر، أو افتح قائمة النقاط الثلاث <b>⋮</b> أعلى المتصفح.</li>
-            <li>اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
-            <li>أكّد التثبيت — ستظهر أيقونة «خير رفيق» على شاشتك وتفتح بملء الشاشة.</li>
-          </ol>
-          <button class="btn primary" id="installBtn" type="button" style="width:100%; justify-content:center; margin-top:12px; display:none">⬇️ ثبّت التطبيق الآن</button>
-          <button class="btn gold" id="copyLinkBtn" type="button" style="width:100%; justify-content:center; margin-top:10px">🔗 نسخ رابط التطبيق</button>
-          <p class="muted center" id="installState" style="margin:10px 0 0; display:none">✓ أنت تستخدم «خير رفيق» الآن كتطبيق مثبّت على جهازك — تقبّل الله منك.</p>
-        </div>
       </section>
 
       <!-- ================= QADA TRACKER (v3.32) ================= -->
@@ -2248,7 +2288,6 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
       <!-- ================= RUQYAH + MOOD DUAS (v3.32) ================= -->
       <section class="view" id="view-ruqyah">
         <h2 class="sec-title"><span class="bar"></span>🛡️ الرقية الشرعية والأدعية</h2>
-        <div class="secnav" role="navigation" aria-label="أقسام هذا الباب"><button type="button" data-goto="azkar">🌿 الأذكار وحصن المسلم</button><button type="button" data-goto="tasbih">📿 السبحة</button><button type="button" data-goto="salawat">🌹 الصلوات على النبي ﷺ</button><button type="button" data-goto="ruqyah" class="on">🛡️ الرقية والأدعية</button><button type="button" data-goto="wird">📗 الورد والختمة</button></div>
         <div class="seg" role="tablist" id="rqSeg">
           <button type="button" data-rq="quran" class="on">📖 من القرآن</button>
           <button type="button" data-rq="sunnah">🤲 من السنة</button>
@@ -2299,7 +2338,6 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
       <!-- ================= NEARBY MOSQUES (v3.30) ================= -->
       <section class="view" id="view-mosques">
         <h2 class="sec-title"><span class="bar"></span>🕌 المساجد القريبة</h2>
-        <div class="secnav" role="navigation" aria-label="أقسام هذا الباب"><button type="button" data-goto="prayers">🕌 المواقيت</button><button type="button" data-goto="mosques" class="on">📍 المساجد القريبة</button></div>
         <div class="card" style="margin-bottom:12px">
           <p class="muted" style="margin:0 0 10px">أقرب المساجد من موقعك في نطاق ٣ كيلومترات — البيانات من خريطة OpenStreetMap المفتوحة.</p>
           <button class="btn primary" id="msqBtn" type="button" style="width:100%; justify-content:center">📍 ابحث حول موقعي الآن</button>
@@ -2311,7 +2349,6 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
       <!-- ================= SALAWAT (v3.30) ================= -->
       <section class="view" id="view-salawat">
         <h2 class="sec-title"><span class="bar"></span>🌹 مليون صلاة على النبي ﷺ</h2>
-        <div class="secnav" role="navigation" aria-label="أقسام هذا الباب"><button type="button" data-goto="azkar">🌿 الأذكار وحصن المسلم</button><button type="button" data-goto="tasbih">📿 السبحة</button><button type="button" data-goto="salawat" class="on">🌹 الصلوات على النبي ﷺ</button><button type="button" data-goto="ruqyah">🛡️ الرقية والأدعية</button><button type="button" data-goto="wird">📗 الورد والختمة</button></div>
         <div class="card" style="margin-bottom:12px">
           <p class="quote" style="font-size:19px; margin-top:0">«مَنْ صَلَّى عَلَيَّ صَلَاةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْرًا»</p>
           <p class="quote-ref">رواه مسلم</p>
@@ -2336,122 +2373,111 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
       </section>
 
       <!-- ================= VERSE DESIGNER (v3.30, upgraded v3.31) ================= -->
-            <section class="view" id="view-ayahdesign">
+      <section class="view" id="view-ayahdesign">
         <h2 class="sec-title"><span class="bar"></span>🎨 تصميم الآية</h2>
         <div class="card" style="margin-bottom:12px">
           <p class="muted" style="margin:0 0 10px">اختر آية واحدة أو آيات متتالية وصمّمها بطاقة جميلة للمشاركة — بقوالب زجاجية أنيقة وخلفيات سادة ملوّنة ومناظر طبيعية وكلاسيكية، ونصّ منقوش بارز بألوان من اختيارك — أو حوّلها إلى فيديو عمودي متحرك جاهز للحالة والريلز.</p>
-          <div class="vd-step">
-            <p class="step-h"><span class="sn">١</span>الآية</p>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px">
-                        <label style="flex:2 1 160px; font-weight:700; font-size:14px">السورة
-                          <select class="kr-select" id="vdSurah" style="width:100%; margin-top:5px"></select>
-                        </label>
-                        <label style="flex:1 1 90px; font-weight:700; font-size:14px">من آية
-                          <select class="kr-select" id="vdFrom" style="width:100%; margin-top:5px"></select>
-                        </label>
-                        <label style="flex:1 1 90px; font-weight:700; font-size:14px">إلى آية
-                          <select class="kr-select" id="vdTo" style="width:100%; margin-top:5px"></select>
-                        </label>
-                      </div>
+          <div class="rec-filters vv-mode" id="vdModeTabs">
+            <button class="chipbtn on" type="button" data-vdmode="image">🖼️ صورة</button>
+            <button class="chipbtn" type="button" data-vdmode="video">🎬 فيديو</button>
           </div>
-          <div class="vd-step">
-            <p class="step-h"><span class="sn">٢</span>الخلفية — القالب</p>
-            <div class="rec-filters" id="vdTpls">
-                        <span class="vd-grp">زجاجي</span>
-                        <button class="chipbtn" type="button" data-vdtpl="glasslake">🪟 زجاجي — بحيرة</button>
-                        <button class="chipbtn" type="button" data-vdtpl="glasssun">🌄 زجاجي — شروق</button>
-                        <button class="chipbtn" type="button" data-vdtpl="glassnight">🌌 زجاجي — نجوم</button>
-                        <button class="chipbtn" type="button" data-vdtpl="glasseemerald">💚 زجاجي — زمردي</button>
-                        <span class="vd-grp">سادة زجاجي</span>
-                        <button class="chipbtn" type="button" data-vdtpl="solidemerald">🟩 سادة — زمردي غامق</button>
-                        <button class="chipbtn" type="button" data-vdtpl="solidnavy">🟦 سادة — كحلي</button>
-                        <button class="chipbtn" type="button" data-vdtpl="solidburgundy">🟥 سادة — عنابي</button>
-                        <button class="chipbtn" type="button" data-vdtpl="solidviolet">🟪 سادة — بنفسجي غامق</button>
-                        <button class="chipbtn" type="button" data-vdtpl="solidrose">🌸 سادة — وردي مغبر</button>
-                        <button class="chipbtn" type="button" data-vdtpl="solidcharcoal">⬛ سادة — رمادي فحمي</button>
-                        <button class="chipbtn" type="button" data-vdtpl="solidivory">🤍 سادة — أبيض عاجي</button>
-                        <button class="chipbtn" type="button" data-vdtpl="solidsand">🟨 سادة — بيج رملي</button>
-                        <button class="chipbtn" type="button" data-vdtpl="solidsky">🩵 سادة — سماوي باهت</button>
-                        <button class="chipbtn" type="button" data-vdtpl="solidnight">⚫ سادة — أسود ليلي</button>
-                        <span class="vd-grp">طبيعة</span>
-                        <button class="chipbtn" type="button" data-vdtpl="sunrise">🌄 شروق الجبال</button>
-                        <button class="chipbtn" type="button" data-vdtpl="valley">🌳 وادٍ أخضر</button>
-                        <button class="chipbtn" type="button" data-vdtpl="forest">🌲 غابة ضبابية</button>
-                        <button class="chipbtn" type="button" data-vdtpl="snow">❄️ قمم ثلجية</button>
-                        <button class="chipbtn" type="button" data-vdtpl="lavender">💜 حقول اللافندر</button>
-                        <button class="chipbtn" type="button" data-vdtpl="waterfall">💦 شلال الغابة</button>
-                        <button class="chipbtn" type="button" data-vdtpl="milkyway">🌠 درب التبانة</button>
-                        <button class="chipbtn" type="button" data-vdtpl="reflect">🪞 انعكاس الجبال</button>
-                        <button class="chipbtn" type="button" data-vdtpl="hills">🍀 تلال خضراء</button>
-                        <button class="chipbtn" type="button" data-vdtpl="clouds">☁️ بحر الغيوم</button>
-                        <button class="chipbtn" type="button" data-vdtpl="night">🌃 سماء الليل</button>
-                        <button class="chipbtn" type="button" data-vdtpl="lake">🏞️ بحيرة وجبال</button>
-                        <button class="chipbtn" type="button" data-vdtpl="desert">🏜️ رمال ذهبية</button>
-                        <button class="chipbtn" type="button" data-vdtpl="sea">🌅 غروب البحر</button>
-                        <span class="vd-grp">كلاسيك</span>
-                        <button class="chipbtn on" type="button" data-vdtpl="emerald">💚 زمردي وذهبي</button>
-                      </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px">
+            <label style="flex:2 1 160px; font-weight:700; font-size:14px">السورة
+              <select class="kr-select" id="vdSurah" style="width:100%; margin-top:5px"></select>
+            </label>
+            <label style="flex:1 1 90px; font-weight:700; font-size:14px">من آية
+              <select class="kr-select" id="vdFrom" style="width:100%; margin-top:5px"></select>
+            </label>
+            <label style="flex:1 1 90px; font-weight:700; font-size:14px">إلى آية
+              <select class="kr-select" id="vdTo" style="width:100%; margin-top:5px"></select>
+            </label>
           </div>
-          <div class="vd-step">
-            <p class="step-h"><span class="sn">٣</span>النص — الحجم واللون والتأثير</p>
-            <label style="display:block; font-weight:700; font-size:14px; margin-bottom:12px">تعديل حجم الخط: <span id="vdFontLbl">تلقائي</span>
-                        <input type="range" id="vdFont" min="-16" max="16" step="2" value="0" style="width:100%" />
-                      </label>
-                      <p style="font-weight:700; font-size:14px; margin:0 0 6px">لون النص</p>
-                      <div class="rec-filters" id="vdColors">
-                        <button class="chipbtn on" type="button" data-vdcolor="">✨ تلقائي (حسب القالب)</button>
-                        <button class="chipbtn" type="button" data-vdcolor="#ffffff">⚪ أبيض</button>
-                        <button class="chipbtn" type="button" data-vdcolor="#f3d98b">🟡 ذهبي</button>
-                        <button class="chipbtn" type="button" data-vdcolor="#dfe5ea">🩶 فضي</button>
-                        <button class="chipbtn" type="button" data-vdcolor="#f7ecd2">🍦 كريمي</button>
-                        <button class="chipbtn" type="button" data-vdcolor="#bfe3f2">🩵 سماوي فاتح</button>
-                        <button class="chipbtn" type="button" data-vdcolor="#0d2b1d">🟢 داكن</button>
-                      </div>
-                      <p style="font-weight:700; font-size:14px; margin:12px 0 6px">تأثير النص</p>
-                      <div class="rec-filters" id="vdFx" style="margin-bottom:12px">
-                        <button class="chipbtn on" type="button" data-vdfx="flat">عادي</button>
-                        <button class="chipbtn" type="button" data-vdfx="emboss">✨ منقوش بارز</button>
-                      </div>
+          <p style="font-weight:700; font-size:14px; margin:0 0 6px">القالب</p>
+          <div class="rec-filters" id="vdTpls">
+            <span class="vd-grp">زجاجي</span>
+            <button class="chipbtn" type="button" data-vdtpl="glasslake">🪟 زجاجي — بحيرة</button>
+            <button class="chipbtn" type="button" data-vdtpl="glasssun">🌄 زجاجي — شروق</button>
+            <button class="chipbtn" type="button" data-vdtpl="glassnight">🌌 زجاجي — نجوم</button>
+            <button class="chipbtn" type="button" data-vdtpl="glasseemerald">💚 زجاجي — زمردي</button>
+            <span class="vd-grp">سادة زجاجي</span>
+            <button class="chipbtn" type="button" data-vdtpl="solidemerald">🟩 سادة — زمردي غامق</button>
+            <button class="chipbtn" type="button" data-vdtpl="solidnavy">🟦 سادة — كحلي</button>
+            <button class="chipbtn" type="button" data-vdtpl="solidburgundy">🟥 سادة — عنابي</button>
+            <button class="chipbtn" type="button" data-vdtpl="solidviolet">🟪 سادة — بنفسجي غامق</button>
+            <button class="chipbtn" type="button" data-vdtpl="solidrose">🌸 سادة — وردي مغبر</button>
+            <button class="chipbtn" type="button" data-vdtpl="solidcharcoal">⬛ سادة — رمادي فحمي</button>
+            <button class="chipbtn" type="button" data-vdtpl="solidivory">🤍 سادة — أبيض عاجي</button>
+            <button class="chipbtn" type="button" data-vdtpl="solidsand">🟨 سادة — بيج رملي</button>
+            <button class="chipbtn" type="button" data-vdtpl="solidsky">🩵 سادة — سماوي باهت</button>
+            <button class="chipbtn" type="button" data-vdtpl="solidnight">⚫ سادة — أسود ليلي</button>
+            <span class="vd-grp">طبيعة</span>
+            <button class="chipbtn" type="button" data-vdtpl="sunrise">🌄 شروق الجبال</button>
+            <button class="chipbtn" type="button" data-vdtpl="valley">🌳 وادٍ أخضر</button>
+            <button class="chipbtn" type="button" data-vdtpl="forest">🌲 غابة ضبابية</button>
+            <button class="chipbtn" type="button" data-vdtpl="snow">❄️ قمم ثلجية</button>
+            <button class="chipbtn" type="button" data-vdtpl="lavender">💜 حقول اللافندر</button>
+            <button class="chipbtn" type="button" data-vdtpl="waterfall">💦 شلال الغابة</button>
+            <button class="chipbtn" type="button" data-vdtpl="milkyway">🌠 درب التبانة</button>
+            <button class="chipbtn" type="button" data-vdtpl="reflect">🪞 انعكاس الجبال</button>
+            <button class="chipbtn" type="button" data-vdtpl="hills">🍀 تلال خضراء</button>
+            <button class="chipbtn" type="button" data-vdtpl="clouds">☁️ بحر الغيوم</button>
+            <button class="chipbtn" type="button" data-vdtpl="night">🌃 سماء الليل</button>
+            <button class="chipbtn" type="button" data-vdtpl="lake">🏞️ بحيرة وجبال</button>
+            <button class="chipbtn" type="button" data-vdtpl="desert">🏜️ رمال ذهبية</button>
+            <button class="chipbtn" type="button" data-vdtpl="sea">🌅 غروب البحر</button>
+            <span class="vd-grp">كلاسيك</span>
+            <button class="chipbtn on" type="button" data-vdtpl="emerald">💚 زمردي وذهبي</button>
           </div>
-          <div class="vd-step">
-            <p class="step-h"><span class="sn">٤</span>الإخراج — صورة أو فيديو</p>
-            <div class="rec-filters vv-mode" id="vdModeTabs">
-                        <button class="chipbtn on" type="button" data-vdmode="image">🖼️ صورة</button>
-                        <button class="chipbtn" type="button" data-vdmode="video">🎬 فيديو</button>
-                      </div>
-            <div id="vdImageBox">
-                        <img class="vd-preview" id="vdPreview" alt="معاينة بطاقة الآية" style="display:none" />
-                        <p class="muted" id="vdStatus" style="margin:8px 0"></p>
-                        <button class="btn gold" id="vdMake" type="button" style="width:100%; justify-content:center">🖼️ اعمل البطاقة وشاركها</button>
-                      </div>
-            <div id="vdVideoBox" style="display:none">
-                        <p style="font-weight:700; font-size:14px; margin:0 0 6px">لون النص</p>
-                        <div class="rec-filters" id="vvColors">
-                          <button class="chipbtn on" type="button" data-vvcolor="#ffffff">⚪ أبيض</button>
-                          <button class="chipbtn" type="button" data-vvcolor="#f3d98b">🟡 ذهبي</button>
-                          <button class="chipbtn" type="button" data-vvcolor="#0d2b1d">🟢 داكن</button>
-                        </div>
-                        <p style="font-weight:700; font-size:14px; margin:12px 0 6px">مدة الفيديو</p>
-                        <div class="rec-filters" id="vvDurs">
-                          <button class="chipbtn" type="button" data-vvdur="10">١٠ ثوانٍ</button>
-                          <button class="chipbtn on" type="button" data-vvdur="15">١٥ ثانية</button>
-                          <button class="chipbtn" type="button" data-vvdur="20">٢٠ ثانية</button>
-                        </div>
-                        <p style="font-weight:700; font-size:14px; margin:12px 0 6px">الصوت</p>
-                        <div class="rec-filters" id="vvAudios">
-                          <button class="chipbtn on" type="button" data-vvaudio="silent">🔇 بدون صوت</button>
-                          <button class="chipbtn" type="button" data-vvaudio="reciter">🔊 تلاوة القارئ الحالي</button>
-                        </div>
-                        <p class="muted" id="vvNote" style="margin:8px 0"></p>
-                        <button class="btn gold" id="vvMake" type="button" style="width:100%; justify-content:center">🎬 إنشاء الفيديو</button>
-                        <canvas id="vvCanvas" width="1080" height="1920" style="display:none; width:100%; border-radius:16px; border:1px solid var(--line); background:#02120b; margin-top:10px"></canvas>
-                        <p class="muted" id="vvStatus" style="margin:8px 0"></p>
-                        <video class="vv-preview" id="vvPreview" controls playsinline style="display:none"></video>
-                        <div id="vvActions" style="display:none; gap:8px; margin-top:8px">
-                          <button class="btn gold" id="vvDownload" type="button" style="flex:1; justify-content:center">⬇️ تنزيل الفيديو</button>
-                          <button class="btn" id="vvShare" type="button" style="flex:1; justify-content:center">📤 مشاركة</button>
-                        </div>
-                      </div>
+          <label style="display:block; font-weight:700; font-size:14px; margin-bottom:12px">تعديل حجم الخط: <span id="vdFontLbl">تلقائي</span>
+            <input type="range" id="vdFont" min="-16" max="16" step="2" value="0" style="width:100%" />
+          </label>
+          <p style="font-weight:700; font-size:14px; margin:0 0 6px">لون النص</p>
+          <div class="rec-filters" id="vdColors">
+            <button class="chipbtn on" type="button" data-vdcolor="">✨ تلقائي (حسب القالب)</button>
+            <button class="chipbtn" type="button" data-vdcolor="#ffffff">⚪ أبيض</button>
+            <button class="chipbtn" type="button" data-vdcolor="#f3d98b">🟡 ذهبي</button>
+            <button class="chipbtn" type="button" data-vdcolor="#dfe5ea">🩶 فضي</button>
+            <button class="chipbtn" type="button" data-vdcolor="#f7ecd2">🍦 كريمي</button>
+            <button class="chipbtn" type="button" data-vdcolor="#bfe3f2">🩵 سماوي فاتح</button>
+            <button class="chipbtn" type="button" data-vdcolor="#0d2b1d">🟢 داكن</button>
+          </div>
+          <p style="font-weight:700; font-size:14px; margin:12px 0 6px">تأثير النص</p>
+          <div class="rec-filters" id="vdFx" style="margin-bottom:12px">
+            <button class="chipbtn on" type="button" data-vdfx="flat">عادي</button>
+            <button class="chipbtn" type="button" data-vdfx="emboss">✨ منقوش بارز</button>
+          </div>
+          <div id="vdImageBox">
+            <img class="vd-preview" id="vdPreview" alt="معاينة بطاقة الآية" style="display:none" />
+            <p class="muted" id="vdStatus" style="margin:8px 0"></p>
+            <button class="btn gold" id="vdMake" type="button" style="width:100%; justify-content:center">🖼️ اعمل البطاقة وشاركها</button>
+          </div>
+          <div id="vdVideoBox" style="display:none">
+            <p style="font-weight:700; font-size:14px; margin:0 0 6px">لون النص</p>
+            <div class="rec-filters" id="vvColors">
+              <button class="chipbtn on" type="button" data-vvcolor="#ffffff">⚪ أبيض</button>
+              <button class="chipbtn" type="button" data-vvcolor="#f3d98b">🟡 ذهبي</button>
+              <button class="chipbtn" type="button" data-vvcolor="#0d2b1d">🟢 داكن</button>
+            </div>
+            <p style="font-weight:700; font-size:14px; margin:12px 0 6px">مدة الفيديو</p>
+            <div class="rec-filters" id="vvDurs">
+              <button class="chipbtn" type="button" data-vvdur="10">١٠ ثوانٍ</button>
+              <button class="chipbtn on" type="button" data-vvdur="15">١٥ ثانية</button>
+              <button class="chipbtn" type="button" data-vvdur="20">٢٠ ثانية</button>
+            </div>
+            <p style="font-weight:700; font-size:14px; margin:12px 0 6px">الصوت</p>
+            <div class="rec-filters" id="vvAudios">
+              <button class="chipbtn on" type="button" data-vvaudio="silent">🔇 بدون صوت</button>
+              <button class="chipbtn" type="button" data-vvaudio="reciter">🔊 تلاوة القارئ الحالي</button>
+            </div>
+            <p class="muted" id="vvNote" style="margin:8px 0"></p>
+            <button class="btn gold" id="vvMake" type="button" style="width:100%; justify-content:center">🎬 إنشاء الفيديو</button>
+            <canvas id="vvCanvas" width="1080" height="1920" style="display:none; width:100%; border-radius:16px; border:1px solid var(--line); background:#02120b; margin-top:10px"></canvas>
+            <p class="muted" id="vvStatus" style="margin:8px 0"></p>
+            <video class="vv-preview" id="vvPreview" controls playsinline style="display:none"></video>
+            <div id="vvActions" style="display:none; gap:8px; margin-top:8px">
+              <button class="btn gold" id="vvDownload" type="button" style="flex:1; justify-content:center">⬇️ تنزيل الفيديو</button>
+              <button class="btn" id="vvShare" type="button" style="flex:1; justify-content:center">📤 مشاركة</button>
+            </div>
           </div>
         </div>
       </section>
@@ -2462,28 +2488,6 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
       </footer>
     </div>
 
-
-    <style>
-    /* ===== v3.36: التنظيم والتبسيط — أقسام وروابط وتنقّل ===== */
-    .secnav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-    .secnav button{flex:1 1 auto;padding:10px 8px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap}
-    .secnav button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-    .doors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-    .door{display:block;text-align:right;background:linear-gradient(135deg,rgba(13,106,69,.10),rgba(201,162,39,.12));border:1px solid rgba(201,162,39,.45);border-radius:18px;padding:16px 14px;cursor:pointer;color:inherit;font-family:inherit;width:100%}
-    .door .dic{font-size:30px;display:block;margin-bottom:6px}
-    .door .dtt{font-weight:900;font-size:17px;display:block}
-    .door .dds{font-size:12.5px;opacity:.75;display:block;margin-top:3px;line-height:1.7}
-    .resume-card{display:flex;align-items:center;gap:12px}
-    .lib-row{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer;color:inherit;font-family:inherit}
-    .lib-row .lic{font-size:24px;flex:0 0 auto}
-    .lib-row .ltx{flex:1;min-width:0}
-    .lib-row .ltt{font-weight:800;font-size:15.5px;display:block}
-    .lib-row .lds{font-size:12.5px;opacity:.7;display:block;line-height:1.6}
-    .lib-row .lgo{opacity:.45;font-size:20px;flex:0 0 auto}
-    .vd-step{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
-    .step-h{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15.5px;margin:0 0 10px}
-    .step-h .sn{width:26px;height:26px;border-radius:50%;background:var(--gold);color:#12284B;display:flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 auto}
-    </style>
     <!-- Audio player bar -->
     <div class="player" id="playerBar">
       <div class="pb-prog" aria-hidden="true"><i id="pbProgFill"></i></div>
@@ -2597,9 +2601,10 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
       <div class="row">
         <button type="button" data-nav="home" class="on"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span>الرئيسية</button>
         <button type="button" data-nav="quran"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10.2 4.7 8 4.2 5 4.2v13.6c3 0 5.2.5 7 2 1.8-1.5 4-2 7-2V4.2c-3 0-5.2.5-7 2Z"/><path d="M12 6.2v13.6"/></svg></span>المصحف</button>
-        <button type="button" data-nav="prayers"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.8 2.2 4.5 4.3 4.5 7h-9C7.5 7.3 9.2 5.2 12 3Z"/><path d="M4.5 21v-7h15v7"/><path d="M3.5 21h17"/><path d="M10 21v-3.6a2 2 0 0 1 4 0V21"/></svg></span>الصلاة</button>
         <button type="button" data-nav="azkar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 17a5.5 5.5 0 0 1 11 0"/><path d="M12 7.5V5"/><path d="M6.2 10 4.8 8.6"/><path d="M17.8 10l1.4-1.4"/><path d="M3 20.5h18"/><path d="M7 20.5h10" opacity=".0"/></svg></span>الأذكار</button>
-        <button type="button" data-nav="library"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.6A1.6 1.6 0 0 1 7.1 3H19v15H7.1a1.6 1.6 0 0 0-1.6 1.6Z"/><path d="M5.5 19.6V4.6"/><path d="M19 18H7.1"/></svg></span>المكتبة</button>
+        <button type="button" data-nav="tasbih"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6" stroke-width="2.4" stroke-dasharray="0.1 2.95"/><path d="M12 15.2V19"/><path d="M9.9 21.2 12 19l2.1 2.2"/></svg></span>السبحة</button>
+        <button type="button" data-nav="seerah"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M9 8.5h6"/><path d="M9 12h6"/><path d="M9 15.5h4"/></svg></span>السيرة</button>
+        <button type="button" data-nav="more"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="1.5"/><path d="M4 10h16"/><path d="M15.5 19v-4.5"/></svg></span>القبلة</button>
       </div>
     </nav>
 
@@ -2689,7 +2694,7 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.36";
+    var APP_VERSION = "3.37";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest/download/Khair-Rafeeq.apk";
     function versionIsNewer(remote, local){
@@ -2961,19 +2966,12 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
     <script>
     "use strict";
     /* ============ Navigation ============ */
-    var NAVSEC = { home:"home", quran:"quran", mushaf:"quran", reciters:"quran", tilawa:"quran", live:"quran", prayers:"prayers", mosques:"prayers", azkar:"azkar", tasbih:"azkar", salawat:"azkar", ruqyah:"azkar", wird:"azkar", library:"library" };
     function go(view){
-      var atab = null;
-      if (view === "hisn"){ view = "azkar"; atab = "hisn"; }
-      else if (view === "dua"){ view = "azkar"; atab = "dua"; }
-      else if (view === "more"){ view = "library"; }
       var views = document.querySelectorAll("section.view");
       for (var i=0;i<views.length;i++) views[i].classList.toggle("active", views[i].id === "view-"+view);
-      var navKey = NAVSEC[view] || "library";
       var btns = document.querySelectorAll("[data-nav]");
-      for (var j=0;j<btns.length;j++) btns[j].classList.toggle("on", btns[j].getAttribute("data-nav") === navKey);
+      for (var j=0;j<btns.length;j++) btns[j].classList.toggle("on", btns[j].getAttribute("data-nav") === view);
       window.scrollTo({ top:0, behavior:"smooth" });
-      if (atab && typeof window.__krAzkarTab === "function"){ try { window.__krAzkarTab(atab); } catch(e){} }
       try { krLogAct(view); } catch(e){}
     }
     document.querySelectorAll("[data-nav]").forEach(function(b){
@@ -3770,7 +3768,7 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
           /* Offline: yesterday-proof cache first, then on-device calculation */
           if (typeof applyOfflinePrayers === "function" && applyOfflinePrayers(lat, lon)) return;
           $("hijriDate").textContent = "تعذّر تحميل مواقيت الصلاة";
-          var pgEl = $("prayerGrid"); if (pgEl) pgEl.innerHTML = '<p class="muted center" style="grid-column:1/-1">تحقق من اتصال الإنترنت لعرض مواقيت الصلاة.</p>';
+          $("prayerGrid").innerHTML = '<p class="muted center" style="grid-column:1/-1">تحقق من اتصال الإنترنت لعرض مواقيت الصلاة.</p>';
         });
     }
     function nextPrayerInfo(){
@@ -3787,7 +3785,7 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
       return { p:prayerTimes[0], at:tm };
     }
     function renderPrayerGrid(){
-      var g = $("prayerGrid"); if (!g) return; g.innerHTML = "";
+      var g = $("prayerGrid"); g.innerHTML = "";
       var nxt = nextPrayerInfo();
       prayerTimes.forEach(function(p){
         var div = document.createElement("div");
@@ -3918,7 +3916,6 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
 
     /* ============ Ramadan countdown (1 Ramadan 1448 AH) ============ */
     function setRamadan(dateObj, approx){
-      if (!$("ramadanDays")) return;
       var now = new Date();
       var start = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
       var days = Math.ceil((start - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
@@ -6910,7 +6907,7 @@ audio.addEventListener("ended", function(){
    assets/live.json and the built-in copy as fallbacks. */
 var LIVE = null, liveRadioIdx = -1;
 var LIVE_BUNDLED = {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "channels": [
     {
       "id": "makkah",
@@ -6931,6 +6928,7 @@ var LIVE_BUNDLED = {
       "name": "دولة التلاوة — قناة الحياة",
       "sub": "حلقات «دولة التلاوة» على قناة الحياة: الجمعة والسبت ٩:٠٠ مساءً بتوقيت القاهرة",
       "hls": null,
+      "yt": "CE1vPJtHRu4",
       "fallback": "tilawa"
     }
   ],
@@ -8119,7 +8117,7 @@ body.parents-on .sec-title{ font-size:1.32em; }
 </style>
 
 <script>
-/* ===== Wave B2 (v3.24): مصحح التلاوة (تجريبي) — أُزيلت الأوامر الصوتية في v3.36 =====
+/* ===== Wave B2 (v3.24): مصحح التلاوة + الأوامر الصوتية (تجريبي) =====
    Self-contained block. Top level only defines functions, registers
    listeners and assigns window.KR_WAVE_B2. Cross-block helpers
    (lsGet/lsSet/go/toast/toArDigits/loadQuranText/openSurah/
@@ -8338,12 +8336,13 @@ body.parents-on .sec-title{ font-size:1.32em; }
   var SR_NOTE = "التعرف على الصوت غير متاح على هذا الجهاز/المتصفح — جرّب متصفح كروم على أندرويد";
   function refreshSrNotes(){
     var ok = !!srCtor();
-    ["tcSrNote"].forEach(function(id){
+    ["tcSrNote", "vcSrNote"].forEach(function(id){
       var el = $(id); if (!el) return;
       if (ok){ el.style.display = "none"; }
       else { el.style.display = ""; el.textContent = "⚠️ " + SR_NOTE; }
     });
     var tb = $("tcMicBtn"); if (tb) tb.disabled = !ok;
+    var vb = $("vcMicBtn"); if (vb) vb.disabled = !ok;
   }
   function srErrorText(code){
     if (code === "not-allowed" || code === "service-not-allowed") return "لم يُسمح بالميكروفون — فعّله من إعدادات المتصفح";
@@ -8413,6 +8412,166 @@ body.parents-on .sec-title{ font-size:1.32em; }
     saveTcAttempt({ mode: "mic", surah: tcTarget.surah, from: tcTarget.from, to: tcTarget.to, label: tcTarget.label, score: res.score });
   }
 
+  /* ================= الأوامر الصوتية ================= */
+  var SURAH_ALIASES = { "ياسين": 36, "طاها": 20 };
+  function findSurahIn(tokens){
+    var L = surahList(); if (!L || !tokens.length) return 0;
+    /* build normalized name token sequences, longest first */
+    var cands = [];
+    L.forEach(function(s, i){
+      var nm = wordsOf(s[0]);
+      if (nm.length) cands.push({ n: i + 1, toks: nm });
+    });
+    cands.sort(function(a, b){ return b.toks.length - a.toks.length; });
+    for (var c = 0; c < cands.length; c++){
+      var ct = cands[c].toks;
+      for (var i = 0; i + ct.length <= tokens.length; i++){
+        var hit = true;
+        for (var k = 0; k < ct.length; k++){ if (tokens[i + k] !== ct[k]){ hit = false; break; } }
+        if (hit) return cands[c].n;
+      }
+    }
+    return 0;
+  }
+  function matchCommand(raw){
+    var text = normAr(raw);
+    if (!text) return null;
+    var tokens = text.split(" ").filter(Boolean);
+    /* spoken-form aliases */
+    tokens = tokens.map(function(t){ return t === "صوره" ? "سوره" : t; });
+    text = tokens.join(" ");
+    var has = function(){ for (var i = 0; i < arguments.length; i++) if (text.indexOf(arguments[i]) >= 0) return true; return false; };
+    var tokHas = function(){ for (var i = 0; i < arguments.length; i++) if (tokens.indexOf(arguments[i]) >= 0) return true; return false; };
+
+    if (tokHas("ايقاف", "اسكت", "توقف", "قف")) return { type: "stop" };
+
+    /* explicit surah commands first */
+    var wantsSurah = tokHas("سوره") && (tokHas("افتح", "شغل", "تشغيل", "اقرا", "اسمع", "سمع"));
+    if (wantsSurah){
+      var sn = findSurahIn(tokens);
+      if (sn){
+        var play = tokHas("شغل", "تشغيل", "اسمع", "سمع");
+        return { type: play ? "play-surah" : "open-surah", surah: sn };
+      }
+    }
+    /* alias names (ياسين / طاها) with a verb */
+    for (var al in SURAH_ALIASES){
+      if (tokHas(al) && (tokHas("افتح", "شغل", "تشغيل", "اقرا", "اسمع", "سوره")))
+        return { type: tokHas("شغل", "تشغيل", "اسمع") ? "play-surah" : "open-surah", surah: SURAH_ALIASES[al] };
+    }
+    /* fixed phrases */
+    if (has("اذكار الصباح")) return { type: "azkar", cat: "morning" };
+    if (has("اذكار المساء")) return { type: "azkar", cat: "evening" };
+    if (has("دوله التلاوه")) return { type: "go", view: "tilawa" };
+    if (has("البث المباشر")) return { type: "go", view: "live" };
+    if (has("قصص الصحابه")) return { type: "go", view: "sahaba" };
+    if (has("وردي اليومي") || has("الورد اليومي") || tokHas("وردي")) return { type: "go", view: "wird" };
+    if (has("المسبحه") || tokHas("التسبيح") || tokHas("سبحه")) return { type: "go", view: "tasbih" };
+    if (has("مواقيت الصلاه") || has("مواعيد الصلاه") || has("الرييسيه")) return { type: "go", view: "home" };  /* رئيسية after normAr: ئ->ي gives رييسيه */
+    if (tokHas("المصحف")) return { type: "go", view: "mushaf" };
+    /* bare surah name (e.g. just «الكهف») */
+    var bare = findSurahIn(tokens);
+    if (bare && tokens.length <= 4) return { type: "open-surah", surah: bare };
+    return null;
+  }
+  function openSurahSafe(n){
+    try { if (typeof openSurah === "function"){ openSurah(n); return true; } } catch(e){}
+    goSafe("quran");
+    return false;
+  }
+  function executeCommand(cmd){
+    if (!cmd) return "";
+    if (cmd.type === "stop"){
+      var el = $("audioEl");
+      if (el && !el.paused){ try { el.pause(); } catch(e){} }
+      return "تم إيقاف الصوت ⏸️";
+    }
+    if (cmd.type === "open-surah"){
+      openSurahSafe(cmd.surah);
+      return "فتحت سورة " + surahNameOf(cmd.surah) + " 📖";
+    }
+    if (cmd.type === "play-surah"){
+      try { if (typeof setReciter === "function") setReciter("alafasy"); } catch(e){}
+      try { if (typeof playFullSurah === "function") playFullSurah(cmd.surah); } catch(e){}
+      return "جارٍ تشغيل سورة " + surahNameOf(cmd.surah) + " بصوت العفاسي ▶️";
+    }
+    if (cmd.type === "azkar"){
+      goSafe("azkar");
+      var cat = cmd.cat;
+      setTimeout(function(){
+        var b = document.querySelector('[data-azkar="' + cat + '"]');
+        if (b) b.click();
+      }, 150);
+      return cat === "morning" ? "فتحت أذكار الصباح 🌅" : "فتحت أذكار المساء 🌙";
+    }
+    if (cmd.type === "go"){
+      goSafe(cmd.view);
+      var names = { mushaf: "المصحف", sahaba: "قصص الصحابة", tilawa: "دولة التلاوة", live: "البث المباشر", wird: "وردي اليومي", tasbih: "المسبحة", home: "الرئيسية" };
+      return "فتحت " + (names[cmd.view] || cmd.view) + " ✅";
+    }
+    return "";
+  }
+  var VC_COMMANDS = [
+    "افتح سورة الكهف", "شغل سورة يس", "أذكار الصباح", "أذكار المساء",
+    "المصحف", "قصص الصحابة", "دولة التلاوة", "البث المباشر",
+    "وردي اليومي", "المسبحة", "مواقيت الصلاة", "إيقاف"
+  ];
+  function renderVcChips(){
+    var box = $("vcChips"); if (!box || box.children.length) return;
+    var h = "";
+    VC_COMMANDS.forEach(function(c){
+      h += '<button class="chipbtn" type="button" data-vc-cmd="' + esc(c) + '">' + esc(c) + "</button>";
+    });
+    box.innerHTML = h;
+  }
+  function runVoiceText(text, fromMic){
+    var heard = $("vcHeard");
+    if (heard) heard.textContent = "🎧 سمعتك تقول: " + text;
+    var cmd = matchCommand(text);
+    var res = $("vcResult");
+    if (!cmd){
+      if (res) res.textContent = "";
+      say("لم أفهم الأمر — جرّب: افتح سورة الكهف");
+      return;
+    }
+    var msg = executeCommand(cmd);
+    if (res) res.textContent = msg;
+    if (msg) say(msg);
+  }
+  var vcRec = null, vcListening = false;
+  function vcSetMic(on){
+    vcListening = on;
+    var b = $("vcMicBtn"); if (b) b.classList.toggle("rec", on);
+    var st = $("vcStatus");
+    if (st) st.textContent = on ? "🔴 أستمع الآن… تكلّم" : "اضغط الميكروفون وقل أمرك";
+  }
+  function vcStartStop(){
+    if (!srCtor()){ refreshSrNotes(); say(SR_NOTE); return; }
+    if (vcListening){ try { vcRec && vcRec.stop(); } catch(e){} return; }
+    var r = makeRec(); if (!r){ say(SR_NOTE); return; }
+    vcRec = r;
+    r.continuous = false;
+    var finalText = "";
+    r.onresult = function(ev){
+      var interim = "";
+      for (var i = ev.resultIndex; i < ev.results.length; i++){
+        var t = ev.results[i][0].transcript;
+        if (ev.results[i].isFinal) finalText += t + " ";
+        else interim += t;
+      }
+      var hd = $("vcHeard");
+      if (hd && interim && !finalText) hd.textContent = "🎧 " + interim;
+      if (finalText) runVoiceText(finalText.replace(/\s+$/, ""), true);
+    };
+    r.onerror = function(ev){
+      var msg = srErrorText(ev && ev.error);
+      if (msg) say(msg);
+      vcSetMic(false);
+    };
+    r.onend = function(){ vcSetMic(false); };
+    try { r.start(); vcSetMic(true); } catch(e){ vcSetMic(false); }
+  }
+
   /* ---------------- wiring ---------------- */
   function renderTcAll(){
     populateTcSelect();
@@ -8420,9 +8579,14 @@ body.parents-on .sec-title{ font-size:1.32em; }
     renderTcLog();
     refreshSrNotes();
   }
+  function renderVcAll(){
+    renderVcChips();
+    refreshSrNotes();
+  }
   document.addEventListener("click", function(e){
     if (!e.target || !e.target.closest) return;
     if (e.target.closest('[data-goto="tilawa-check"]')) setTimeout(renderTcAll, 60);
+    if (e.target.closest('[data-goto="voice"]')) setTimeout(renderVcAll, 60);
 
     var short = e.target.closest("[data-tc-short]");
     if (short){
@@ -8436,6 +8600,8 @@ body.parents-on .sec-title{ font-size:1.32em; }
     if (hm){ setTcHide(parseInt(hm.getAttribute("data-tc-hide"), 10) || 0); return; }
     var mm = e.target.closest("[data-tc-mode]");
     if (mm){ setTcMode(mm.getAttribute("data-tc-mode")); return; }
+    var chip = e.target.closest("[data-vc-cmd]");
+    if (chip){ runVoiceText(chip.getAttribute("data-vc-cmd"), false); return; }
   });
 
   function boot(){
@@ -8468,6 +8634,9 @@ body.parents-on .sec-title{ font-size:1.32em; }
       });
       var tm = $("tcMicBtn");
       if (tm) tm.addEventListener("click", tcStartStop);
+      var vm = $("vcMicBtn");
+      if (vm) vm.addEventListener("click", vcStartStop);
+      renderVcChips();
       refreshSrNotes();
     } catch(e){}
   }
@@ -8477,7 +8646,7 @@ body.parents-on .sec-title{ font-size:1.32em; }
   /* test hooks (used by the staging smoke test only) */
   window.KR_WAVE_B2 = {
     normAr: normAr, wordsOf: wordsOf, diffWords: diffWords, hideFlags: hideFlags,
-    SHORT_SURAHS: SHORT_SURAHS
+    matchCommand: matchCommand, SHORT_SURAHS: SHORT_SURAHS, VC_COMMANDS: VC_COMMANDS
   };
 })();
 </script>
@@ -8511,7 +8680,7 @@ body.parents-on .sec-title{ font-size:1.32em; }
 (function(){
   "use strict";
 
-  var KR_VER = "3.36";
+  var KR_VER = "3.37";
   var SB_URL = "https://sindyylflxajfqbeatkc.supabase.co";
   var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpbmR5eWxmbHhhamZxYmVhdGtjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMzA4ODQsImV4cCI6MjExMzgwNjg4NH0.g_CHH4msAveO9kIWYXCC4J7onpvLSNZkUdQ7KXwhv_o";
   var APP_LINK = "https://drsabryfayez-bit.github.io/khair-rafeeq/";
@@ -9447,7 +9616,7 @@ window.KR_V327 = {
   }
 
   var qs = document.getElementById("ptQiblaStrip");
-  if (qs) qs.addEventListener("click", function(){ var el = document.getElementById("qiblaCard"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); });
+  if (qs) qs.addEventListener("click", function(){ ptGo("more"); });
   var sr = document.getElementById("ptSettingsRow");
   if (sr) sr.addEventListener("click", function(){ ptGo("settings"); });
   try { ptRender(); } catch(e){}
@@ -12107,70 +12276,6 @@ window.KR_V327 = {
   };
 })();
 </script>
-
-    <script>
-    /* ===== v3.36: تبويبات الأذكار المدمجة + تبويبات المكتبة + بطاقة «أكمل من حيث وقفت» ===== */
-    (function(){
-      "use strict";
-      function $(id){ return document.getElementById(id); }
-      /* --- Azkar / Hisn / Dua merged tabs --- */
-      var PANELS = { azkar: "atabPanelAzkar", hisn: "atabPanelHisn", dua: "atabPanelDua" };
-      function azkarTab(tab){
-        if (!PANELS[tab]) tab = "azkar";
-        Object.keys(PANELS).forEach(function(k){ var p = $(PANELS[k]); if (p) p.hidden = (k !== tab); });
-        document.querySelectorAll("[data-atab-btn]").forEach(function(b){
-          b.classList.toggle("on", b.getAttribute("data-atab-btn") === tab);
-        });
-        if (tab === "dua" && typeof window.krRenderDuas === "function"){ try { window.krRenderDuas(); } catch(e){} }
-      }
-      window.__krAzkarTab = azkarTab;
-      document.querySelectorAll("[data-atab-btn]").forEach(function(b){
-        b.addEventListener("click", function(){ azkarTab(b.getAttribute("data-atab-btn")); });
-      });
-      /* --- Library group tabs --- */
-      document.querySelectorAll("[data-libtab]").forEach(function(b){
-        b.addEventListener("click", function(){
-          var t = b.getAttribute("data-libtab");
-          document.querySelectorAll("[data-libtab]").forEach(function(x){ x.classList.toggle("on", x === b); });
-          document.querySelectorAll("[data-libgroup]").forEach(function(g){
-            g.style.display = (t === "all" || g.getAttribute("data-libgroup") === t) ? "" : "none";
-          });
-        });
-      });
-      /* --- Home resume card --- */
-      function lsJson(k){ try { var v = localStorage.getItem(k); return v == null ? null : JSON.parse(v); } catch(e){ return null; } }
-      function toAr(n){ try { return (typeof toArDigits === "function") ? toArDigits(n) : String(n); } catch(e){ return String(n); } }
-      var mode = null;
-      var sb = lsJson("kr_sahaba_resume");
-      var mp = lsJson("kr_msh_page");
-      var card = $("homeResume");
-      if (card){
-        if (sb && sb.id){
-          mode = "sahaba";
-          $("homeResumeIcon").textContent = "🎧";
-          $("homeResumeTitle").textContent = "أكمل الاستماع — قصص الصحابة";
-          $("homeResumeSub").textContent = "توقفت عند الدقيقة " + toAr(Math.floor((sb.t || 0) / 60) + 1) + " من الحكاية — أكمل من نفس الموضع";
-        } else if (mp && +mp > 1){
-          mode = "mushaf";
-          $("homeResumeIcon").textContent = "📖";
-          $("homeResumeTitle").textContent = "أكمل قراءة المصحف";
-          $("homeResumeSub").textContent = "آخر صفحة وصلت لها: " + toAr(mp) + " من ٦٠٤";
-        }
-        if (mode){
-          card.style.display = "flex";
-          $("homeResumeBtn").addEventListener("click", function(){
-            if (mode === "sahaba"){
-              go("sahaba");
-              setTimeout(function(){ var b = $("sbResume"); if (b) b.click(); }, 400);
-            } else {
-              go("mushaf");
-              setTimeout(function(){ var b2 = $("mshResume"); if (b2) b2.click(); }, 400);
-            }
-          });
-        }
-      }
-    })();
-    </script>
 
 </body>
 </html>
