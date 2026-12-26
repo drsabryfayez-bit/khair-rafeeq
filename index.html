@@ -881,6 +881,43 @@ html[data-theme="dark"] .c1err{ color:#ff9d97; }
 html[data-theme="light"] .tc-words .w.ok{ color:#159a5c; }
 html[data-theme="light"] .tc-words .w.bad{ color:#d33333; }
 html[data-theme="light"] .c1err{ color:#d9534f; }
+/* ---------- v3.29 prayer-times experience ---------- */
+.pt-open{ display:flex; flex-direction:column; align-items:center; gap:2px; width:100%; margin:-4px 0 14px; padding:12px 14px; font:inherit; cursor:pointer; color:#fff; background:linear-gradient(150deg,#0d6a45,#07331f 75%); border:1px solid rgba(217,169,47,.5); border-radius:16px; box-shadow:0 2px 10px rgba(10,60,38,.12); }
+.pt-open span{ font-weight:800; font-size:15px; }
+.pt-open small{ font-size:12px; opacity:.85; }
+.pt-open:active{ transform:scale(.99); }
+.pt-hero{ position:relative; overflow:hidden; border-radius:26px; min-height:216px; color:#fff; background:linear-gradient(180deg,#060a24,#1d2c55); box-shadow:var(--shadow); margin:0 0 14px; }
+.pt-hero .pt-stars{ position:absolute; top:0; left:0; width:100%; height:110px; opacity:0; transition:opacity .6s; pointer-events:none; }
+.pt-hero.pt-night-sky .pt-stars{ opacity:.95; }
+.pt-skyline{ position:absolute; left:0; right:0; bottom:0; width:100%; height:74px; display:block; pointer-events:none; }
+.pt-hero-in{ position:relative; z-index:2; padding:18px 18px 86px; text-shadow:0 1px 8px rgba(0,0,0,.5); }
+.pt-hero-lbl{ font-size:13.5px; font-weight:700; opacity:.9; }
+.pt-hero-main{ font-size:27px; font-weight:800; margin-top:2px; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+.pt-hero-time{ font-size:19px; font-weight:700; color:#ffe9a8; font-variant-numeric:tabular-nums; }
+.pt-hero-count{ font-size:54px; font-weight:800; line-height:1.15; color:#ffe9a8; font-variant-numeric:tabular-nums; direction:ltr; text-align:left; margin-top:6px; }
+.pt-hero-hijri{ font-size:13.5px; font-weight:600; opacity:.92; margin-top:4px; }
+.pt-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 0 12px; }
+@media (min-width:640px){ .pt-grid{ grid-template-columns:repeat(6,1fr); } }
+.pt-card{ background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; text-align:center; box-shadow:0 2px 10px rgba(10,60,38,.05); }
+.pt-card .pt-strip{ position:relative; height:44px; overflow:hidden; }
+.pt-card .pt-strip .pt-skyline{ height:44px; }
+.pt-card-b{ padding:8px 4px 10px; }
+.pt-nm{ font-size:14px; font-weight:700; }
+.pt-tm{ font-size:14px; color:var(--ink-soft); font-variant-numeric:tabular-nums; margin-top:2px; }
+.pt-card.next{ border:2px solid var(--gold); box-shadow:0 0 0 3px rgba(217,169,47,.22), 0 4px 14px rgba(10,60,38,.12); }
+.pt-card.past{ opacity:.6; }
+.pt-qibla{ display:flex; align-items:center; gap:12px; width:100%; font:inherit; text-align:right; cursor:pointer; color:#fff; background:linear-gradient(150deg,#0d6a45,#07331f 78%); border:1px solid rgba(217,169,47,.45); border-radius:18px; padding:13px 16px; margin:0 0 12px; box-shadow:0 2px 10px rgba(10,60,38,.12); }
+.pt-qibla-ic{ font-size:26px; }
+.pt-qibla-tx{ flex:1; display:flex; flex-direction:column; gap:1px; }
+.pt-qibla-tx b{ font-size:16.5px; }
+.pt-qibla-tx small{ font-size:12.5px; opacity:.85; }
+.pt-qibla-go{ font-size:22px; opacity:.8; }
+.pt-night{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 12px; }
+.pt-night-card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 10px; text-align:center; box-shadow:0 2px 10px rgba(10,60,38,.05); }
+.pt-night-lbl{ font-size:13.5px; font-weight:700; color:var(--ink-soft); }
+.pt-night-tm{ font-size:21px; font-weight:800; margin-top:3px; font-variant-numeric:tabular-nums; }
+.pt-settings{ display:flex; align-items:center; justify-content:space-between; width:100%; font:inherit; font-weight:700; font-size:15px; cursor:pointer; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin:0 0 10px; box-shadow:0 2px 10px rgba(10,60,38,.05); }
+.hero .next.pt-sky{ text-shadow:0 1px 6px rgba(0,0,0,.5); box-shadow:inset 0 0 0 999px rgba(0,0,0,.16); }
 </style>
 </head>
   <body>
@@ -912,6 +949,7 @@ html[data-theme="light"] .c1err{ color:#d9534f; }
           <div class="ramadan-banner" id="ramadanBanner" style="display:none"></div>
         </div>
 <div class="prayers" id="prayerGrid"></div>
+<button class="pt-open" type="button" data-goto="prayers"><span>🕌 مواقيت الصلاة بالتفصيل</span><small>العدّاد التنازلي • القبلة • منتصف الليل والثلث الأخير</small></button>
         <p class="loc-note">مواقيت الصلاة بتوقيت أم القرى — <button id="locateBtn" type="button">استخدم موقعي</button> لتحديثها حسب مدينتك.</p>
 <div class="card" id="wdHomeCard" style="margin-bottom:12px; display:flex; align-items:center; gap:12px">
   <span style="font-size:28px">📗</span>
@@ -1085,6 +1123,33 @@ html[data-theme="light"] .c1err{ color:#d9534f; }
           <button class="btn gold" id="copyLinkBtn" type="button" style="width:100%; justify-content:center; margin-top:10px">🔗 نسخ رابط التطبيق</button>
           <p class="muted center" id="installState" style="margin:10px 0 0; display:none">✓ أنت تستخدم «خير رفيق» الآن كتطبيق مثبّت على جهازك — تقبّل الله منك.</p>
         </div>
+      </section>
+
+      <!-- ================= PRAYER TIMES (v3.29) ================= -->
+      <section class="view" id="view-prayers">
+        <h2 class="sec-title"><span class="bar"></span>🕌 مواقيت الصلاة</h2>
+        <div class="pt-hero" id="ptHero">
+          <svg class="pt-stars" viewBox="0 0 360 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g fill="#ffffff"><circle cx="30" cy="14" r="1.6" opacity=".9"/><circle cx="80" cy="30" r="1.1" opacity=".6"/><circle cx="130" cy="10" r="1.3" opacity=".8"/><circle cx="180" cy="24" r="1" opacity=".5"/><circle cx="225" cy="12" r="1.5" opacity=".9"/><circle cx="270" cy="32" r="1.1" opacity=".6"/><circle cx="315" cy="16" r="1.4" opacity=".8"/><circle cx="345" cy="40" r="1" opacity=".5"/><circle cx="55" cy="48" r="1" opacity=".45"/><circle cx="205" cy="46" r="1" opacity=".4"/><circle cx="300" cy="55" r="1" opacity=".4"/><circle cx="105" cy="55" r="1" opacity=".35"/></g></svg>
+          <svg class="pt-skyline" viewBox="0 0 360 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g fill="#04231a"><rect x="0" y="38" width="54" height="32"/><rect x="48" y="28" width="40" height="42"/><rect x="84" y="42" width="58" height="28"/><rect x="146" y="32" width="44" height="38"/><rect x="232" y="40" width="54" height="30"/><rect x="282" y="30" width="42" height="40"/><rect x="320" y="44" width="40" height="26"/><rect x="197" y="10" width="10" height="60"/><rect x="192" y="20" width="20" height="5"/><polygon points="202,2 208,12 196,12"/><rect x="0" y="66" width="360" height="4"/></g><g fill="#ffd970"><rect x="12" y="46" width="5" height="6"/><rect x="28" y="52" width="5" height="6"/><rect x="58" y="36" width="5" height="6"/><rect x="72" y="48" width="5" height="6"/><rect x="100" y="50" width="5" height="6"/><rect x="160" y="40" width="5" height="6"/><rect x="199.5" y="30" width="5" height="8"/><rect x="246" y="48" width="5" height="6"/><rect x="296" y="38" width="5" height="6"/><rect x="308" y="50" width="5" height="6"/><rect x="334" y="52" width="5" height="6"/></g></svg>
+          <div class="pt-hero-in">
+            <div class="pt-hero-lbl">الصلاة القادمة</div>
+            <div class="pt-hero-main"><span id="ptNextName">—</span><span class="pt-hero-time" id="ptNextTime"></span></div>
+            <div class="pt-hero-count" id="ptCount">--:--</div>
+            <div class="pt-hero-hijri" id="ptHijri"></div>
+          </div>
+        </div>
+        <div class="pt-grid" id="ptGrid"></div>
+        <button class="pt-qibla" id="ptQiblaStrip" type="button">
+          <span class="pt-qibla-ic">🕋</span>
+          <span class="pt-qibla-tx"><b>القبلة</b><small id="ptQiblaDeg">— من الشمال</small></span>
+          <span class="pt-qibla-go">‹</span>
+        </button>
+        <div class="pt-night">
+          <div class="pt-night-card"><div class="pt-night-lbl">🌙 منتصف الليل</div><div class="pt-night-tm" id="ptMidnight">—</div></div>
+          <div class="pt-night-card"><div class="pt-night-lbl">🤲 الثلث الأخير من الليل</div><div class="pt-night-tm" id="ptLastThird">—</div></div>
+        </div>
+        <button class="pt-settings" id="ptSettingsRow" type="button"><span>⚙️ الإعدادات وطريقة الحساب</span><span class="pt-qibla-go">‹</span></button>
+        <p class="loc-note">طريقة الحساب: أم القرى — مكة المكرمة • منتصف الليل والثلث الأخير محسوبان من وقت المغرب إلى الفجر</p>
       </section>
 
       <!-- ================= QURAN ================= -->
@@ -2185,7 +2250,7 @@ html[data-theme="light"] .c1err{ color:#d9534f; }
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.28";
+    var APP_VERSION = "3.29";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest/download/Khair-Rafeeq.apk";
     function versionIsNewer(remote, local){
@@ -8143,7 +8208,7 @@ body.parents-on .sec-title{ font-size:1.32em; }
 (function(){
   "use strict";
 
-  var KR_VER = "3.28";
+  var KR_VER = "3.29";
   var SB_URL = "https://sindyylflxajfqbeatkc.supabase.co";
   var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpbmR5eWxmbHhhamZxYmVhdGtjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMzA4ODQsImV4cCI6MjExMzgwNjg4NH0.g_CHH4msAveO9kIWYXCC4J7onpvLSNZkUdQ7KXwhv_o";
   var APP_LINK = "https://drsabryfayez-bit.github.io/khair-rafeeq/";
@@ -8922,6 +8987,170 @@ window.KR_V327 = {
       if (s) s.textContent = "الموسم الثاني • الحلقة " + kr28ArD(ep.n) + " • اضغط للمشاهدة داخل التطبيق";
     }).catch(function(){});
   } catch (e) {}
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  /* ============ v3.29: prayer-times experience ============
+     Scenic next-prayer hero + per-prayer sky cards + Qibla strip +
+     Islamic-midnight / last-third cards. This block only READS the
+     existing prayer data flow (global prayerTimes set by loadPrayers /
+     applyOfflinePrayers, fmt12, toArDigits, calcQibla, userLat/userLon,
+     go) — every cross-block access happens inside functions behind
+     typeof guards. Nothing about fetching, the home grid, the tracker
+     or the adhan scheduler changes. */
+
+  var SKIES = {
+    Fajr:    "linear-gradient(180deg,#1b2350 0%,#4a306d 45%,#b3546e 78%,#e08a5a 100%)",
+    Sunrise: "linear-gradient(180deg,#7fb0d9 0%,#e9c98a 55%,#f7e3ae 100%)",
+    Dhuhr:   "linear-gradient(180deg,#2f7fc4 0%,#79b5e0 55%,#cfe8b8 100%)",
+    Asr:     "linear-gradient(180deg,#3d7ea6 0%,#d9a45b 60%,#f2c063 100%)",
+    Maghrib: "linear-gradient(180deg,#2c2a55 0%,#8a3b63 45%,#e06a3b 80%,#f59e4c 100%)",
+    Isha:    "linear-gradient(180deg,#060a24 0%,#101a3e 55%,#1d2c55 100%)"
+  };
+  var SKYLINE =
+    '<svg class="pt-skyline" viewBox="0 0 360 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+    '<g fill="#04231a">' +
+    '<rect x="0" y="38" width="54" height="32"/><rect x="48" y="28" width="40" height="42"/>' +
+    '<rect x="84" y="42" width="58" height="28"/><rect x="146" y="32" width="44" height="38"/>' +
+    '<rect x="232" y="40" width="54" height="30"/><rect x="282" y="30" width="42" height="40"/>' +
+    '<rect x="320" y="44" width="40" height="26"/>' +
+    '<rect x="197" y="10" width="10" height="60"/><rect x="192" y="20" width="20" height="5"/>' +
+    '<polygon points="202,2 208,12 196,12"/><rect x="0" y="66" width="360" height="4"/></g>' +
+    '<g fill="#ffd970">' +
+    '<rect x="12" y="46" width="5" height="6"/><rect x="28" y="52" width="5" height="6"/>' +
+    '<rect x="58" y="36" width="5" height="6"/><rect x="72" y="48" width="5" height="6"/>' +
+    '<rect x="100" y="50" width="5" height="6"/><rect x="160" y="40" width="5" height="6"/>' +
+    '<rect x="199.5" y="30" width="5" height="8"/><rect x="246" y="48" width="5" height="6"/>' +
+    '<rect x="296" y="38" width="5" height="6"/><rect x="308" y="50" width="5" height="6"/>' +
+    '<rect x="334" y="52" width="5" height="6"/></g></svg>';
+
+  /* ---------- pure helpers (unit-tested via window.KR29) ---------- */
+  function ptMin(t){
+    var p = String(t == null ? "" : t).split(":");
+    var h = parseInt(p[0], 10), m = parseInt(p[1], 10);
+    return (isNaN(h) || isNaN(m)) ? null : h * 60 + m;
+  }
+  function ptByKey(times, key){
+    for (var i = 0; i < times.length; i++) if (times[i].key === key) return times[i];
+    return null;
+  }
+  /* Next prayer (Sunrise never counts as "next", matching nextPrayerInfo)
+     and the most recent past one. After Isha the next is tomorrow's Fajr,
+     timed with today's Fajr clock time — the same convention the app's
+     own nextPrayerInfo() already uses, since only today's times load. */
+  function ptComputeNext(times, now){
+    if (!times || !times.length) return null;
+    var next = null, past = null, i, p, mins, dt;
+    for (i = 0; i < times.length; i++){
+      p = times[i]; mins = ptMin(p.time); if (mins == null) continue;
+      dt = new Date(now.getFullYear(), now.getMonth(), now.getDate(), Math.floor(mins / 60), mins % 60, 0);
+      if (p.key !== "Sunrise" && dt > now && !next) next = { p: p, at: dt };
+      if (dt <= now) past = p;
+    }
+    if (!past) past = ptByKey(times, "Isha"); /* before Fajr: yesterday's Isha */
+    if (!next){
+      var f = ptByKey(times, "Fajr"); if (!f) return null;
+      var fm = ptMin(f.time); if (fm == null) return null;
+      next = { p: f, at: new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, Math.floor(fm / 60), fm % 60, 0) };
+    }
+    return { next: next, past: past };
+  }
+  /* Islamic night: Maghrib -> next Fajr. The app loads today's times
+     only, so next Fajr uses today's Fajr clock time (+24h). */
+  function ptNightTimes(maghribMin, fajrMin){
+    if (maghribMin == null || fajrMin == null) return null;
+    var span = (fajrMin + 1440) - maghribMin;
+    return { span: span, midnight: maghribMin + span / 2, lastThird: maghribMin + (2 * span) / 3 };
+  }
+  function ptFmtMin(mins){
+    var m = Math.round(mins) % 1440; if (m < 0) m += 1440;
+    return ("0" + Math.floor(m / 60)).slice(-2) + ":" + ("0" + (m % 60)).slice(-2);
+  }
+  function ptFmtCount(ms){
+    if (ms < 0) ms = 0;
+    var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+    var mm = ("0" + m).slice(-2), sss = ("0" + ss).slice(-2);
+    return h > 0 ? ("0" + h).slice(-2) + ":" + mm + ":" + sss : mm + ":" + sss;
+  }
+
+  /* ---------- guarded access to the app's globals ---------- */
+  function ptTimes(){ try { return (typeof prayerTimes !== "undefined") ? prayerTimes : null; } catch(e){ return null; } }
+  function ptFmt12(t){ try { if (typeof fmt12 === "function") return fmt12(t); } catch(e){} return String(t); }
+  function ptAr(n){ try { if (typeof toArDigits === "function") return toArDigits(String(n)); } catch(e){} return String(n); }
+  function ptGo(v){ try { if (typeof go === "function") go(v); } catch(e){} }
+
+  function ptRenderQibla(){
+    var el = document.getElementById("ptQiblaDeg"); if (!el) return;
+    var b = null;
+    try { if (typeof qiblaBearing !== "undefined" && qiblaBearing != null) b = qiblaBearing; } catch(e){}
+    if (b == null){
+      try {
+        if (typeof calcQibla === "function"){
+          var la = (typeof userLat !== "undefined") ? userLat : 24.4672;
+          var lo = (typeof userLon !== "undefined") ? userLon : 39.6111;
+          b = calcQibla(la, lo);
+        }
+      } catch(e){}
+    }
+    el.textContent = (b == null) ? "— من الشمال" : ptAr(Math.round(b)) + "° من الشمال";
+  }
+
+  var ptSig = "";
+  function ptRender(){
+    var times = ptTimes(); if (!times) return;
+    var now = new Date();
+    var info = ptComputeNext(times, now); if (!info) return;
+    var sig = "";
+    times.forEach(function(p){ sig += p.time + ","; });
+    sig += "|" + info.next.p.key + "|" + now.getDate();
+    if (sig !== ptSig){
+      ptSig = sig;
+      var sky = SKIES[info.next.p.key] || SKIES.Isha;
+      var hero = document.getElementById("ptHero");
+      if (hero){
+        hero.style.background = sky;
+        hero.classList.toggle("pt-night-sky", info.next.p.key === "Fajr" || info.next.p.key === "Isha");
+      }
+      var nm = document.getElementById("ptNextName"); if (nm) nm.textContent = info.next.p.name;
+      var tm = document.getElementById("ptNextTime"); if (tm) tm.textContent = ptFmt12(info.next.p.time);
+      var hj = document.getElementById("ptHijri"), hd = document.getElementById("hijriDate");
+      if (hj && hd) hj.textContent = String(hd.textContent || "").replace("🗓️ ", "");
+      var grid = document.getElementById("ptGrid");
+      if (grid){
+        var html = "";
+        times.forEach(function(p){
+          var cls = "pt-card";
+          if (info.next.p.key === p.key) cls += " next";
+          else if (info.past && info.past.key === p.key) cls += " past";
+          html += '<div class="' + cls + '"><div class="pt-strip" style="background:' + (SKIES[p.key] || SKIES.Isha) + '">' + SKYLINE + '</div>' +
+                  '<div class="pt-card-b"><div class="pt-nm">' + p.name + '</div><div class="pt-tm">' + ptFmt12(p.time) + '</div></div></div>';
+        });
+        grid.innerHTML = html;
+      }
+      var mg = ptByKey(times, "Maghrib"), fj = ptByKey(times, "Fajr");
+      var nt = (mg && fj) ? ptNightTimes(ptMin(mg.time), ptMin(fj.time)) : null;
+      if (nt){
+        var mid = document.getElementById("ptMidnight"); if (mid) mid.textContent = ptFmt12(ptFmtMin(nt.midnight));
+        var lt = document.getElementById("ptLastThird"); if (lt) lt.textContent = ptFmt12(ptFmtMin(nt.lastThird));
+      }
+      ptRenderQibla();
+      var hn = document.querySelector("#view-home .next");
+      if (hn){ hn.style.background = sky; hn.classList.add("pt-sky"); }
+    }
+    var c = document.getElementById("ptCount");
+    if (c) c.textContent = ptFmtCount(info.next.at - now);
+  }
+
+  var qs = document.getElementById("ptQiblaStrip");
+  if (qs) qs.addEventListener("click", function(){ ptGo("more"); });
+  var sr = document.getElementById("ptSettingsRow");
+  if (sr) sr.addEventListener("click", function(){ ptGo("settings"); });
+  try { ptRender(); } catch(e){}
+  setInterval(function(){ try { ptRender(); } catch(e){} }, 1000);
+
+  window.KR29 = { computeNext: ptComputeNext, nightTimes: ptNightTimes, fmtMin: ptFmtMin, fmtCount: ptFmtCount, skies: SKIES };
 })();
 </script>
 </body>
