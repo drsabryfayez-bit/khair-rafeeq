@@ -1002,6 +1002,8 @@ input.listen-range{ width:100%; accent-color:var(--gold); height:28px; }
 .sal-tap .st-n{ font-size:30px; font-weight:800; display:block; margin-top:4px; font-variant-numeric:tabular-nums; }
 /* Verse designer */
 .vd-preview{ width:100%; border-radius:16px; border:1px solid var(--line); display:block; }
+.vd-grp{ flex:1 0 100%; font-weight:800; font-size:13px; color:var(--brand); opacity:.85; margin:8px 0 -2px; }
+.vd-grp:first-child{ margin-top:0; }
 /* Tasbih beads */
 .tasbih-beads{ display:block; margin:2px auto 8px; }
 .tasbih-beads circle.bead{ fill:rgba(13,106,69,.16); stroke:rgba(13,106,69,.45); stroke-width:1; }
@@ -1093,7 +1095,7 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
           <button class="tile" data-goto="dua" type="button"><span class="ic">🤲</span><span class="tt">الأدعية</span><div class="ds">أدعية قرآنية بصوت قارئك + أدعية نبوية من حصن المسلم</div></button>
           <button class="tile" data-goto="tasbih" type="button"><span class="ic">📿</span><span class="tt">السبحة الإلكترونية</span><div class="ds">خرز مرسوم وعدّاد تسبيح بلمسة واحدة</div></button>
           <button class="tile" data-goto="salawat" type="button"><span class="ic">🌹</span><span class="tt">مليون صلاة على النبي ﷺ</span><div class="ds">هدف جماعي لكل مستخدمي «خير رفيق» — صلِّ وساهم بعدّادك</div></button>
-          <button class="tile" data-goto="ayahdesign" type="button"><span class="ic">🎨</span><span class="tt">تصميم الآية</span><div class="ds">أي آية في بطاقة جميلة للمشاركة — قوالب ومناظر طبيعية</div></button>
+          <button class="tile" data-goto="ayahdesign" type="button"><span class="ic">🎨</span><span class="tt">تصميم الآية</span><div class="ds">آية أو آيات متتالية في بطاقة جميلة للمشاركة — قوالب زجاجية وطبيعية وكلاسيكية</div></button>
           <button class="tile" data-goto="tracker" type="button"><span class="ic">✅</span><span class="tt" data-i18n="tTracker">متابعة الصلوات</span><div class="ds" data-i18n="tTrackerD">جدول أسبوعي من السبت إلى الجمعة</div></button>
           <button class="tile" data-goto="wird" type="button"><span class="ic">📗</span><span class="tt" data-i18n="tWird">الورد والختمة</span><div class="ds" data-i18n="tWirdD">وردك اليومي وخطة ختمة رمضان ٣٠ يومًا</div></button>
           <button class="tile" data-goto="favs" type="button"><span class="ic">⭐</span><span class="tt">المفضلة والعلامات</span><div class="ds">سور وآيات وصفحات وأدعية حفظتها</div></button>
@@ -2281,29 +2283,49 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
         </div>
       </section>
 
-      <!-- ================= VERSE DESIGNER (v3.30) ================= -->
+      <!-- ================= VERSE DESIGNER (v3.30, upgraded v3.31) ================= -->
       <section class="view" id="view-ayahdesign">
         <h2 class="sec-title"><span class="bar"></span>🎨 تصميم الآية</h2>
         <div class="card" style="margin-bottom:12px">
-          <p class="muted" style="margin:0 0 10px">اختر أي آية وصمّمها بطاقة جميلة للمشاركة — بقوالب «خير رفيق» ومناظر طبيعية.</p>
+          <p class="muted" style="margin:0 0 10px">اختر آية واحدة أو آيات متتالية وصمّمها بطاقة جميلة للمشاركة — بقوالب زجاجية أنيقة ومناظر طبيعية وكلاسيكية.</p>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px">
-            <label style="flex:2 1 180px; font-weight:700; font-size:14px">السورة
+            <label style="flex:2 1 160px; font-weight:700; font-size:14px">السورة
               <select class="kr-select" id="vdSurah" style="width:100%; margin-top:5px"></select>
             </label>
-            <label style="flex:1 1 100px; font-weight:700; font-size:14px">الآية
-              <select class="kr-select" id="vdAyah" style="width:100%; margin-top:5px"></select>
+            <label style="flex:1 1 90px; font-weight:700; font-size:14px">من آية
+              <select class="kr-select" id="vdFrom" style="width:100%; margin-top:5px"></select>
+            </label>
+            <label style="flex:1 1 90px; font-weight:700; font-size:14px">إلى آية
+              <select class="kr-select" id="vdTo" style="width:100%; margin-top:5px"></select>
             </label>
           </div>
           <p style="font-weight:700; font-size:14px; margin:0 0 6px">القالب</p>
           <div class="rec-filters" id="vdTpls">
-            <button class="chipbtn on" type="button" data-vdtpl="emerald">💚 زمردي وذهبي</button>
-            <button class="chipbtn" type="button" data-vdtpl="night">🌌 سماء الليل</button>
+            <span class="vd-grp">زجاجي</span>
+            <button class="chipbtn" type="button" data-vdtpl="glasslake">🪟 زجاجي — بحيرة</button>
+            <button class="chipbtn" type="button" data-vdtpl="glasssun">🌄 زجاجي — شروق</button>
+            <button class="chipbtn" type="button" data-vdtpl="glassnight">🌌 زجاجي — نجوم</button>
+            <button class="chipbtn" type="button" data-vdtpl="glasseemerald">💚 زجاجي — زمردي</button>
+            <span class="vd-grp">طبيعة</span>
+            <button class="chipbtn" type="button" data-vdtpl="sunrise">🌄 شروق الجبال</button>
+            <button class="chipbtn" type="button" data-vdtpl="valley">🌳 وادٍ أخضر</button>
+            <button class="chipbtn" type="button" data-vdtpl="forest">🌲 غابة ضبابية</button>
+            <button class="chipbtn" type="button" data-vdtpl="snow">❄️ قمم ثلجية</button>
+            <button class="chipbtn" type="button" data-vdtpl="lavender">💜 حقول اللافندر</button>
+            <button class="chipbtn" type="button" data-vdtpl="waterfall">💦 شلال الغابة</button>
+            <button class="chipbtn" type="button" data-vdtpl="milkyway">🌠 درب التبانة</button>
+            <button class="chipbtn" type="button" data-vdtpl="reflect">🪞 انعكاس الجبال</button>
+            <button class="chipbtn" type="button" data-vdtpl="hills">🍀 تلال خضراء</button>
+            <button class="chipbtn" type="button" data-vdtpl="clouds">☁️ بحر الغيوم</button>
+            <button class="chipbtn" type="button" data-vdtpl="night">🌃 سماء الليل</button>
             <button class="chipbtn" type="button" data-vdtpl="lake">🏞️ بحيرة وجبال</button>
             <button class="chipbtn" type="button" data-vdtpl="desert">🏜️ رمال ذهبية</button>
             <button class="chipbtn" type="button" data-vdtpl="sea">🌅 غروب البحر</button>
+            <span class="vd-grp">كلاسيك</span>
+            <button class="chipbtn on" type="button" data-vdtpl="emerald">💚 زمردي وذهبي</button>
           </div>
-          <label style="display:block; font-weight:700; font-size:14px; margin-bottom:12px">حجم الخط: <span id="vdFontLbl">٤٦</span>
-            <input type="range" id="vdFont" min="30" max="72" step="2" value="46" style="width:100%" />
+          <label style="display:block; font-weight:700; font-size:14px; margin-bottom:12px">تعديل حجم الخط: <span id="vdFontLbl">تلقائي</span>
+            <input type="range" id="vdFont" min="-16" max="16" step="2" value="0" style="width:100%" />
           </label>
           <img class="vd-preview" id="vdPreview" alt="معاينة بطاقة الآية" style="display:none" />
           <p class="muted" id="vdStatus" style="margin:8px 0"></p>
@@ -2514,7 +2536,7 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.30";
+    var APP_VERSION = "3.31";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest/download/Khair-Rafeeq.apk";
     function versionIsNewer(remote, local){
@@ -8473,7 +8495,7 @@ body.parents-on .sec-title{ font-size:1.32em; }
 (function(){
   "use strict";
 
-  var KR_VER = "3.30";
+  var KR_VER = "3.31";
   var SB_URL = "https://sindyylflxajfqbeatkc.supabase.co";
   var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpbmR5eWxmbHhhamZxYmVhdGtjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMzA4ODQsImV4cCI6MjExMzgwNjg4NH0.g_CHH4msAveO9kIWYXCC4J7onpvLSNZkUdQ7KXwhv_o";
   var APP_LINK = "https://drsabryfayez-bit.github.io/khair-rafeeq/";
@@ -9431,7 +9453,11 @@ window.KR_V327 = {
    Everything is wired to the EXISTING engines: #audioEl + playCtx,
    Aladhan prayer engine + local calcPrayerTimes, shareCard modal,
    lsGet/lsSet storage. Top level: definitions + listener bindings
-   only; every cross-block helper is called inside functions. */
+   only; every cross-block helper is called inside functions.
+   --- v3.31: verse-designer upgrade (Sabry's feedback on v3.30):
+   ayah RANGE selection (من آية / إلى آية) with ﴿n﴾ end markers,
+   auto-fit font (slider = offset) + taller cards for long ranges,
+   10 new designer-bg nature photos and 4 frosted-glass templates. */
 (function(){
   function $(id){ return document.getElementById(id); }
   function on(id, ev, fn){ var el = $(id); if (el) el.addEventListener(ev, fn); }
@@ -10124,9 +10150,25 @@ window.KR_V327 = {
     salFetchTotal();
   }
 
-  /* ============ 4. Verse designer ============ */
-  var VD = { tpl: "emerald", font: 46, blob: null, imgCache: {} };
-  var VD_BG = { night: "assets/player-bg/nature-night.jpg", lake: "assets/player-bg/nature-lake.jpg", desert: "assets/player-bg/nature-desert.jpg", sea: "assets/player-bg/nature-sea.jpg" };
+  /* ============ 4. Verse designer (v3.31: ayah ranges + glass & nature templates) ============ */
+  var VD = { tpl: "emerald", fontOff: 0, blob: null, imgCache: {} };
+  var VD_BG = {
+    night: "assets/player-bg/nature-night.jpg", lake: "assets/player-bg/nature-lake.jpg",
+    desert: "assets/player-bg/nature-desert.jpg", sea: "assets/player-bg/nature-sea.jpg",
+    sunrise: "assets/designer-bg/nature-sunrise.jpg", valley: "assets/designer-bg/nature-valley.jpg",
+    forest: "assets/designer-bg/nature-forest.jpg", snow: "assets/designer-bg/nature-snow.jpg",
+    lavender: "assets/designer-bg/nature-lavender.jpg", waterfall: "assets/designer-bg/nature-waterfall.jpg",
+    milkyway: "assets/designer-bg/nature-milkyway.jpg", reflect: "assets/designer-bg/nature-reflect.jpg",
+    hills: "assets/designer-bg/nature-hills.jpg", clouds: "assets/designer-bg/nature-clouds.jpg"
+  };
+  /* Glass templates: key -> scenic photo for the frosted panel (null = emerald-night gradient) */
+  var VD_GLASS = {
+    glasslake: "assets/designer-bg/nature-reflect.jpg",
+    glasssun: "assets/designer-bg/nature-sunrise.jpg",
+    glassnight: "assets/designer-bg/nature-milkyway.jpg",
+    glasseemerald: null
+  };
+  function vdIsGlass(){ return Object.prototype.hasOwnProperty.call(VD_GLASS, VD.tpl); }
   function vdFillSurahs(){
     var sel = $("vdSurah"); if (!sel || sel.options.length) return;
     SURAHS.forEach(function(s, i){
@@ -10138,15 +10180,42 @@ window.KR_V327 = {
     vdFillAyahs();
   }
   function vdFillAyahs(){
-    var sel = $("vdAyah"); if (!sel) return;
-    var n = parseInt($("vdSurah").value, 10) || 1;
-    sel.innerHTML = "";
-    for (var i = 1; i <= SURAHS[n - 1][1]; i++){
-      var o = document.createElement("option");
-      o.value = i; o.textContent = "الآية " + arN(i);
-      sel.appendChild(o);
+    var n = parseInt(($("vdSurah") || {}).value, 10) || 1;
+    var count = SURAHS[n - 1][1];
+    ["vdFrom", "vdTo"].forEach(function(id){
+      var sel = $(id); if (!sel) return;
+      sel.innerHTML = "";
+      for (var i = 1; i <= count; i++){
+        var o = document.createElement("option");
+        o.value = i; o.textContent = "الآية " + arN(i);
+        sel.appendChild(o);
+      }
+    });
+    var dflt = n === 2 ? "255" : "1";
+    if ($("vdFrom")) $("vdFrom").value = dflt;
+    if ($("vdTo")) $("vdTo").value = dflt;
+  }
+  function vdRange(){
+    var s = parseInt(($("vdSurah") || {}).value, 10) || 1;
+    var count = SURAHS[s - 1][1];
+    var from = parseInt(($("vdFrom") || {}).value, 10) || 1;
+    var to = parseInt(($("vdTo") || {}).value, 10) || from;
+    from = Math.max(1, Math.min(count, from));
+    to = Math.max(1, Math.min(count, to));
+    if (to < from) to = from;
+    return { surah: s, from: from, to: to };
+  }
+  function vdBuildText(Q, s, from, to){
+    var parts = [];
+    for (var a = from; a <= to; a++){
+      var t = Q.s[s - 1][a - 1];
+      if (t) parts.push(t + " ﴿" + arN(a) + "﴾");
     }
-    sel.value = n === 2 ? "255" : "1";
+    return parts.join(" ");
+  }
+  function vdRefText(s, from, to){
+    if (from === to) return "سورة " + SURAHS[s - 1][0] + " — الآية " + arN(from);
+    return "سورة " + SURAHS[s - 1][0] + " — الآيات " + arN(from) + " – " + arN(to);
   }
   function vdLoadImg(url){
     if (VD.imgCache[url]) return Promise.resolve(VD.imgCache[url]);
@@ -10157,70 +10226,170 @@ window.KR_V327 = {
       im.src = url;
     });
   }
+  function vdRoundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function vdCover(ctx, img, W, H){
+    var sc = Math.max(W / img.width, H / img.height);
+    var dw = img.width * sc, dh = img.height * sc;
+    ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+  }
+  function vdEmeraldNight(ctx, W, H){
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, "#0b4630"); g.addColorStop(0.55, "#052417"); g.addColorStop(1, "#02120b");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var rg = ctx.createRadialGradient(W * 0.82, H * 0.06, 40, W * 0.82, H * 0.06, W * 0.75);
+    rg.addColorStop(0, "rgba(217,169,47,.38)"); rg.addColorStop(1, "rgba(217,169,47,0)");
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    var rg2 = ctx.createRadialGradient(W * 0.1, H * 0.95, 40, W * 0.1, H * 0.95, W * 0.7);
+    rg2.addColorStop(0, "rgba(38,140,95,.30)"); rg2.addColorStop(1, "rgba(38,140,95,0)");
+    ctx.fillStyle = rg2; ctx.fillRect(0, 0, W, H);
+  }
+  /* Frosted-glass source: the background drawn tiny twice — upscaling it back
+     is a real blur on every engine (ctx.filter='blur()' is only a bonus pass). */
+  function vdBlurredBg(W, H, bgImg){
+    var f = 0.06;
+    var off = document.createElement("canvas");
+    off.width = Math.max(2, Math.round(W * f)); off.height = Math.max(2, Math.round(H * f));
+    var octx = off.getContext("2d");
+    if (bgImg) vdCover(octx, bgImg, off.width, off.height);
+    else vdEmeraldNight(octx, off.width, off.height);
+    var off2 = document.createElement("canvas");
+    off2.width = Math.max(2, Math.round(off.width * 0.55)); off2.height = Math.max(2, Math.round(off.height * 0.55));
+    var o2 = off2.getContext("2d");
+    o2.imageSmoothingEnabled = true;
+    o2.drawImage(off, 0, 0, off2.width, off2.height);
+    return off2;
+  }
+  function vdPaintClassic(ctx, W, H, bgImg, lay){
+    if (bgImg){
+      vdCover(ctx, bgImg, W, H);
+      var g2 = ctx.createLinearGradient(0, 0, 0, H);
+      g2.addColorStop(0, "rgba(3,25,15,.45)"); g2.addColorStop(1, "rgba(3,25,15,.88)");
+      ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+    } else {
+      var g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, "#0d6a45"); g.addColorStop(1, "#052a1a");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      var rg = ctx.createRadialGradient(W * 0.85, H * 0.05, 60, W * 0.85, H * 0.05, 620);
+      rg.addColorStop(0, "rgba(217,169,47,.35)"); rg.addColorStop(1, "rgba(217,169,47,0)");
+      ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    }
+    ctx.strokeStyle = "#d9a92f"; ctx.lineWidth = 6; ctx.strokeRect(36, 36, W - 72, H - 72);
+    ctx.lineWidth = 2; ctx.strokeRect(56, 56, W - 112, H - 112);
+    ctx.textAlign = "center"; ctx.direction = "rtl";
+    ctx.fillStyle = "#f3d98b";
+    ctx.font = "700 44px 'Noto Kufi Arabic', sans-serif";
+    ctx.fillText("خير رفيق", W / 2, 140);
+    ctx.font = "400 26px 'Noto Kufi Arabic', sans-serif";
+    ctx.fillStyle = "rgba(255,255,255,.75)";
+    ctx.fillText("Khair Rafeeq", W / 2, 190);
+    ctx.fillStyle = "#d9a92f"; ctx.fillRect(W / 2 - 90, 224, 180, 4);
+    ctx.font = lay.size + "px 'Amiri Quran','Amiri',serif";
+    ctx.fillStyle = "#ffffff";
+    var y = Math.max(330, (H - lay.totalH) / 2 + 60);
+    lay.lines.forEach(function(ln){ ctx.fillText(ln, W / 2, y); y += lay.lh; });
+    ctx.font = "700 32px 'Noto Kufi Arabic', sans-serif";
+    ctx.fillStyle = "#f3d98b";
+    ctx.fillText(lay.ref, W / 2, H - 240);
+    ctx.font = "400 25px 'Noto Kufi Arabic', sans-serif";
+    ctx.fillStyle = "rgba(255,255,255,.65)";
+    ctx.fillText("صدقة جارية — شاركها تؤجر", W / 2, H - 110);
+  }
+  function vdPaintGlass(ctx, W, H, bgImg, lay){
+    if (bgImg) vdCover(ctx, bgImg, W, H);
+    else vdEmeraldNight(ctx, W, H);
+    var px = 60, py = 96, pw = W - 120, ph = H - 192, r = 48;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,.38)"; ctx.shadowBlur = 46; ctx.shadowOffsetY = 14;
+    vdRoundRect(ctx, px, py, pw, ph, r);
+    ctx.fillStyle = "rgba(10,30,20,.20)";
+    ctx.fill();
+    ctx.restore();
+    var frost = vdBlurredBg(W, H, bgImg);
+    ctx.save();
+    vdRoundRect(ctx, px, py, pw, ph, r); ctx.clip();
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(frost, 0, 0, W, H);
+    try { ctx.filter = "blur(8px)"; ctx.drawImage(frost, 0, 0, W, H); ctx.filter = "none"; } catch(e){}
+    ctx.fillStyle = bgImg ? "rgba(255,255,255,.24)" : "rgba(255,255,255,.36)";
+    ctx.fillRect(px, py, pw, ph);
+    var sheen = ctx.createLinearGradient(0, py, 0, py + ph * 0.55);
+    sheen.addColorStop(0, "rgba(255,255,255,.22)"); sheen.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = sheen; ctx.fillRect(px, py, pw, ph * 0.55);
+    ctx.restore();
+    vdRoundRect(ctx, px, py, pw, ph, r);
+    ctx.strokeStyle = "rgba(255,255,255,.65)"; ctx.lineWidth = 2; ctx.stroke();
+    vdRoundRect(ctx, px + 5, py + 5, pw - 10, ph - 10, r - 5);
+    ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.lineWidth = 1; ctx.stroke();
+    ctx.textAlign = "center"; ctx.direction = "rtl";
+    ctx.fillStyle = "#0b3d27";
+    ctx.font = "700 42px 'Noto Kufi Arabic', sans-serif";
+    ctx.fillText("خير رفيق", W / 2, py + 92);
+    ctx.font = "400 24px 'Noto Kufi Arabic', sans-serif";
+    ctx.fillStyle = "rgba(11,61,39,.55)";
+    ctx.fillText("Khair Rafeeq", W / 2, py + 134);
+    ctx.fillStyle = "#b8912a"; ctx.fillRect(W / 2 - 75, py + 158, 150, 4);
+    ctx.font = lay.size + "px 'Amiri Quran','Amiri',serif";
+    ctx.fillStyle = "#0d2b1d";
+    var textTop = py + 196, textBottom = py + ph - 196;
+    var y = textTop + Math.max(0, (textBottom - textTop - lay.totalH) / 2) + lay.size * 0.92;
+    lay.lines.forEach(function(ln){ ctx.fillText(ln, W / 2, y); y += lay.lh; });
+    ctx.font = "700 30px 'Noto Kufi Arabic', sans-serif";
+    ctx.fillStyle = "#8a6d1f";
+    ctx.fillText(lay.ref, W / 2, py + ph - 118);
+    ctx.font = "400 24px 'Noto Kufi Arabic', sans-serif";
+    ctx.fillStyle = "rgba(11,61,39,.62)";
+    ctx.fillText("صدقة جارية — شاركها تؤجر", W / 2, py + ph - 60);
+  }
   function vdDraw(text, ref){
-    var W = 1080, H = 1350;
+    var W = 1080, BASE_H = 1350, MAX_H = 4800;
+    var glass = vdIsGlass();
+    var bgUrl = glass ? VD_GLASS[VD.tpl] : (VD_BG[VD.tpl] || null);
+    var maxW = glass ? W - 240 : W - 220;
+    var reserve = glass ? 600 : 640;
+    var mc = document.createElement("canvas").getContext("2d");
+    var size = Math.max(24, Math.min(84, 64 + VD.fontOff));
+    function wrapAt(sz){
+      mc.font = sz + "px 'Amiri Quran','Amiri',serif";
+      var ls = wrapLines(mc, text, maxW);
+      return { lines: ls, lh: sz * 1.9, totalH: ls.length * sz * 1.9 };
+    }
+    var fit = wrapAt(size);
+    while (fit.totalH > BASE_H - reserve && size > 20){ size -= 2; fit = wrapAt(size); }
+    var H = BASE_H;
+    if (fit.totalH > BASE_H - reserve){
+      H = Math.min(MAX_H, BASE_H + Math.ceil(fit.totalH - (BASE_H - reserve)) + 24);
+      while (fit.totalH > H - reserve && size > 16){ size -= 2; fit = wrapAt(size); }
+    }
     var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     var ctx = cv.getContext("2d");
+    var lay = { size: size, lines: fit.lines, lh: fit.lh, totalH: fit.totalH, ref: ref };
     function paint(bgImg){
-      if (bgImg){
-        var sc = Math.max(W / bgImg.width, H / bgImg.height);
-        var dw = bgImg.width * sc, dh = bgImg.height * sc;
-        ctx.drawImage(bgImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
-        var g2 = ctx.createLinearGradient(0, 0, 0, H);
-        g2.addColorStop(0, "rgba(3,25,15,.45)"); g2.addColorStop(1, "rgba(3,25,15,.88)");
-        ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
-      } else {
-        var g = ctx.createLinearGradient(0, 0, W, H);
-        g.addColorStop(0, "#0d6a45"); g.addColorStop(1, "#052a1a");
-        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-        var rg = ctx.createRadialGradient(W * 0.85, H * 0.05, 60, W * 0.85, H * 0.05, 620);
-        rg.addColorStop(0, "rgba(217,169,47,.35)"); rg.addColorStop(1, "rgba(217,169,47,0)");
-        ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
-      }
-      ctx.strokeStyle = "#d9a92f"; ctx.lineWidth = 6; ctx.strokeRect(36, 36, W - 72, H - 72);
-      ctx.lineWidth = 2; ctx.strokeRect(56, 56, W - 112, H - 112);
-      ctx.textAlign = "center"; ctx.direction = "rtl";
-      ctx.fillStyle = "#f3d98b";
-      ctx.font = "700 44px 'Noto Kufi Arabic', sans-serif";
-      ctx.fillText("خير رفيق", W / 2, 140);
-      ctx.font = "400 26px 'Noto Kufi Arabic', sans-serif";
-      ctx.fillStyle = "rgba(255,255,255,.75)";
-      ctx.fillText("Khair Rafeeq", W / 2, 190);
-      ctx.fillStyle = "#d9a92f"; ctx.fillRect(W / 2 - 90, 224, 180, 4);
-      var size = VD.font;
-      ctx.font = size + "px 'Amiri Quran','Amiri',serif";
-      ctx.fillStyle = "#ffffff";
-      var lines = wrapLines(ctx, text, W - 220);
-      var lh = size * 1.9, totalH = lines.length * lh, maxH = H - 560;
-      while (totalH > maxH && size > 24){
-        size -= 3; ctx.font = size + "px 'Amiri Quran','Amiri',serif";
-        lines = wrapLines(ctx, text, W - 220); lh = size * 1.9; totalH = lines.length * lh;
-      }
-      var y = Math.max(330, (H - totalH) / 2 + 60);
-      lines.forEach(function(ln){ ctx.fillText(ln, W / 2, y); y += lh; });
-      ctx.font = "700 32px 'Noto Kufi Arabic', sans-serif";
-      ctx.fillStyle = "#f3d98b";
-      ctx.fillText(ref, W / 2, H - 240);
-      ctx.font = "400 25px 'Noto Kufi Arabic', sans-serif";
-      ctx.fillStyle = "rgba(255,255,255,.65)";
-      ctx.fillText("صدقة جارية — شاركها تؤجر", W / 2, H - 110);
+      if (glass) vdPaintGlass(ctx, W, H, bgImg, lay);
+      else vdPaintClassic(ctx, W, H, bgImg, lay);
       return cv;
     }
-    if (VD_BG[VD.tpl]){
-      return vdLoadImg(VD_BG[VD.tpl]).then(function(im){ return paint(im); }).catch(function(){ return paint(null); });
+    if (bgUrl){
+      return vdLoadImg(bgUrl).then(function(im){ return paint(im); }).catch(function(){ return paint(null); });
     }
     return Promise.resolve(paint(null));
   }
   var vdTimer = null;
   function vdRender(){
-    var s = parseInt(($("vdSurah") || {}).value, 10) || 1;
-    var a = parseInt(($("vdAyah") || {}).value, 10) || 1;
+    var r = vdRange();
     if (typeof loadQuranText !== "function") return;
     loadQuranText().then(function(Q){
-      var text = Q.s[s - 1][a - 1];
+      var text = vdBuildText(Q, r.surah, r.from, r.to);
       if (!text) return;
-      var ref = "سورة " + SURAHS[s - 1][0] + " — الآية " + arN(a);
-      return vdDraw("﴿" + text + "﴾", ref).then(function(cv){
+      var ref = vdRefText(r.surah, r.from, r.to);
+      return vdDraw(text, ref).then(function(cv){
         cv.toBlob(function(blob){
           VD.blob = blob;
           var img = $("vdPreview");
@@ -10234,9 +10403,19 @@ window.KR_V327 = {
     }).catch(function(){ $("vdStatus").textContent = "تعذّر تحميل نص المصحف — تحقق من الاتصال."; });
   }
   function vdSchedule(){ clearTimeout(vdTimer); vdTimer = setTimeout(vdRender, 300); }
+  function vdSyncRangeUI(){
+    var r = vdRange();
+    if ($("vdFrom")) $("vdFrom").value = r.from;
+    if ($("vdTo")) $("vdTo").value = r.to;
+  }
   on("vdSurah", "change", function(){ vdFillAyahs(); vdSchedule(); });
-  on("vdAyah", "change", vdSchedule);
-  on("vdFont", "input", function(){ VD.font = parseInt(this.value, 10) || 46; $("vdFontLbl").textContent = arN(VD.font); vdSchedule(); });
+  on("vdFrom", "change", function(){ vdSyncRangeUI(); vdSchedule(); });
+  on("vdTo", "change", function(){ vdSyncRangeUI(); vdSchedule(); });
+  on("vdFont", "input", function(){
+    VD.fontOff = parseInt(this.value, 10) || 0;
+    $("vdFontLbl").textContent = VD.fontOff === 0 ? "تلقائي" : (VD.fontOff > 0 ? "+" : "-") + arN(Math.abs(VD.fontOff));
+    vdSchedule();
+  });
   var vdTpls = $("vdTpls");
   if (vdTpls) vdTpls.addEventListener("click", function(e){
     var b = e.target.closest("[data-vdtpl]"); if (!b) return;
