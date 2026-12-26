@@ -1004,6 +1004,9 @@ input.listen-range{ width:100%; accent-color:var(--gold); height:28px; }
 .vd-preview{ width:100%; border-radius:16px; border:1px solid var(--line); display:block; }
 .vd-grp{ flex:1 0 100%; font-weight:800; font-size:13px; color:var(--brand); opacity:.85; margin:8px 0 -2px; }
 .vd-grp:first-child{ margin-top:0; }
+/* Ayah video maker (v3.33) */
+.vv-mode{ margin-bottom:12px; }
+.vv-preview{ width:100%; max-height:72vh; border-radius:16px; border:1px solid var(--line); display:block; background:#02120b; }
 /* Tasbih beads */
 .tasbih-beads{ display:block; margin:2px auto 8px; }
 .tasbih-beads circle.bead{ fill:rgba(13,106,69,.16); stroke:rgba(13,106,69,.45); stroke-width:1; }
@@ -2351,7 +2354,11 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
       <section class="view" id="view-ayahdesign">
         <h2 class="sec-title"><span class="bar"></span>🎨 تصميم الآية</h2>
         <div class="card" style="margin-bottom:12px">
-          <p class="muted" style="margin:0 0 10px">اختر آية واحدة أو آيات متتالية وصمّمها بطاقة جميلة للمشاركة — بقوالب زجاجية أنيقة ومناظر طبيعية وكلاسيكية.</p>
+          <p class="muted" style="margin:0 0 10px">اختر آية واحدة أو آيات متتالية وصمّمها بطاقة جميلة للمشاركة — بقوالب زجاجية أنيقة ومناظر طبيعية وكلاسيكية — أو حوّلها إلى فيديو عمودي متحرك جاهز للحالة والريلز.</p>
+          <div class="rec-filters vv-mode" id="vdModeTabs">
+            <button class="chipbtn on" type="button" data-vdmode="image">🖼️ صورة</button>
+            <button class="chipbtn" type="button" data-vdmode="video">🎬 فيديو</button>
+          </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px">
             <label style="flex:2 1 160px; font-weight:700; font-size:14px">السورة
               <select class="kr-select" id="vdSurah" style="width:100%; margin-top:5px"></select>
@@ -2391,9 +2398,39 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
           <label style="display:block; font-weight:700; font-size:14px; margin-bottom:12px">تعديل حجم الخط: <span id="vdFontLbl">تلقائي</span>
             <input type="range" id="vdFont" min="-16" max="16" step="2" value="0" style="width:100%" />
           </label>
-          <img class="vd-preview" id="vdPreview" alt="معاينة بطاقة الآية" style="display:none" />
-          <p class="muted" id="vdStatus" style="margin:8px 0"></p>
-          <button class="btn gold" id="vdMake" type="button" style="width:100%; justify-content:center">🖼️ اعمل البطاقة وشاركها</button>
+          <div id="vdImageBox">
+            <img class="vd-preview" id="vdPreview" alt="معاينة بطاقة الآية" style="display:none" />
+            <p class="muted" id="vdStatus" style="margin:8px 0"></p>
+            <button class="btn gold" id="vdMake" type="button" style="width:100%; justify-content:center">🖼️ اعمل البطاقة وشاركها</button>
+          </div>
+          <div id="vdVideoBox" style="display:none">
+            <p style="font-weight:700; font-size:14px; margin:0 0 6px">لون النص</p>
+            <div class="rec-filters" id="vvColors">
+              <button class="chipbtn on" type="button" data-vvcolor="#ffffff">⚪ أبيض</button>
+              <button class="chipbtn" type="button" data-vvcolor="#f3d98b">🟡 ذهبي</button>
+              <button class="chipbtn" type="button" data-vvcolor="#0d2b1d">🟢 داكن</button>
+            </div>
+            <p style="font-weight:700; font-size:14px; margin:12px 0 6px">مدة الفيديو</p>
+            <div class="rec-filters" id="vvDurs">
+              <button class="chipbtn" type="button" data-vvdur="10">١٠ ثوانٍ</button>
+              <button class="chipbtn on" type="button" data-vvdur="15">١٥ ثانية</button>
+              <button class="chipbtn" type="button" data-vvdur="20">٢٠ ثانية</button>
+            </div>
+            <p style="font-weight:700; font-size:14px; margin:12px 0 6px">الصوت</p>
+            <div class="rec-filters" id="vvAudios">
+              <button class="chipbtn on" type="button" data-vvaudio="silent">🔇 بدون صوت</button>
+              <button class="chipbtn" type="button" data-vvaudio="reciter">🔊 تلاوة القارئ الحالي</button>
+            </div>
+            <p class="muted" id="vvNote" style="margin:8px 0"></p>
+            <button class="btn gold" id="vvMake" type="button" style="width:100%; justify-content:center">🎬 إنشاء الفيديو</button>
+            <canvas id="vvCanvas" width="1080" height="1920" style="display:none; width:100%; border-radius:16px; border:1px solid var(--line); background:#02120b; margin-top:10px"></canvas>
+            <p class="muted" id="vvStatus" style="margin:8px 0"></p>
+            <video class="vv-preview" id="vvPreview" controls playsinline style="display:none"></video>
+            <div id="vvActions" style="display:none; gap:8px; margin-top:8px">
+              <button class="btn gold" id="vvDownload" type="button" style="flex:1; justify-content:center">⬇️ تنزيل الفيديو</button>
+              <button class="btn" id="vvShare" type="button" style="flex:1; justify-content:center">📤 مشاركة</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -2602,7 +2639,7 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.32";
+    var APP_VERSION = "3.33";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest/download/Khair-Rafeeq.apk";
     function versionIsNewer(remote, local){
@@ -8581,7 +8618,7 @@ body.parents-on .sec-title{ font-size:1.32em; }
 (function(){
   "use strict";
 
-  var KR_VER = "3.32";
+  var KR_VER = "3.33";
   var SB_URL = "https://sindyylflxajfqbeatkc.supabase.co";
   var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpbmR5eWxmbHhhamZxYmVhdGtjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMzA4ODQsImV4cCI6MjExMzgwNjg4NH0.g_CHH4msAveO9kIWYXCC4J7onpvLSNZkUdQ7KXwhv_o";
   var APP_LINK = "https://drsabryfayez-bit.github.io/khair-rafeeq/";
@@ -9543,7 +9580,14 @@ window.KR_V327 = {
    --- v3.31: verse-designer upgrade (Sabry's feedback on v3.30):
    ayah RANGE selection (من آية / إلى آية) with ﴿n﴾ end markers,
    auto-fit font (slider = offset) + taller cards for long ranges,
-   10 new designer-bg nature photos and 4 frosted-glass templates. */
+   10 new designer-bg nature photos and 4 frosted-glass templates.
+   --- v3.33: ayah VIDEO maker (Zad Al-Muslim study, item 1 of 3):
+   «فيديو» mode in the verse designer — vertical 1080×1920 canvas
+   recording via MediaRecorder + captureStream, Ken Burns motion
+   over the designer backgrounds, gentle text fade-in, optional
+   reciter-audio capture through a MediaElementSource graph on
+   #audioEl (mp3quran CDN is CORS-open; graph passes through to
+   destination so normal playback is untouched). */
 (function(){
   function $(id){ return document.getElementById(id); }
   function on(id, ev, fn){ var el = $(id); if (el) el.addEventListener(ev, fn); }
@@ -10521,6 +10565,392 @@ window.KR_V327 = {
     } catch(e){ say("تعذّرت المشاركة هنا"); }
   });
   function initVerseDesigner(){ vdFillSurahs(); vdSchedule(); }
+
+  /* ============ 4b. Ayah video maker (v3.33) ============
+     «فيديو» mode of the verse designer: the same surah/ayah-range picker,
+     template chips and font slider as the image mode, rendered as a
+     vertical 1080×1920 motion card — Ken Burns over photo backgrounds,
+     pre-rendered glass/emerald backgrounds, gentle text fade-in — and
+     recorded with MediaRecorder over canvas.captureStream(30).
+     Optional audio: the current reciter's surah file (from its start)
+     captured through a MediaElementSource graph on #audioEl. The graph
+     is created lazily on first use, passes through to destination (so
+     normal playback stays audible) and the element's crossOrigin is
+     set only for the capture session, then removed — the mp3quran CDN
+     is CORS-open (Access-Control-Allow-Origin: *). */
+  var VV = { mode: "image", color: "#ffffff", dur: 15, audio: "silent", busy: false,
+             blob: null, url: null, mime: "", actx: null, srcNode: null, destNode: null };
+  function vvSupported(){
+    var cv = $("vvCanvas");
+    return !!(window.MediaRecorder && cv && typeof cv.captureStream === "function");
+  }
+  function vvMime(){
+    var cands = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4"];
+    for (var i = 0; i < cands.length; i++){
+      try { if (MediaRecorder.isTypeSupported(cands[i])) return cands[i]; } catch(e){}
+    }
+    return "";
+  }
+  function vvExt(){ return VV.mime.indexOf("mp4") >= 0 ? "mp4" : "webm"; }
+  function vvSetNote(){
+    var n = $("vvNote"); if (!n) return;
+    if (!vvSupported()){
+      n.textContent = "⚠️ المتصفح أو التطبيق الحالي لا يدعم إنشاء الفيديو — جرّب فتح «خير رفيق» في متصفح كروم حديث.";
+      var b = $("vvMake"); if (b) b.disabled = true;
+      return;
+    }
+    if (VV.audio === "reciter"){
+      var r = RECITERS[reciterKey];
+      n.textContent = "سيُرفق صوت تلاوة سورة " + SURAHS[vdRange().surah - 1][0] + " من بدايتها بصوت " + (r ? r.name : "") + " — يحتاج اتصالًا بالإنترنت، ويُسمَع الصوت أثناء الإنشاء.";
+    } else {
+      n.textContent = "فيديو عمودي ١٠٨٠×١٩٢٠ مناسب للحالة والريلز — بدون صوت.";
+    }
+  }
+  var vdModeTabs = $("vdModeTabs");
+  if (vdModeTabs) vdModeTabs.addEventListener("click", function(e){
+    var b = e.target.closest("[data-vdmode]"); if (!b || VV.busy) return;
+    VV.mode = b.getAttribute("data-vdmode");
+    vdModeTabs.querySelectorAll(".chipbtn").forEach(function(x){ x.classList.toggle("on", x === b); });
+    $("vdImageBox").style.display = VV.mode === "image" ? "" : "none";
+    $("vdVideoBox").style.display = VV.mode === "video" ? "" : "none";
+    vvSetNote();
+  });
+  function vvChips(id, attr, fn){
+    var box = $(id); if (!box) return;
+    box.addEventListener("click", function(e){
+      var b = e.target.closest("[" + attr + "]"); if (!b || VV.busy) return;
+      box.querySelectorAll(".chipbtn").forEach(function(x){ x.classList.toggle("on", x === b); });
+      fn(b.getAttribute(attr));
+    });
+  }
+  vvChips("vvColors", "data-vvcolor", function(v){ VV.color = v; });
+  vvChips("vvDurs", "data-vvdur", function(v){ VV.dur = parseInt(v, 10) || 15; });
+  vvChips("vvAudios", "data-vvaudio", function(v){ VV.audio = v; vvSetNote(); });
+  on("vdSurah", "change", function(){ if (VV.mode === "video") vvSetNote(); });
+
+  function vvLayout(text, glass){
+    var W = 1080;
+    var maxW = glass ? W - 240 : W - 220;
+    var avail = 1150;
+    var mc = document.createElement("canvas").getContext("2d");
+    var size = Math.max(28, Math.min(96, 68 + VD.fontOff));
+    function wrapAt(sz){
+      mc.font = sz + "px 'Amiri Quran','Amiri',serif";
+      var ls = wrapLines(mc, text, maxW);
+      return { lines: ls, lh: sz * 1.9, totalH: ls.length * sz * 1.9 };
+    }
+    var fit = wrapAt(size);
+    while (fit.totalH > avail && size > 26){ size -= 2; fit = wrapAt(size); }
+    return { size: size, lines: fit.lines, lh: fit.lh, totalH: fit.totalH };
+  }
+  /* Static 1080×1920 background for glass / emerald templates (the frost
+     pass is too heavy to redo per frame; frames just zoom it slightly). */
+  function vvStaticBg(glass, bgImg){
+    var W = 1080, H = 1920;
+    var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var ctx = cv.getContext("2d");
+    if (glass){
+      if (bgImg) vdCover(ctx, bgImg, W, H); else vdEmeraldNight(ctx, W, H);
+      var px = 60, py = 96, pw = W - 120, ph = H - 192, r = 48;
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,.38)"; ctx.shadowBlur = 46; ctx.shadowOffsetY = 14;
+      vdRoundRect(ctx, px, py, pw, ph, r);
+      ctx.fillStyle = "rgba(10,30,20,.20)";
+      ctx.fill();
+      ctx.restore();
+      var frost = vdBlurredBg(W, H, bgImg);
+      ctx.save();
+      vdRoundRect(ctx, px, py, pw, ph, r); ctx.clip();
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(frost, 0, 0, W, H);
+      try { ctx.filter = "blur(8px)"; ctx.drawImage(frost, 0, 0, W, H); ctx.filter = "none"; } catch(e){}
+      ctx.fillStyle = bgImg ? "rgba(255,255,255,.24)" : "rgba(255,255,255,.36)";
+      ctx.fillRect(px, py, pw, ph);
+      var sheen = ctx.createLinearGradient(0, py, 0, py + ph * 0.55);
+      sheen.addColorStop(0, "rgba(255,255,255,.22)"); sheen.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = sheen; ctx.fillRect(px, py, pw, ph * 0.55);
+      ctx.restore();
+      vdRoundRect(ctx, px, py, pw, ph, r);
+      ctx.strokeStyle = "rgba(255,255,255,.65)"; ctx.lineWidth = 2; ctx.stroke();
+      vdRoundRect(ctx, px + 5, py + 5, pw - 10, ph - 10, r - 5);
+      ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.lineWidth = 1; ctx.stroke();
+    } else {
+      var g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, "#0d6a45"); g.addColorStop(1, "#052a1a");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      var rg = ctx.createRadialGradient(W * 0.85, H * 0.05, 60, W * 0.85, H * 0.05, 620);
+      rg.addColorStop(0, "rgba(217,169,47,.35)"); rg.addColorStop(1, "rgba(217,169,47,0)");
+      ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "#d9a92f"; ctx.lineWidth = 6; ctx.strokeRect(36, 36, W - 72, H - 72);
+      ctx.lineWidth = 2; ctx.strokeRect(56, 56, W - 112, H - 112);
+    }
+    return cv;
+  }
+  function vvPaintFrame(ctx, P, t){
+    var W = 1080, H = 1920;
+    ctx.clearRect(0, 0, W, H);
+    if (P.glass || !P.bgImg){
+      var z = 1 + 0.025 * t;
+      var dw = W * z, dh = H * z;
+      ctx.drawImage(P.staticBg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    } else {
+      var sc = Math.max(W / P.bgImg.width, H / P.bgImg.height) * (1.02 + 0.07 * t);
+      var iw = P.bgImg.width * sc, ih = P.bgImg.height * sc;
+      ctx.drawImage(P.bgImg, (W - iw) / 2 + (t - 0.5) * 24, (H - ih) / 2, iw, ih);
+      var g2 = ctx.createLinearGradient(0, 0, 0, H);
+      g2.addColorStop(0, "rgba(3,25,15,.45)"); g2.addColorStop(1, "rgba(3,25,15,.88)");
+      ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "#d9a92f"; ctx.lineWidth = 6; ctx.strokeRect(36, 36, W - 72, H - 72);
+      ctx.lineWidth = 2; ctx.strokeRect(56, 56, W - 112, H - 112);
+    }
+    var fade = Math.min(1, (t * VV.dur) / 1.4);
+    if (fade <= 0) fade = 0.01;
+    var pop = 0.965 + 0.035 * Math.min(1, (t * VV.dur) / 1.6);
+    ctx.textAlign = "center"; ctx.direction = "rtl";
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, fade * 1.4);
+    if (P.glass){
+      ctx.fillStyle = "#0b3d27";
+      ctx.font = "700 46px 'Noto Kufi Arabic', sans-serif";
+      ctx.fillText("خير رفيق", W / 2, 188);
+      ctx.font = "400 26px 'Noto Kufi Arabic', sans-serif";
+      ctx.fillStyle = "rgba(11,61,39,.55)";
+      ctx.fillText("Khair Rafeeq", W / 2, 230);
+      ctx.fillStyle = "#b8912a"; ctx.fillRect(W / 2 - 75, 254, 150, 4);
+    } else {
+      ctx.fillStyle = "#f3d98b";
+      ctx.font = "700 48px 'Noto Kufi Arabic', sans-serif";
+      ctx.fillText("خير رفيق", W / 2, 150);
+      ctx.font = "400 27px 'Noto Kufi Arabic', sans-serif";
+      ctx.fillStyle = "rgba(255,255,255,.75)";
+      ctx.fillText("Khair Rafeeq", W / 2, 200);
+      ctx.fillStyle = "#d9a92f"; ctx.fillRect(W / 2 - 90, 234, 180, 4);
+    }
+    ctx.restore();
+    var lay = P.lay;
+    var top = P.glass ? 292 : 300;
+    var bottom = P.glass ? 1628 : H - 330;
+    var cy = top + Math.max(0, (bottom - top - lay.totalH) / 2);
+    ctx.save();
+    ctx.globalAlpha = fade;
+    ctx.translate(W / 2, cy + lay.totalH / 2);
+    ctx.scale(pop, pop);
+    ctx.translate(-W / 2, -(cy + lay.totalH / 2));
+    ctx.font = lay.size + "px 'Amiri Quran','Amiri',serif";
+    ctx.fillStyle = P.color;
+    var y = cy + lay.size * 0.92;
+    lay.lines.forEach(function(ln){ ctx.fillText(ln, W / 2, y); y += lay.lh; });
+    ctx.restore();
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, fade * 1.2);
+    ctx.font = "700 34px 'Noto Kufi Arabic', sans-serif";
+    ctx.fillStyle = P.glass ? "#8a6d1f" : "#f3d98b";
+    ctx.fillText(P.ref, W / 2, P.glass ? 1706 : H - 250);
+    ctx.font = "700 30px 'Noto Kufi Arabic', sans-serif";
+    ctx.fillStyle = P.glass ? "rgba(11,61,39,.62)" : "rgba(243,217,139,.85)";
+    ctx.fillText("🌙 خير رفيق — صدقة جارية", W / 2, P.glass ? 1764 : H - 84);
+    ctx.restore();
+  }
+  /* ---- reciter-audio capture on #audioEl (see section header) ---- */
+  function vvEnsureGraph(){
+    var a = $("audioEl"); if (!a) return false;
+    if (VV.srcNode) return true;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      VV.actx = new AC();
+      VV.srcNode = VV.actx.createMediaElementSource(a);
+      VV.srcNode.connect(VV.actx.destination);
+      VV.destNode = VV.actx.createMediaStreamDestination();
+      VV.srcNode.connect(VV.destNode);
+      a.addEventListener("play", function(){ if (VV.actx && VV.actx.state === "suspended") VV.actx.resume(); });
+      document.addEventListener("visibilitychange", function(){ if (!document.hidden && VV.actx && VV.actx.state === "suspended") VV.actx.resume(); });
+      return true;
+    } catch(e){ return false; }
+  }
+  function vvStartReciterAudio(surah){
+    return new Promise(function(resolve){
+      var a = $("audioEl"); if (!a) return resolve(null);
+      var r = RECITERS[reciterKey];
+      if (!r || !reciterHasSurah(reciterKey, surah)) return resolve(null);
+      if (!vvEnsureGraph()) return resolve(null);
+      var done = false;
+      function finish(stream){
+        if (done) return; done = true;
+        a.removeEventListener("playing", onPlay);
+        a.removeEventListener("error", onErr);
+        resolve(stream);
+      }
+      var to = setTimeout(function(){ finish(null); }, 9000);
+      function onPlay(){ clearTimeout(to); finish(VV.destNode.stream); }
+      function onErr(){ clearTimeout(to); finish(null); }
+      a.addEventListener("playing", onPlay);
+      a.addEventListener("error", onErr);
+      try { if (playCtx.mode) hidePlayer(); } catch(e){ try { a.pause(); } catch(e2){} }
+      try {
+        a.crossOrigin = "anonymous";
+        playCtx = { mode: "vvrec", surah: surah, ayahs: [], idx: 0 };
+        if (VV.actx.state === "suspended") VV.actx.resume();
+        a.src = krFullSrc(r, surah);
+        a.currentTime = 0;
+        var p = a.play();
+        if (p && p.catch) p.catch(function(){ onErr(); });
+      } catch(e){ onErr(); }
+    });
+  }
+  function vvStopReciterAudio(){
+    var a = $("audioEl"); if (!a) return;
+    try { a.pause(); } catch(e){}
+    a.removeAttribute("src");
+    a.removeAttribute("crossorigin");
+    try { a.load(); } catch(e){}
+    playCtx = { mode: null, surah: 0, ayahs: [], idx: 0 };
+  }
+  function vvRunRecording(P){
+    return new Promise(function(resolve, reject){
+      var cv = $("vvCanvas");
+      var ctx = cv.getContext("2d");
+      var durMs = VV.dur * 1000;
+      /* The canvas is shown live while recording: a visible canvas is
+         composited at full rate (a display:none canvas gets its stream
+         timestamps compressed by throttled compositors). */
+      cv.style.display = "block";
+      var stream = cv.captureStream(30);
+      function cleanup(){ if (VV.audio === "reciter") vvStopReciterAudio(); }
+      function begin(audioStream){
+        var audioOn = false;
+        if (audioStream){
+          try {
+            audioStream.getAudioTracks().forEach(function(tr){ stream.addTrack(tr); });
+            audioOn = true;
+          } catch(e){}
+        }
+        $("vvStatus").textContent = audioOn ? "جارٍ إنشاء الفيديو مع التلاوة… يُسمَع الصوت أثناء الإنشاء."
+          : (VV.audio === "reciter" ? "جارٍ إنشاء الفيديو (صامتًا — تعذّرت إضافة الصوت)…" : "جارٍ إنشاء الفيديو…");
+        var mime = vvMime();
+        var rec;
+        try {
+          rec = mime ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8000000, audioBitsPerSecond: 128000 })
+                     : new MediaRecorder(stream);
+        } catch(e){ cleanup(); reject(e); return; }
+        VV.mime = mime || rec.mimeType || "video/webm";
+        var chunks = [];
+        rec.ondataavailable = function(ev){ if (ev.data && ev.data.size) chunks.push(ev.data); };
+        rec.onstop = function(){
+          clearInterval(watchdog);
+          cleanup();
+          resolve(new Blob(chunks, { type: VV.mime.split(";")[0] }));
+        };
+        rec.onerror = function(){ clearInterval(watchdog); cleanup(); reject(new Error("recorder")); };
+        var t0 = null, raf = 0, stopped = false, lastPaint = 0;
+        function paint(ts){
+          if (t0 === null) t0 = ts;
+          var el = ts - t0;
+          var t = Math.min(1, el / durMs);
+          lastPaint = ts;
+          vvPaintFrame(ctx, P, t);
+          $("vvMake").textContent = "جارٍ إنشاء الفيديو… " + arN(Math.round(t * 100)) + "٪";
+          return el;
+        }
+        function frame(ts){
+          if (stopped) return;
+          if (paint(ts) < durMs) raf = requestAnimationFrame(frame);
+        }
+        /* Watchdog: if rAF is throttled (hidden/occluded tab, busy main
+           thread), keep painting on a timer so the recorded stream's
+           timestamps still span the full chosen duration. */
+        var watchdog = setInterval(function(){
+          if (stopped) return;
+          var now = performance.now();
+          if (now - lastPaint > 90) paint(now);
+        }, 100);
+        vvPaintFrame(ctx, P, 0);
+        try { rec.start(250); } catch(e){ clearInterval(watchdog); cleanup(); reject(e); return; }
+        raf = requestAnimationFrame(frame);
+        setTimeout(function(){
+          stopped = true;
+          cancelAnimationFrame(raf);
+          clearInterval(watchdog);
+          vvPaintFrame(ctx, P, 1);
+          setTimeout(function(){
+            try { rec.stop(); } catch(e){ cleanup(); reject(e); }
+          }, 120);
+        }, durMs + 30);
+      }
+      if (VV.audio === "reciter"){
+        vvStartReciterAudio(vdRange().surah).then(function(s){ begin(s); });
+      } else begin(null);
+    });
+  }
+  on("vvMake", "click", function(){
+    if (VV.busy) return;
+    if (!vvSupported()){ vvSetNote(); say("المتصفح الحالي لا يدعم إنشاء الفيديو"); return; }
+    var r = vdRange();
+    VV.busy = true;
+    var btn = $("vvMake"), status = $("vvStatus");
+    btn.disabled = true;
+    btn.textContent = "جارٍ إنشاء الفيديو…";
+    status.textContent = "جارٍ تجهيز الخلفية والنص…";
+    $("vvPreview").style.display = "none";
+    $("vvActions").style.display = "none";
+    var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    loadQuranText().then(function(Q){
+      var text = vdBuildText(Q, r.surah, r.from, r.to);
+      if (!text) throw new Error("notext");
+      var glass = vdIsGlass();
+      var bgUrl = glass ? VD_GLASS[VD.tpl] : (VD_BG[VD.tpl] || null);
+      var color = VV.color;
+      if (glass && color === "#ffffff") color = "#0d2b1d";
+      if (glass && color === "#f3d98b") color = "#8a6d1f";
+      var prep = bgUrl ? vdLoadImg(bgUrl).catch(function(){ return null; }) : Promise.resolve(null);
+      return prep.then(function(bgImg){
+        return fontsReady.then(function(){
+          return { text: text, ref: vdRefText(r.surah, r.from, r.to), glass: glass, bgImg: bgImg, color: color };
+        });
+      });
+    }).then(function(P){
+      P.lay = vvLayout(P.text, P.glass);
+      P.staticBg = (P.glass || !P.bgImg) ? vvStaticBg(P.glass, P.bgImg) : null;
+      return vvRunRecording(P);
+    }).then(function(blob){
+      if (!blob || !blob.size) throw new Error("empty");
+      VV.blob = blob;
+      if (VV.url) URL.revokeObjectURL(VV.url);
+      VV.url = URL.createObjectURL(blob);
+      var v = $("vvPreview");
+      v.src = VV.url;
+      v.style.display = "block";
+      $("vvActions").style.display = "flex";
+      status.textContent = "تم إنشاء الفيديو بنجاح ✓ — شاهده من المعاينة، أو نزّله وشاركه.";
+      say("تم إنشاء الفيديو ✓");
+    }).catch(function(){
+      status.textContent = "تعذّر إنشاء الفيديو — تحقق من الاتصال وحاول مرة أخرى.";
+    }).then(function(){
+      VV.busy = false;
+      btn.disabled = false;
+      btn.textContent = "🎬 إنشاء الفيديو";
+      $("vvCanvas").style.display = "none";
+    });
+  });
+  on("vvDownload", "click", function(){
+    if (!VV.blob || !VV.url) return;
+    var a = document.createElement("a");
+    a.href = VV.url;
+    a.download = "khair-rafeeq-ayah-video." + vvExt();
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+  on("vvShare", "click", function(){
+    if (!VV.blob) return;
+    var file = new File([VV.blob], "khair-rafeeq-ayah-video." + vvExt(), { type: VV.mime.split(";")[0] || "video/webm" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })){
+      navigator.share({ files: [file], title: "خير رفيق" }).catch(function(){});
+    } else if (navigator.share){
+      navigator.share({ title: "خير رفيق", text: "من تطبيق «خير رفيق»" }).catch(function(){});
+    } else {
+      say("المشاركة غير مدعومة هنا — استخدم «تنزيل الفيديو»");
+    }
+  });
+  vvSetNote();
 
   /* ============ 8a. Hifz by age ============ */
   var HIFZ_AGES = {
