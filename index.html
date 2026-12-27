@@ -2642,11 +2642,11 @@ html[data-theme="dark"] #view-home .ayah-banner .txt{ color:#fff; }
                 <label class="qds-check"><input type="checkbox" id="qdsTransOn" /> ترجمة معاني الآية (Sahih International — QuranEnc) — تحتاج اتصالًا</label>
                 <p class="qds-lbl" style="margin-top:8px">شعار «خير رفيق»</p>
                 <div class="rec-filters" id="qdsLogo">
-                  <button class="chipbtn on" type="button" data-qdslogo="small">صغير أنيق</button>
+                  <button class="chipbtn on" type="button" data-qdslogo="small">أنيق</button>
                   <button class="chipbtn" type="button" data-qdslogo="tiny">أصغر</button>
                   <button class="chipbtn" type="button" data-qdslogo="off">بدون</button>
                 </div>
-                <label class="qds-check"><input type="checkbox" id="qdsSigOn" checked /> توقيع «Sabry Fayez» — صغير وأنيق أسفل التصميم</label>
+                <label class="qds-check"><input type="checkbox" id="qdsSigOn" checked /> توقيع «Sabry Fayez» — صغير ورفيع في الركن السفلي</label>
               </div>
             </details>
 
@@ -11278,39 +11278,38 @@ window.KR_V327 = {
     var ac = tpl.accent || "#d9a92f";
     var by = H - H * 0.070;
     ctx.save();
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    var parts = [];
-    if (QDS.logo !== "off") parts.push("logo");
-    if (QDS.sig) parts.push("sig");
-    if (!parts.length){ ctx.restore(); return; }
-    var logoS = QDS.logo === "tiny" ? W * 0.030 : W * 0.037;
-    ctx.font = "600 " + Math.round(logoS) + "px 'Noto Kufi Arabic',sans-serif";
-    var logoW = QDS.logo !== "off" ? ctx.measureText("خير رفيق").width + W * 0.035 : 0;
-    ctx.font = "italic 600 " + Math.round(W * 0.026) + "px Georgia,'Times New Roman',serif";
-    var sigW = QDS.sig ? ctx.measureText("Sabry Fayez").width : 0;
-    var gap = W * 0.035;
-    var total = logoW + sigW + (parts.length === 2 ? gap : 0);
-    var x = (W - total) / 2;
+    ctx.textBaseline = "middle";
+    /* «خير رفيق» brand — bottom-centre, enlarged (v3.41, Sabry: «خير رفيق كبيرة شوية») */
     if (QDS.logo !== "off"){
+      var logoS = QDS.logo === "tiny" ? W * 0.051 : W * 0.063;
+      /* on wide/short formats, lift the baseline so the larger mark never crosses the bottom edge */
+      var byL = Math.min(by, H * 0.978 - logoS * 0.62);
+      ctx.font = "600 " + Math.round(logoS) + "px 'Noto Kufi Arabic',sans-serif";
+      var logoW = ctx.measureText("خير رفيق").width + logoS * 1.45;
+      var x = (W - logoW) / 2;
       ctx.save();
-      ctx.beginPath(); ctx.arc(x + logoS * 0.62, by, logoS * 0.62, 0, 7);
+      ctx.beginPath(); ctx.arc(x + logoS * 0.62, byL, logoS * 0.62, 0, 7);
       ctx.fillStyle = "#0d5a39"; ctx.fill();
-      ctx.strokeStyle = ac; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.strokeStyle = ac; ctx.lineWidth = Math.max(1.6, logoS * 0.03); ctx.stroke();
       ctx.fillStyle = "#f3d98b";
       ctx.font = "700 " + Math.round(logoS * 0.8) + "px 'Amiri',serif";
-      ctx.fillText("خ", x + logoS * 0.62, by + 1);
+      ctx.textAlign = "center";
+      ctx.fillText("خ", x + logoS * 0.62, byL + 1);
       ctx.restore();
       ctx.font = "600 " + Math.round(logoS) + "px 'Noto Kufi Arabic',sans-serif";
       ctx.fillStyle = ink;
       ctx.textAlign = "left";
-      ctx.fillText("خير رفيق", x + logoS * 1.45, by);
-      x += logoW + gap;
+      ctx.fillText("خير رفيق", x + logoS * 1.45, byL);
     }
+    /* «Sabry Fayez» — small thin signature at the bottom-left corner (v3.41, Sabry: «بخط صغير رفيع في الجنب من تحت») */
     if (QDS.sig){
-      ctx.font = "italic 600 " + Math.round(W * 0.026) + "px Georgia,'Times New Roman',serif";
-      ctx.fillStyle = ac;
+      ctx.save();
+      ctx.globalAlpha = 0.55;
+      ctx.font = "300 " + Math.round(W * 0.0165) + "px Georgia,'Times New Roman',serif";
+      ctx.fillStyle = ink;
       ctx.textAlign = "left";
-      ctx.fillText("Sabry Fayez", x, by);
+      ctx.fillText("Sabry Fayez", W * 0.058, by);
+      ctx.restore();
     }
     ctx.restore();
   }
