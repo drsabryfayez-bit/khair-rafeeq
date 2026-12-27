@@ -1103,6 +1103,77 @@ html[data-theme="dark"] #view-home .ayah-banner{ background:linear-gradient(135d
 html[data-theme="dark"] #view-home .ayah-banner .muted{ color:rgba(255,255,255,.78) !important; }
 html[data-theme="dark"] #view-home .ayah-banner .txt{ color:#fff; }
   </style>
+<style>
+/* Quran Design Studio (v3.40) */
+
+/* ================= Quran Design Studio (v3.40) ================= */
+.qds-en{ font-size:12px; font-weight:600; color:var(--ink-soft); letter-spacing:.4px; }
+.qds-steps{ display:flex; gap:6px; margin:0 0 12px; }
+.qds-steps span{ flex:1; text-align:center; font-size:12.5px; font-weight:800; padding:8px 4px; border-radius:999px; background:var(--accent-soft); color:var(--brand); border:1px solid var(--line); }
+.qds-steps span b{ display:inline-flex; align-items:center; justify-content:center; width:19px; height:19px; border-radius:50%; background:var(--brand); color:#fff; font-size:11.5px; margin-inline-end:5px; }
+.qds-stagewrap{ position:sticky; top:8px; z-index:6; }
+.qds-stage{ padding:10px; margin-bottom:12px; }
+#qdsCanvas{ width:100%; height:auto; max-height:64vh; object-fit:contain; border-radius:14px; border:1px solid var(--line); display:block; background:#0a1f16; margin:0 auto; }
+.qds-hint{ font-size:12.5px; margin:8px 2px 0; color:var(--ink-soft); }
+.qds-hint.warn{ color:#b3261e; font-weight:700; }
+.qds-panel{ margin-bottom:12px; }
+.qds-panel h3{ margin:0 0 10px; font-size:15.5px; font-weight:800; color:var(--brand); display:flex; align-items:center; gap:7px; }
+.qds-panel h3 svg{ width:19px; height:19px; flex:none; }
+.qds-cats{ display:flex; gap:7px; overflow-x:auto; padding:2px 2px 8px; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+.qds-cats::-webkit-scrollbar{ display:none; }
+.qds-cats .chipbtn{ flex:none; }
+.qds-gal{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; min-width:0; }
+.qds-gal>*{ min-width:0; }
+.qds-cell{ position:relative; border:2px solid var(--line); border-radius:14px; overflow:hidden; background:#0a2e1f; cursor:pointer; text-align:center; min-width:0; }
+.qds-cell.on{ border-color:var(--gold); box-shadow:0 0 0 2px rgba(201,162,39,.35); }
+.qds-cell canvas{ width:100%; max-width:100%; height:auto; display:block; aspect-ratio:3/4; object-fit:cover; }
+.qds-cellname{ display:block; font-size:11.5px; font-weight:700; padding:5px 4px 6px; line-height:1.35; color:var(--ink); background:var(--card); }
+.qds-fav{ position:absolute; top:5px; inset-inline-start:5px; width:26px; height:26px; border-radius:50%; border:none; background:rgba(0,0,0,.38); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; z-index:2; }
+.qds-fav.on{ background:var(--gold); }
+.qds-savedcell{ position:relative; flex:none; width:74px; border:2px solid var(--line); border-radius:12px; overflow:hidden; cursor:pointer; }
+.qds-savedcell img{ width:100%; height:92px; object-fit:cover; display:block; }
+.qds-del{ position:absolute; top:3px; inset-inline-end:3px; width:21px; height:21px; border-radius:50%; border:none; background:rgba(0,0,0,.55); color:#fff; font-size:12px; line-height:1; cursor:pointer; z-index:2; }
+.qds-five{ position:fixed; inset:0; z-index:120; background:rgba(4,18,12,.72); display:flex; align-items:flex-start; justify-content:center; overflow-y:auto; padding:18px 12px; }
+.qds-five-card{ background:var(--card); border-radius:18px; padding:16px; width:100%; max-width:430px; box-shadow:0 18px 50px rgba(0,0,0,.4); }
+.qds-five-card h3{ margin:0 0 12px; font-size:15.5px; font-weight:800; color:var(--brand); text-align:center; }
+.qds-five-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+.qds-five-grid>*{ min-width:0; }
+.qds-five-cell{ border:2px solid var(--line); border-radius:14px; overflow:hidden; background:#0a2e1f; padding:0; cursor:pointer; font:inherit; min-width:0; }
+.qds-five-cell canvas{ width:100%; max-width:100%; height:auto; display:block; }
+.qds-five-cell span{ display:block; font-size:11.5px; font-weight:700; padding:5px 4px 6px; color:var(--ink); background:var(--card); }
+.qds-tpl{ position:relative; border:2px solid var(--line); border-radius:14px; overflow:hidden; background:var(--card); padding:0; cursor:pointer; font:inherit; }
+.qds-tpl.on{ border-color:var(--gold); box-shadow:0 0 0 2px rgba(201,162,39,.35); }
+.qds-tpl canvas{ width:100%; height:auto; display:block; aspect-ratio:4/5; object-fit:cover; }
+.qds-tpl .nm{ display:block; font-size:11.5px; font-weight:700; padding:5px 4px 6px; line-height:1.35; color:var(--ink); }
+.qds-tpl .fav{ position:absolute; top:5px; inset-inline-start:5px; width:26px; height:26px; border-radius:50%; border:none; background:rgba(0,0,0,.38); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; }
+.qds-tpl .fav svg{ width:15px; height:15px; fill:none; stroke:#fff; stroke-width:2; }
+.qds-tpl .fav.on{ background:var(--gold); }
+.qds-tpl .fav.on svg{ fill:#fff; }
+.qds-suggest{ display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+.qds-swrow{ display:flex; gap:9px; flex-wrap:wrap; align-items:center; }
+.qds-sw{ width:31px; height:31px; border-radius:50%; border:2px solid var(--line); padding:0; cursor:pointer; flex:none; position:relative; }
+.qds-sw.on{ border-color:var(--gold); box-shadow:0 0 0 2px rgba(201,162,39,.45); }
+.qds-sw.auto{ background:conic-gradient(#f3d98b,#0b4630,#bcd6e8,#c49aa6,#f3d98b); }
+.qds-sw input{ position:absolute; inset:0; opacity:0; cursor:pointer; }
+.qds-row{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.qds-row .grow{ flex:1 1 130px; }
+.qds-lbl{ display:block; font-weight:700; font-size:13.5px; margin:0 0 6px; }
+.qds-range{ width:100%; }
+.qds-sizes{ display:flex; gap:7px; flex-wrap:wrap; }
+.qds details.qds-adv{ border:1px solid var(--line); border-radius:14px; padding:10px 12px; background:var(--card); }
+.qds details.qds-adv summary{ font-weight:800; font-size:14.5px; color:var(--brand); cursor:pointer; list-style:none; display:flex; align-items:center; gap:7px; }
+.qds details.qds-adv summary::-webkit-details-marker{ display:none; }
+.qds details.qds-adv summary svg{ width:18px; height:18px; }
+.qds-saved{ display:flex; gap:9px; overflow-x:auto; padding:4px 2px 6px; }
+.qds-saved .qds-sv{ position:relative; flex:none; width:74px; border:2px solid var(--line); border-radius:12px; overflow:hidden; background:none; padding:0; cursor:pointer; font:inherit; }
+.qds-saved .qds-sv img{ width:100%; height:92px; object-fit:cover; display:block; }
+.qds-saved .qds-sv .del{ position:absolute; top:3px; inset-inline-end:3px; width:21px; height:21px; border-radius:50%; border:none; background:rgba(0,0,0,.55); color:#fff; font-size:12px; line-height:1; cursor:pointer; }
+.qds-check{ display:flex; align-items:center; gap:8px; font-weight:700; font-size:14px; padding:6px 0; cursor:pointer; }
+.qds-check input{ width:19px; height:19px; accent-color:var(--brand); }
+.qds-vidcanvas{ width:100%; height:auto; max-height:70vh; border-radius:14px; border:1px solid var(--line); display:none; background:#02120b; margin-top:10px; }
+.qds .btn svg{ width:17px; height:17px; vertical-align:-3px; }
+
+</style>
 </head>
   <body>
     <div class="wrap">
@@ -1160,7 +1231,7 @@ html[data-theme="dark"] #view-home .ayah-banner .txt{ color:#fff; }
           <button class="tile" data-goto="dua" type="button"><span class="ic">🤲</span><span class="tt">الأدعية</span><div class="ds">أدعية قرآنية بصوت قارئك + أدعية نبوية من حصن المسلم</div></button>
           <button class="tile" data-goto="tasbih" type="button"><span class="ic">📿</span><span class="tt">السبحة الإلكترونية</span><div class="ds">خرز مرسوم وعدّاد تسبيح بلمسة واحدة</div></button>
           <button class="tile" data-goto="salawat" type="button"><span class="ic">🌹</span><span class="tt">مليون صلاة على النبي ﷺ</span><div class="ds">هدف جماعي لكل مستخدمي «خير رفيق» — صلِّ وساهم بعدّادك</div></button>
-          <button class="tile" data-goto="ayahdesign" type="button"><span class="ic">🎨</span><span class="tt">تصميم الآية</span><div class="ds">آية أو آيات متتالية في بطاقة جميلة للمشاركة — قوالب زجاجية وطبيعية وكلاسيكية</div></button>
+          <button class="tile" data-goto="ayahdesign" type="button"><span class="ic">🎨</span><span class="tt">استوديو الآيات</span><div class="ds">صمّم آية أو آيات متتالية في بطاقة أو فيديو بالتلاوة — أكثر من ٦٠ قالبًا احترافيًا</div></button>
           <button class="tile" data-goto="tracker" type="button"><span class="ic">✅</span><span class="tt" data-i18n="tTracker">متابعة الصلوات</span><div class="ds" data-i18n="tTrackerD">جدول أسبوعي من السبت إلى الجمعة</div></button>
           <button class="tile" data-goto="qada" type="button"><span class="ic">🌙</span><span class="tt">قضاء الصلوات</span><div class="ds">عدّاد الصلوات الفائتة — ما عليك وما قضيته</div></button>
           <button class="tile" data-goto="wird" type="button"><span class="ic">📗</span><span class="tt" data-i18n="tWird">الورد والختمة</span><div class="ds" data-i18n="tWirdD">وردك اليومي وخطة ختمة رمضان ٣٠ يومًا</div></button>
@@ -2475,109 +2546,160 @@ html[data-theme="dark"] #view-home .ayah-banner .txt{ color:#fff; }
 
       <!-- ================= VERSE DESIGNER (v3.30, upgraded v3.31) ================= -->
       <section class="view" id="view-ayahdesign">
-        <h2 class="sec-title"><span class="bar"></span>🎨 تصميم الآية</h2>
-        <div class="card" style="margin-bottom:12px">
-          <p class="muted" style="margin:0 0 10px">اختر آية واحدة أو آيات متتالية وصمّمها بطاقة جميلة للمشاركة — بقوالب زجاجية أنيقة وخلفيات سادة ملوّنة ومناظر طبيعية وكلاسيكية، ونصّ منقوش بارز بألوان من اختيارك — أو حوّلها إلى فيديو عمودي متحرك جاهز للحالة والريلز.</p>
-          <div class="rec-filters vv-mode" id="vdModeTabs">
-            <button class="chipbtn on" type="button" data-vdmode="image">🖼️ صورة</button>
-            <button class="chipbtn" type="button" data-vdmode="video">🎬 فيديو</button>
+        <h2 class="sec-title"><span class="bar"></span>استوديو الآيات <span class="qds-en">Quran Design Studio</span></h2>
+        <div class="qds">
+          <div class="qds-steps" aria-hidden="true">
+            <span><b>١</b>اختيار الآية</span>
+            <span><b>٢</b>اختيار التصميم</span>
+            <span><b>٣</b>حفظ ومشاركة</span>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px">
-            <label style="flex:2 1 160px; font-weight:700; font-size:14px">السورة
-              <select class="kr-select" id="vdSurah" style="width:100%; margin-top:5px"></select>
-            </label>
-            <label style="flex:1 1 90px; font-weight:700; font-size:14px">من آية
-              <select class="kr-select" id="vdFrom" style="width:100%; margin-top:5px"></select>
-            </label>
-            <label style="flex:1 1 90px; font-weight:700; font-size:14px">إلى آية
-              <select class="kr-select" id="vdTo" style="width:100%; margin-top:5px"></select>
-            </label>
+          <div class="rec-filters vv-mode" id="qdsModeTabs">
+            <button class="chipbtn on" type="button" data-qdsmode="image"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg> صورة</button>
+            <button class="chipbtn" type="button" data-qdsmode="video"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg> فيديو — استوديو الحركة</button>
           </div>
-          <p style="font-weight:700; font-size:14px; margin:0 0 6px">القالب</p>
-          <div class="rec-filters" id="vdTpls">
-            <span class="vd-grp">زجاجي</span>
-            <button class="chipbtn" type="button" data-vdtpl="glasslake">🪟 زجاجي — بحيرة</button>
-            <button class="chipbtn" type="button" data-vdtpl="glasssun">🌄 زجاجي — شروق</button>
-            <button class="chipbtn" type="button" data-vdtpl="glassnight">🌌 زجاجي — نجوم</button>
-            <button class="chipbtn" type="button" data-vdtpl="glasseemerald">💚 زجاجي — زمردي</button>
-            <span class="vd-grp">سادة زجاجي</span>
-            <button class="chipbtn" type="button" data-vdtpl="solidemerald">🟩 سادة — زمردي غامق</button>
-            <button class="chipbtn" type="button" data-vdtpl="solidnavy">🟦 سادة — كحلي</button>
-            <button class="chipbtn" type="button" data-vdtpl="solidburgundy">🟥 سادة — عنابي</button>
-            <button class="chipbtn" type="button" data-vdtpl="solidviolet">🟪 سادة — بنفسجي غامق</button>
-            <button class="chipbtn" type="button" data-vdtpl="solidrose">🌸 سادة — وردي مغبر</button>
-            <button class="chipbtn" type="button" data-vdtpl="solidcharcoal">⬛ سادة — رمادي فحمي</button>
-            <button class="chipbtn" type="button" data-vdtpl="solidivory">🤍 سادة — أبيض عاجي</button>
-            <button class="chipbtn" type="button" data-vdtpl="solidsand">🟨 سادة — بيج رملي</button>
-            <button class="chipbtn" type="button" data-vdtpl="solidsky">🩵 سادة — سماوي باهت</button>
-            <button class="chipbtn" type="button" data-vdtpl="solidnight">⚫ سادة — أسود ليلي</button>
-            <span class="vd-grp">طبيعة</span>
-            <button class="chipbtn" type="button" data-vdtpl="sunrise">🌄 شروق الجبال</button>
-            <button class="chipbtn" type="button" data-vdtpl="valley">🌳 وادٍ أخضر</button>
-            <button class="chipbtn" type="button" data-vdtpl="forest">🌲 غابة ضبابية</button>
-            <button class="chipbtn" type="button" data-vdtpl="snow">❄️ قمم ثلجية</button>
-            <button class="chipbtn" type="button" data-vdtpl="lavender">💜 حقول اللافندر</button>
-            <button class="chipbtn" type="button" data-vdtpl="waterfall">💦 شلال الغابة</button>
-            <button class="chipbtn" type="button" data-vdtpl="milkyway">🌠 درب التبانة</button>
-            <button class="chipbtn" type="button" data-vdtpl="reflect">🪞 انعكاس الجبال</button>
-            <button class="chipbtn" type="button" data-vdtpl="hills">🍀 تلال خضراء</button>
-            <button class="chipbtn" type="button" data-vdtpl="clouds">☁️ بحر الغيوم</button>
-            <button class="chipbtn" type="button" data-vdtpl="night">🌃 سماء الليل</button>
-            <button class="chipbtn" type="button" data-vdtpl="lake">🏞️ بحيرة وجبال</button>
-            <button class="chipbtn" type="button" data-vdtpl="desert">🏜️ رمال ذهبية</button>
-            <button class="chipbtn" type="button" data-vdtpl="sea">🌅 غروب البحر</button>
-            <span class="vd-grp">كلاسيك</span>
-            <button class="chipbtn on" type="button" data-vdtpl="emerald">💚 زمردي وذهبي</button>
-          </div>
-          <label style="display:block; font-weight:700; font-size:14px; margin-bottom:12px">تعديل حجم الخط: <span id="vdFontLbl">تلقائي</span>
-            <input type="range" id="vdFont" min="-16" max="16" step="2" value="0" style="width:100%" />
-          </label>
-          <p style="font-weight:700; font-size:14px; margin:0 0 6px">لون النص</p>
-          <div class="rec-filters" id="vdColors">
-            <button class="chipbtn on" type="button" data-vdcolor="">✨ تلقائي (حسب القالب)</button>
-            <button class="chipbtn" type="button" data-vdcolor="#ffffff">⚪ أبيض</button>
-            <button class="chipbtn" type="button" data-vdcolor="#f3d98b">🟡 ذهبي</button>
-            <button class="chipbtn" type="button" data-vdcolor="#dfe5ea">🩶 فضي</button>
-            <button class="chipbtn" type="button" data-vdcolor="#f7ecd2">🍦 كريمي</button>
-            <button class="chipbtn" type="button" data-vdcolor="#bfe3f2">🩵 سماوي فاتح</button>
-            <button class="chipbtn" type="button" data-vdcolor="#0d2b1d">🟢 داكن</button>
-          </div>
-          <p style="font-weight:700; font-size:14px; margin:12px 0 6px">تأثير النص</p>
-          <div class="rec-filters" id="vdFx" style="margin-bottom:12px">
-            <button class="chipbtn on" type="button" data-vdfx="flat">عادي</button>
-            <button class="chipbtn" type="button" data-vdfx="emboss">✨ منقوش بارز</button>
-          </div>
-          <div id="vdImageBox">
-            <img class="vd-preview" id="vdPreview" alt="معاينة بطاقة الآية" style="display:none" />
-            <p class="muted" id="vdStatus" style="margin:8px 0"></p>
-            <button class="btn gold" id="vdMake" type="button" style="width:100%; justify-content:center">🖼️ اعمل البطاقة وشاركها</button>
-          </div>
-          <div id="vdVideoBox" style="display:none">
-            <p style="font-weight:700; font-size:14px; margin:0 0 6px">لون النص</p>
-            <div class="rec-filters" id="vvColors">
-              <button class="chipbtn on" type="button" data-vvcolor="#ffffff">⚪ أبيض</button>
-              <button class="chipbtn" type="button" data-vvcolor="#f3d98b">🟡 ذهبي</button>
-              <button class="chipbtn" type="button" data-vvcolor="#0d2b1d">🟢 داكن</button>
+
+          <div class="qds-stagewrap">
+            <div class="card qds-stage">
+              <canvas id="qdsCanvas" width="720" height="900"></canvas>
+              <p class="qds-hint" id="qdsHint" style="margin-bottom:0"></p>
+              <p class="muted" id="qdsStatus" style="margin:4px 2px 0"></p>
             </div>
-            <p style="font-weight:700; font-size:14px; margin:12px 0 6px">مدة الفيديو</p>
-            <div class="rec-filters" id="vvDurs">
-              <button class="chipbtn" type="button" data-vvdur="10">١٠ ثوانٍ</button>
-              <button class="chipbtn on" type="button" data-vvdur="15">١٥ ثانية</button>
-              <button class="chipbtn" type="button" data-vvdur="20">٢٠ ثانية</button>
+          </div>
+
+          <div class="card qds-panel">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V4H6.5A2.5 2.5 0 004 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg> ١ — اختيار الآية</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap">
+              <label style="flex:2 1 160px; font-weight:700; font-size:14px">السورة
+                <select class="kr-select" id="qdsSurah" style="width:100%; margin-top:5px"></select>
+              </label>
+              <label style="flex:1 1 90px; font-weight:700; font-size:14px">من آية
+                <select class="kr-select" id="qdsFrom" style="width:100%; margin-top:5px"></select>
+              </label>
+              <label style="flex:1 1 90px; font-weight:700; font-size:14px">إلى آية
+                <select class="kr-select" id="qdsTo" style="width:100%; margin-top:5px"></select>
+              </label>
             </div>
-            <p style="font-weight:700; font-size:14px; margin:12px 0 6px">الصوت</p>
-            <div class="rec-filters" id="vvAudios">
-              <button class="chipbtn on" type="button" data-vvaudio="silent">🔇 بدون صوت</button>
-              <button class="chipbtn" type="button" data-vvaudio="reciter">🔊 تلاوة القارئ الحالي</button>
+            <button class="btn" id="qdsFive" type="button" style="width:100%; justify-content:center; margin-top:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg> خمسة تصاميم متنوعة لهذه الآية — بضغطة واحدة</button>
+            <div class="qds-suggest" id="qdsSuggest" style="display:none"></div>
+          </div>
+
+          <div id="qdsImageBox">
+            <div class="card qds-panel">
+              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> ٢ — اختيار التصميم</h3>
+              <div class="qds-cats" id="qdsCats"></div>
+              <div class="qds-gal" id="qdsGal"></div>
+              <label class="btn" for="qdsBgFile" style="width:100%; justify-content:center; margin-top:12px; cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg> ارفع خلفية خاصة من جهازك</label>
+              <input type="file" id="qdsBgFile" accept="image/*" style="display:none" />
             </div>
-            <p class="muted" id="vvNote" style="margin:8px 0"></p>
-            <button class="btn gold" id="vvMake" type="button" style="width:100%; justify-content:center">🎬 إنشاء الفيديو</button>
-            <canvas id="vvCanvas" width="1080" height="1920" style="display:none; width:100%; border-radius:16px; border:1px solid var(--line); background:#02120b; margin-top:10px"></canvas>
-            <p class="muted" id="vvStatus" style="margin:8px 0"></p>
-            <video class="vv-preview" id="vvPreview" controls playsinline style="display:none"></video>
-            <div id="vvActions" style="display:none; gap:8px; margin-top:8px">
-              <button class="btn gold" id="vvDownload" type="button" style="flex:1; justify-content:center">⬇️ تنزيل الفيديو</button>
-              <button class="btn" id="vvShare" type="button" style="flex:1; justify-content:center">📤 مشاركة</button>
+
+            <details class="qds-adv qds-panel">
+              <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2.2"/><circle cx="8" cy="16" r="2.2"/></svg> أدوات التخصيص المتقدمة</summary>
+              <div style="margin-top:12px">
+                <p class="qds-lbl">خط الآية</p>
+                <div class="rec-filters" id="qdsFonts" style="margin-bottom:4px">
+                  <button class="chipbtn on" type="button" data-qdsfont="uthmani">الرسم العثماني</button>
+                  <button class="chipbtn" type="button" data-qdsfont="naskh">خط النسخ</button>
+                  <button class="chipbtn" type="button" data-qdsfont="ruqaa">عناوين زخرفية (ثلث)</button>
+                </div>
+                <label class="qds-lbl" style="margin-top:10px">حجم الخط: <span id="qdsFontLbl">تلقائي</span>
+                  <input type="range" class="qds-range" id="qdsFontSize" min="-18" max="18" step="2" value="0" />
+                </label>
+                <label class="qds-lbl">تباعد الأسطر
+                  <input type="range" class="qds-range" id="qdsLineH" min="1.6" max="2.3" step="0.05" value="1.9" />
+                </label>
+                <p class="qds-lbl" style="margin-top:6px">لون النص</p>
+                <div class="qds-swrow" id="qdsColors">
+                  <button class="qds-sw auto on" type="button" data-qdscolor="" title="تلقائي — ذكي حسب الخلفية" aria-label="تلقائي"></button>
+                  <button class="qds-sw" type="button" data-qdscolor="#ffffff" style="background:#ffffff" aria-label="أبيض"></button>
+                  <button class="qds-sw" type="button" data-qdscolor="#f3d98b" style="background:#f3d98b" aria-label="ذهبي فاتح"></button>
+                  <button class="qds-sw" type="button" data-qdscolor="#dfe5ea" style="background:#dfe5ea" aria-label="فضي"></button>
+                  <button class="qds-sw" type="button" data-qdscolor="#f7ecd2" style="background:#f7ecd2" aria-label="كريمي"></button>
+                  <button class="qds-sw" type="button" data-qdscolor="#bfe3f2" style="background:#bfe3f2" aria-label="سماوي"></button>
+                  <button class="qds-sw" type="button" data-qdscolor="#0d2b1d" style="background:#0d2b1d" aria-label="أخضر داكن"></button>
+                  <button class="qds-sw" type="button" data-qdscolor="#3a2c14" style="background:#3a2c14" aria-label="بني داكن"></button>
+                  <label class="qds-sw" style="background:conic-gradient(#e74c3c,#f1c40f,#2ecc71,#3498db,#9b59b6,#e74c3c)" title="لون مخصص"><input type="color" id="qdsColorCustom" value="#c9a227" /></label>
+                </div>
+                <p class="qds-lbl" style="margin-top:12px">تأثير النص</p>
+                <div class="rec-filters" id="qdsFx">
+                  <button class="chipbtn on" type="button" data-qdsfx="shadow">ظل ناعم</button>
+                  <button class="chipbtn" type="button" data-qdsfx="flat">عادي</button>
+                  <button class="chipbtn" type="button" data-qdsfx="gold">ذهبي</button>
+                  <button class="chipbtn" type="button" data-qdsfx="silver">فضي</button>
+                  <button class="chipbtn" type="button" data-qdsfx="emboss">منقوش بارز</button>
+                  <button class="chipbtn" type="button" data-qdsfx="engrave">منقوش غائر</button>
+                </div>
+                <p class="qds-lbl" style="margin-top:12px">موضع الآية</p>
+                <div class="rec-filters" id="qdsPos">
+                  <button class="chipbtn" type="button" data-qdspos="top">أعلى</button>
+                  <button class="chipbtn on" type="button" data-qdspos="center">وسط</button>
+                  <button class="chipbtn" type="button" data-qdspos="bottom">أسفل</button>
+                </div>
+                <label class="qds-lbl" style="margin-top:10px">عتامة الخلفية / اللوحة
+                  <input type="range" class="qds-range" id="qdsScrim" min="0" max="0.85" step="0.05" value="0.45" />
+                </label>
+                <label class="qds-check"><input type="checkbox" id="qdsFrameOn" checked /> الإطار والزخارف</label>
+                <label class="qds-check"><input type="checkbox" id="qdsLabelOn" checked /> اسم السورة ورقم الآية</label>
+                <label class="qds-check"><input type="checkbox" id="qdsTransOn" /> ترجمة معاني الآية (Sahih International — QuranEnc) — تحتاج اتصالًا</label>
+                <p class="qds-lbl" style="margin-top:8px">شعار «خير رفيق»</p>
+                <div class="rec-filters" id="qdsLogo">
+                  <button class="chipbtn on" type="button" data-qdslogo="small">صغير أنيق</button>
+                  <button class="chipbtn" type="button" data-qdslogo="tiny">أصغر</button>
+                  <button class="chipbtn" type="button" data-qdslogo="off">بدون</button>
+                </div>
+                <label class="qds-check"><input type="checkbox" id="qdsSigOn" checked /> توقيع «Sabry Fayez» — صغير وأنيق أسفل التصميم</label>
+              </div>
+            </details>
+
+            <div class="card qds-panel">
+              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg> ٣ — حفظ ومشاركة</h3>
+              <p class="qds-lbl">مقاس التصميم</p>
+              <div class="qds-sizes" id="qdsSizes">
+                <button class="chipbtn on" type="button" data-qdssize="1080x1920">عمودي ١٠٨٠×١٩٢٠ — حالة وريلز</button>
+                <button class="chipbtn" type="button" data-qdssize="1080x1080">مربع ١٠٨٠×١٠٨٠</button>
+                <button class="chipbtn" type="button" data-qdssize="1080x1350">إنستجرام ١٠٨٠×١٣٥٠</button>
+                <button class="chipbtn" type="button" data-qdssize="1920x1080">أفقي ١٩٢٠×١٠٨٠</button>
+                <button class="chipbtn" type="button" data-qdssize="1080x2400">خلفية هاتف</button>
+              </div>
+              <p class="qds-lbl" style="margin-top:12px">صيغة الحفظ</p>
+              <div class="rec-filters" id="qdsFormats">
+                <button class="chipbtn on" type="button" data-qdsformat="png">PNG</button>
+                <button class="chipbtn" type="button" data-qdsformat="jpeg">JPEG</button>
+                <button class="chipbtn" type="button" data-qdsformat="webp">WebP</button>
+              </div>
+              <div class="qds-row" style="margin-top:12px">
+                <button class="btn gold grow" id="qdsDownload" type="button" style="justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 19h16"/></svg> حفظ الصورة</button>
+                <button class="btn grow" id="qdsShare" type="button" style="justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg> مشاركة</button>
+                <button class="btn grow" id="qdsSaveDesign" type="button" style="justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg> حفظ في تصاميمي</button>
+              </div>
+              <div id="qdsSavedWrap" style="display:none; margin-top:12px">
+                <p class="qds-lbl">تصاميمي المحفوظة</p>
+                <div class="qds-saved" id="qdsSaved"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="qdsVideoBox" style="display:none">
+            <div class="card qds-panel">
+              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg> استوديو الحركة — فيديو الآية مع التلاوة</h3>
+              <p class="muted" style="margin:0 0 10px">يُبنى الفيديو على القالب المختار حاليًا: تظهر كل آية تدريجيًا مع تلاوتها بصوت القارئ — آيةً آية دون قطع — وحركة سينمائية هادئة للخلفية، وبلا أي موسيقى.</p>
+              <label class="qds-lbl">القارئ
+                <select class="kr-select" id="qdsReciter" style="width:100%; margin-top:5px"></select>
+              </label>
+              <p class="qds-lbl" style="margin-top:10px">الجودة</p>
+              <div class="rec-filters" id="qdsQuality">
+                <button class="chipbtn on" type="button" data-qdsq="1080">١٠٨٠×١٩٢٠ — عالية</button>
+                <button class="chipbtn" type="button" data-qdsq="720">٧٢٠×١٢٨٠ — أسرع</button>
+              </div>
+              <label class="qds-check"><input type="checkbox" id="qdsVidAudio" checked /> إرفاق التلاوة (يحتاج اتصالًا بالإنترنت)</label>
+              <p class="muted" id="qdsVidNote" style="margin:6px 0"></p>
+              <button class="btn gold" id="qdsVidMake" type="button" style="width:100%; justify-content:center">إنشاء الفيديو</button>
+              <canvas id="qdsVidCanvas" class="qds-vidcanvas" width="1080" height="1920"></canvas>
+              <p class="muted" id="qdsVidStatus" style="margin:8px 0"></p>
+              <video class="vv-preview" id="qdsVidPreview" controls playsinline style="display:none"></video>
+              <div id="qdsVidActions" style="display:none; gap:8px; margin-top:8px">
+                <button class="btn gold" id="qdsVidDownload" type="button" style="flex:1; justify-content:center">تنزيل الفيديو</button>
+                <button class="btn" id="qdsVidShare" type="button" style="flex:1; justify-content:center">مشاركة</button>
+              </div>
             </div>
           </div>
         </div>
@@ -10443,137 +10565,136 @@ window.KR_V327 = {
     salFetchTotal();
   }
 
-  /* ============ 4. Verse designer (v3.31: ayah ranges + glass & nature templates;
-     v3.34: solid glass colours + shared text colour + embossed lettering) ============ */
-  var VD = { tpl: "emerald", fontOff: 0, blob: null, imgCache: {}, color: "", fx: "flat" };
-  var VD_BG = {
-    night: "assets/player-bg/nature-night.jpg", lake: "assets/player-bg/nature-lake.jpg",
-    desert: "assets/player-bg/nature-desert.jpg", sea: "assets/player-bg/nature-sea.jpg",
-    sunrise: "assets/designer-bg/nature-sunrise.jpg", valley: "assets/designer-bg/nature-valley.jpg",
-    forest: "assets/designer-bg/nature-forest.jpg", snow: "assets/designer-bg/nature-snow.jpg",
-    lavender: "assets/designer-bg/nature-lavender.jpg", waterfall: "assets/designer-bg/nature-waterfall.jpg",
-    milkyway: "assets/designer-bg/nature-milkyway.jpg", reflect: "assets/designer-bg/nature-reflect.jpg",
-    hills: "assets/designer-bg/nature-hills.jpg", clouds: "assets/designer-bg/nature-clouds.jpg"
+
+  /* ============ 4. Quran Design Studio «استوديو الآيات» (v3.40) ============
+     Full rebuild of the verse designer per Sabry's spec (27 Dec 2026):
+     65 code-defined templates in 15 categories, smart design engine
+     (auto-fit, auto-contrast, overflow guard, length-based suggestions,
+     5-designs-in-one-tap), full customization (fonts, colours, effects,
+     frames, position, logo + «Sabry Fayez» signature, custom background
+     upload, optional QuranEnc meaning translation), export at 5 sizes
+     in PNG/JPEG/WebP, and a Motion Studio that records per-ayah videos
+     synced to the reciter's per-ayah audio. Ayah text is ALWAYS drawn
+     programmatically from quran-text.json (Madinah Mushaf) — never
+     generated inside images. */
+  var QDS = {
+    tpl: "lux-arch", cat: "luxury", mode: "image",
+    font: "uthmani", fontOff: 0, lineH: 1.9, color: "", fx: "shadow",
+    pos: "center", scrim: 0.45, frame: true, label: true,
+    logo: "small", sig: true, trans: false,
+    size: "1080x1920", format: "png",
+    customBg: null, customUrl: "",
+    favs: [], recent: [], transCache: {}, imgCache: {},
+    vidQ: "1080", vidBusy: false, vidBlob: null, vidUrl: null, vidMime: ""
   };
-  /* Glass templates: key -> scenic photo for the frosted panel (null = emerald-night gradient) */
-  var VD_GLASS = {
-    glasslake: "assets/designer-bg/nature-reflect.jpg",
-    glasssun: "assets/designer-bg/nature-sunrise.jpg",
-    glassnight: "assets/designer-bg/nature-milkyway.jpg",
-    glasseemerald: null
-  };
-  /* Solid glass templates (v3.34): plain colours under the same frosted
-     panel. dark=true → dark-glass scheme (pale lettering), dark=false →
-     light-frost scheme (dark lettering), chosen per colour for legibility. */
-  var VD_SOLID = {
-    solidemerald:  { c: "#06402c", dark: true },
-    solidnavy:     { c: "#14264a", dark: true },
-    solidburgundy: { c: "#571e2a", dark: true },
-    solidviolet:   { c: "#33204f", dark: true },
-    solidrose:     { c: "#c49aa6", dark: false },
-    solidcharcoal: { c: "#2e3138", dark: true },
-    solidivory:    { c: "#f3ecdc", dark: false },
-    solidsand:     { c: "#d9c29a", dark: false },
-    solidsky:      { c: "#bcd6e8", dark: false },
-    solidnight:    { c: "#0a0e14", dark: true }
-  };
-  function vdSolid(){ return VD_SOLID[VD.tpl] || null; }
-  function vdIsGlass(){ return Object.prototype.hasOwnProperty.call(VD_GLASS, VD.tpl) || !!VD_SOLID[VD.tpl]; }
-  function vdHexRgb(hex){ var n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
-  function vdShade(hex, f){
-    var c = vdHexRgb(hex).map(function(v){ return Math.max(0, Math.min(255, Math.round(f >= 0 ? v + (255 - v) * f : v * (1 + f)))); });
+  try {
+    QDS.favs = lsGet("kr_qds_favs", []) || [];
+    QDS.recent = lsGet("kr_qds_recent", []) || [];
+  } catch(e){}
+  var QDS_Q = null; /* quran-text.json data, loaded via loadQuranText() like every other module */
+  var QDS_CATS = [
+    ["luxury", "إسلامية فاخرة"], ["minimal", "بسيطة عصرية"], ["nature", "طبيعة سينمائية"],
+    ["arch", "عمارة إسلامية"], ["glass", "زجاجي"], ["royal", "أسود وذهبي ملكي"],
+    ["manu", "مخطوطات قديمة"], ["marble", "رخام"], ["nights", "ليالي روحانية"],
+    ["water", "ألوان مائية"], ["emb", "نقش بارز ثلاثي"], ["bot", "نباتية"],
+    ["ram", "رمضان والعيد"], ["mak", "مكة والمدينة"], ["modern", "فن عربي معاصر"],
+    ["fav", "المفضلة"], ["recent", "الأخيرة"]
+  ];
+  var DB = "assets/designer-bg/", PB = "assets/player-bg/";
+  function qT(id, cat, name, o){ o.id = id; o.cat = cat; o.name = name; return o; }
+  var QDS_TPLS = [
+    /* ---- Luxury Islamic ---- */
+    qT("lux-arch", "luxury", "قوس ملكي زمردي", { bg: { g: ["#0d5a39", "#052417", "#02120b"], a: 45 }, frame: "arch", ink: "#ffffff", accent: "#d9a92f", glow: "gold" }),
+    qT("lux-geo", "luxury", "زخرفة هندسية ملكية", { bg: { pattern: { base: ["#083b26", "#04190f"], pc: "#d9a92f", pa: 0.14 } }, frame: "double", ink: "#ffffff", accent: "#d9a92f" }),
+    qT("lux-dome", "luxury", "قبة ليلية ذهبية", { bg: { g: ["#101d3a", "#060a18"], a: 90 }, frame: "double", ink: "#f7ecd2", accent: "#d9a92f", dome: 1 }),
+    qT("lux-teal", "luxury", "مخمل أخضر مزرق", { bg: { g: ["#0a5c50", "#063f3a", "#021a16"], a: 45 }, frame: "corners", ink: "#ffffff", accent: "#e8c96a" }),
+    /* ---- Minimalist ---- */
+    qT("min-ivory", "minimal", "عاجي هادئ", { bg: { g: ["#faf6ec", "#f1e9d6"], a: 90 }, frame: "double", ink: "#17352a", accent: "#b8912a", light: 1 }),
+    qT("min-white", "minimal", "أبيض نقي", { bg: { g: ["#ffffff", "#f4f4f0"], a: 90 }, frame: "none", ink: "#1d2a24", accent: "#b8912a", light: 1 }),
+    qT("min-sand", "minimal", "رملي دافئ", { bg: { g: ["#efe3c8", "#e2d0a4"], a: 90 }, frame: "band", ink: "#3a2f1c", accent: "#8a6d1f", light: 1 }),
+    qT("min-charcoal", "minimal", "فحمي أنيق", { bg: { g: ["#2b2f36", "#17191d"], a: 90 }, frame: "none", ink: "#f5f1e6", accent: "#d9a92f" }),
+    qT("min-sage", "minimal", "مريمية ناعمة", { bg: { g: ["#dde7d4", "#c3d4b4"], a: 90 }, frame: "corners", ink: "#22391f", accent: "#5c7a3d", light: 1 }),
+    /* ---- Cinematic Nature ---- */
+    qT("nat-sunrise", "nature", "شروق الجبال", { bg: { img: DB + "nature-sunrise.jpg" }, frame: "double", ink: "#ffffff", accent: "#f3d98b", overlay: "vgrad" }),
+    qT("nat-valley", "nature", "وادٍ أخضر — زجاجي", { bg: { img: DB + "nature-valley.jpg" }, panel: "glass", frame: "none", ink: "#ffffff", accent: "#f3d98b" }),
+    qT("nat-forest", "nature", "غابة ضبابية", { bg: { img: DB + "nature-forest.jpg" }, frame: "none", ink: "#ffffff", accent: "#d9e8c9", overlay: "vgrad", pos: "bottom" }),
+    qT("nat-falls", "nature", "شلال الغابة", { bg: { img: DB + "nature-waterfall.jpg" }, panel: "band", frame: "none", ink: "#ffffff", accent: "#f3d98b" }),
+    qT("nat-reflect", "nature", "انعكاس الجبال — زجاجي", { bg: { img: DB + "nature-reflect.jpg" }, panel: "glass", frame: "none", ink: "#ffffff", accent: "#f3d98b" }),
+    qT("nat-sea", "nature", "غروب البحر", { bg: { img: PB + "nature-sea.jpg" }, frame: "corners", ink: "#ffffff", accent: "#f3d98b", overlay: "vgrad" }),
+    qT("nat-desert", "nature", "رمال ذهبية", { bg: { img: PB + "nature-desert.jpg" }, panel: "glass", frame: "none", ink: "#ffffff", accent: "#f3d98b" }),
+    /* ---- Islamic Architecture ---- */
+    qT("arch-dusk", "arch", "مسجد الغسق — قوس", { bg: { img: DB + "studio-arch-dusk.jpg" }, frame: "arch", ink: "#ffffff", accent: "#f3d98b", overlay: "vgrad" }),
+    qT("arch-dusk-glass", "arch", "مسجد الغسق — زجاجي", { bg: { img: DB + "studio-arch-dusk.jpg" }, panel: "glass", frame: "none", ink: "#ffffff", accent: "#f3d98b" }),
+    qT("arch-scene", "arch", "أفق المساجد", { bg: { scene: "dusk" }, frame: "double", ink: "#ffffff", accent: "#f3d98b" }),
+    qT("arch-hall", "arch", "أروقة مضيئة", { bg: { scene: "hall" }, frame: "arch", ink: "#f7ecd2", accent: "#d9a92f" }),
+    /* ---- Glassmorphism ---- */
+    qT("glass-lake", "glass", "زجاجي — بحيرة", { bg: { img: DB + "nature-reflect.jpg" }, panel: "glass", frame: "none", ink: "#0d2b1d", accent: "#8a6d1f", glassLight: 1 }),
+    qT("glass-sun", "glass", "زجاجي — شروق", { bg: { img: DB + "nature-sunrise.jpg" }, panel: "glass", frame: "none", ink: "#0d2b1d", accent: "#8a6d1f", glassLight: 1 }),
+    qT("glass-night", "glass", "زجاجي — نجوم", { bg: { img: DB + "nature-milkyway.jpg" }, panel: "glass", frame: "none", ink: "#ffffff", accent: "#f3d98b" }),
+    qT("glass-emerald", "glass", "زجاجي — زمردي", { bg: { g: ["#0d6a45", "#052a1a"], a: 45 }, panel: "glass", frame: "none", ink: "#ffffff", accent: "#f3d98b" }),
+    qT("glass-ivory", "glass", "زجاجي — عاجي", { bg: { g: ["#f3ecdc", "#e3d5b8"], a: 90 }, panel: "glass", frame: "none", ink: "#0d2b1d", accent: "#8a6d1f", glassLight: 1, light: 1 }),
+    /* ---- Royal Black & Gold ---- */
+    qT("royal-arch", "royal", "أسود ملكي — قوس ذهبي", { bg: { g: ["#1a1a1e", "#050506"], a: 45 }, frame: "arch", ink: "#f7ecd2", accent: "#d9a92f", glow: "gold" }),
+    qT("royal-geo", "royal", "أسود — زخرفة ذهبية", { bg: { pattern: { base: ["#141416", "#050506"], pc: "#d9a92f", pa: 0.18 } }, frame: "double", ink: "#f7ecd2", accent: "#d9a92f" }),
+    qT("royal-marble", "royal", "رخام أسود وذهب", { bg: { marble: "black" }, frame: "double", ink: "#f7ecd2", accent: "#d9a92f" }),
+    qT("royal-band", "royal", "أسود — أشرطة ملكية", { bg: { g: ["#191920", "#070708"], a: 90 }, frame: "band", ink: "#f7ecd2", accent: "#d9a92f" }),
+    /* ---- Vintage Manuscript ---- */
+    qT("manu-light", "manu", "مخطوط فاتح", { bg: { parch: "light" }, frame: "manu", ink: "#3d2c10", accent: "#8a6d1f", light: 1 }),
+    qT("manu-dark", "manu", "مخطوط عتيق داكن", { bg: { parch: "dark" }, frame: "manu", ink: "#f1e3bc", accent: "#c9a24d" }),
+    qT("manu-arch", "manu", "مخطوط — قوس تراثي", { bg: { parch: "light" }, frame: "arch", ink: "#3d2c10", accent: "#97702a", light: 1 }),
+    qT("manu-bot", "manu", "مخطوط — زوايا نباتية", { bg: { parch: "light" }, frame: "double", ink: "#3d2c10", accent: "#7d6a35", bot: "brown", light: 1 }),
+    /* ---- Marble ---- */
+    qT("marble-white", "marble", "رخام أبيض وذهب", { bg: { marble: "white" }, frame: "double", ink: "#26332b", accent: "#b8912a", light: 1 }),
+    qT("marble-black", "marble", "رخام أسود — قوس", { bg: { marble: "black" }, frame: "arch", ink: "#f7ecd2", accent: "#d9a92f" }),
+    qT("marble-emerald", "marble", "رخام زمردي", { bg: { marble: "emerald" }, frame: "double", ink: "#ffffff", accent: "#e8c96a" }),
+    qT("marble-rose", "marble", "رخام وردي", { bg: { marble: "rose" }, frame: "double", ink: "#4a2432", accent: "#b76e79", light: 1 }),
+    /* ---- Spiritual Nights ---- */
+    qT("night-crescent", "nights", "هلال وانعكاس البحر", { bg: { img: DB + "studio-crescent.jpg" }, frame: "corners", ink: "#ffffff", accent: "#f3d98b", overlay: "soft" }),
+    qT("night-milky", "nights", "درب التبانة", { bg: { img: DB + "nature-milkyway.jpg" }, frame: "double", ink: "#ffffff", accent: "#f3d98b", overlay: "vgrad" }),
+    qT("night-sea", "nights", "سماء الليل — زجاجي", { bg: { img: PB + "nature-night.jpg" }, panel: "glass", frame: "none", ink: "#ffffff", accent: "#f3d98b" }),
+    qT("night-stars", "nights", "نجوم وهلال — قوس", { bg: { stars: 1 }, frame: "arch", ink: "#ffffff", accent: "#f3d98b" }),
+    /* ---- Watercolor ---- */
+    qT("water-emerald", "water", "مائي زمردي", { bg: { water: ["#bfe3d0", "#5da885", "#1d6a41", "#f3d98b"] }, frame: "double", ink: "#0d2b1d", accent: "#8a6d1f", light: 1 }),
+    qT("water-sunset", "water", "مائي غروب", { bg: { water: ["#fbe3c2", "#f0a868", "#b85c48", "#5c3a5e"] }, frame: "none", ink: "#2c1a20", accent: "#8a5a1f", light: 1 }),
+    qT("water-blue", "water", "مائي سماوي", { bg: { water: ["#dceefb", "#7db3dd", "#2c5f8a", "#bcd6e8"] }, frame: "corners", ink: "#10283e", accent: "#2c5f8a", light: 1 }),
+    qT("water-rose", "water", "مائي وردي", { bg: { water: ["#fbe9ee", "#e5a3b8", "#a34a68", "#f3d98b"] }, frame: "band", ink: "#3d1622", accent: "#a34a68", light: 1 }),
+    /* ---- 3D Embossed ---- */
+    qT("emb-ivory", "emb", "بارز عاجي", { bg: { damask: ["#f7efdb", "#efe3c8"] }, frame: "double", ink: "#7a6435", accent: "#b8912a", fxDef: "emboss", light: 1 }),
+    qT("emb-sage", "emb", "بارز مريمي", { bg: { damask: ["#dfe8d2", "#ccd9ba"] }, frame: "double", ink: "#33502e", accent: "#5c7a3d", fxDef: "emboss", light: 1 }),
+    qT("emb-sand", "emb", "بارز رملي", { bg: { damask: ["#efe0bd", "#e6d09e"] }, frame: "corners", ink: "#6e5426", accent: "#97702a", fxDef: "emboss", light: 1 }),
+    qT("emb-blush", "emb", "بارز وردي", { bg: { damask: ["#f3e0da", "#ecd2cb"] }, frame: "double", ink: "#7c4356", accent: "#a34a68", fxDef: "emboss", light: 1 }),
+    /* ---- Botanical ---- */
+    qT("bot-cream", "bot", "أغصان على كريمي", { bg: { g: ["#faf4e3", "#f0e5cb"], a: 90 }, frame: "double", ink: "#274435", accent: "#7d9b76", bot: "green", light: 1 }),
+    qT("bot-lavender", "bot", "حقول اللافندر", { bg: { img: DB + "nature-lavender.jpg" }, panel: "band", frame: "none", ink: "#ffffff", accent: "#f3d98b" }),
+    qT("bot-olive", "bot", "زيتون ليلي", { bg: { g: ["#22402c", "#0e2417"], a: 45 }, frame: "corners", ink: "#f1eeda", accent: "#b7c48d", bot: "light" }),
+    qT("bot-forest", "bot", "غابة — لوحة فاتحة", { bg: { img: DB + "nature-forest.jpg" }, panel: "glass", frame: "none", ink: "#0d2b1d", accent: "#5c7a3d", glassLight: 1 }),
+    /* ---- Ramadan & Eid ---- */
+    qT("ram-crescent", "ram", "هلال وفوانيس", { bg: { img: DB + "studio-crescent.jpg" }, frame: "arch", ink: "#ffffff", accent: "#f3d98b", lanterns: 1, overlay: "soft" }),
+    qT("ram-lanterns", "ram", "ليلة الفوانيس", { bg: { stars: 1, hue: "#1b1440" }, frame: "double", ink: "#ffffff", accent: "#f3d98b", lanterns: 1 }),
+    qT("ram-dusk", "ram", "غسق رمضان", { bg: { img: DB + "studio-arch-dusk.jpg" }, frame: "band", ink: "#ffffff", accent: "#f3d98b", overlay: "vgrad", crescent: 1 }),
+    qT("ram-emerald", "ram", "ليلة زمردية", { bg: { pattern: { base: ["#0a3d27", "#03170d"], pc: "#d9a92f", pa: 0.10 } }, frame: "arch", ink: "#ffffff", accent: "#f3d98b", lanterns: 1 }),
+    /* ---- Makkah & Madinah ---- */
+    qT("mak-makkah", "mak", "الكعبة المشرفة", { bg: { img: DB + "studio-makkah.jpg" }, frame: "double", ink: "#ffffff", accent: "#f3d98b", overlay: "vgrad" }),
+    qT("mak-makkah-glass", "mak", "الحرم — زجاجي", { bg: { img: DB + "studio-makkah.jpg" }, panel: "glass", frame: "none", ink: "#ffffff", accent: "#f3d98b" }),
+    qT("mak-madinah", "mak", "القبة الخضراء — فجر", { bg: { img: DB + "studio-madinah.jpg" }, panel: "bandlight", frame: "none", ink: "#0d2b1d", accent: "#8a6d1f", light: 1 }),
+    qT("mak-madinah-arch", "mak", "المسجد النبوي — قوس", { bg: { img: DB + "studio-madinah.jpg" }, frame: "arch", ink: "#ffffff", accent: "#f3d98b", overlay: "topshade" }),
+    /* ---- Modern Arabic Art ---- */
+    qT("mod-geo-emerald", "modern", "هندسي معاصر — زمردي", { bg: { pattern: { base: ["#0e5c3f", "#083a27"], pc: "#f3d98b", pa: 0.30, big: 1 } }, frame: "none", ink: "#ffffff", accent: "#f3d98b" }),
+    qT("mod-geo-sunset", "modern", "هندسي معاصر — غروب", { bg: { pattern: { base: ["#c96f3b", "#7c2f3e"], pc: "#ffe9b8", pa: 0.26, big: 1 } }, frame: "corners", ink: "#ffffff", accent: "#ffe9b8" }),
+    qT("mod-duo", "modern", "ثنائي اللون", { bg: { duo: 1 }, frame: "double", ink: "#ffffff", accent: "#d9a92f" }),
+    qT("mod-swash", "modern", "انحناءات ذهبية", { bg: { swash: 1 }, frame: "corners", ink: "#f7ecd2", accent: "#d9a92f" })
+  ];
+  var QDS_BY_ID = {};
+  QDS_TPLS.forEach(function(t){ QDS_BY_ID[t.id] = t; });
+  function qdsTpl(){ return QDS_BY_ID[QDS.tpl] || QDS_TPLS[0]; }
+
+  /* ---------- small helpers ---------- */
+  function qdsHexRgb(hex){ var n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  function qdsShade(hex, f){
+    var c = qdsHexRgb(hex).map(function(v){ return Math.max(0, Math.min(255, Math.round(f >= 0 ? v + (255 - v) * f : v * (1 + f)))); });
     return "rgb(" + c.join(",") + ")";
   }
-  /* Vertical gradient of the current solid colour (lit top, shaded foot)
-     so the flat colour keeps a glassy depth behind the frost. */
-  function vdSolidFill(ctx, W, H){
-    var s = vdSolid(); if (!s) return false;
-    var g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, vdShade(s.c, 0.10)); g.addColorStop(0.5, s.c); g.addColorStop(1, vdShade(s.c, -0.12));
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    return true;
-  }
-  /* Embossed lettering «منقوش بارز» (v3.34): three passes through the
-     shared line drawer — dark shadow low-right, pale highlight top-left,
-     then the main fill — so the glyphs read as raised/engraved. Full
-     strength at font ≥40px, softened at 28–39px, off below 28px where
-     auto-shrunk long ranges would turn muddy. */
-  function vdTextPasses(size){
-    if (VD.fx !== "emboss" || size < 28) return [{ dx: 0, dy: 0, st: null }];
-    var k = size >= 40 ? 1 : 0.55;
-    var o = Math.max(1.5, size * 0.045) * (size >= 40 ? 1 : 0.8);
-    return [
-      { dx: o, dy: o * 1.25, st: "rgba(0,0,0," + (0.30 + 0.15 * k).toFixed(3) + ")" },
-      { dx: -o, dy: -o, st: "rgba(255,255,255," + (0.32 + 0.18 * k).toFixed(3) + ")" },
-      { dx: 0, dy: 0, st: null }
-    ];
-  }
-  function vdDrawLines(ctx, lines, cx, y0, lh, size, color){
-    var passes = vdTextPasses(size);
-    for (var i = 0; i < passes.length; i++){
-      ctx.fillStyle = passes[i].st || color;
-      var y = y0;
-      for (var j = 0; j < lines.length; j++){ ctx.fillText(lines[j], cx + passes[i].dx, y + passes[i].dy); y += lh; }
-    }
-  }
-  function vdFillSurahs(){
-    var sel = $("vdSurah"); if (!sel || sel.options.length) return;
-    SURAHS.forEach(function(s, i){
-      var o = document.createElement("option");
-      o.value = i + 1; o.textContent = (i + 1) + " — سورة " + s[0];
-      sel.appendChild(o);
-    });
-    sel.value = "2";
-    vdFillAyahs();
-  }
-  function vdFillAyahs(){
-    var n = parseInt(($("vdSurah") || {}).value, 10) || 1;
-    var count = SURAHS[n - 1][1];
-    ["vdFrom", "vdTo"].forEach(function(id){
-      var sel = $(id); if (!sel) return;
-      sel.innerHTML = "";
-      for (var i = 1; i <= count; i++){
-        var o = document.createElement("option");
-        o.value = i; o.textContent = "الآية " + arN(i);
-        sel.appendChild(o);
-      }
-    });
-    var dflt = n === 2 ? "255" : "1";
-    if ($("vdFrom")) $("vdFrom").value = dflt;
-    if ($("vdTo")) $("vdTo").value = dflt;
-  }
-  function vdRange(){
-    var s = parseInt(($("vdSurah") || {}).value, 10) || 1;
-    var count = SURAHS[s - 1][1];
-    var from = parseInt(($("vdFrom") || {}).value, 10) || 1;
-    var to = parseInt(($("vdTo") || {}).value, 10) || from;
-    from = Math.max(1, Math.min(count, from));
-    to = Math.max(1, Math.min(count, to));
-    if (to < from) to = from;
-    return { surah: s, from: from, to: to };
-  }
-  function vdBuildText(Q, s, from, to){
-    var parts = [];
-    for (var a = from; a <= to; a++){
-      var t = Q.s[s - 1][a - 1];
-      if (t) parts.push(t + " ﴿" + arN(a) + "﴾");
-    }
-    return parts.join(" ");
-  }
-  function vdRefText(s, from, to){
-    if (from === to) return "سورة " + SURAHS[s - 1][0] + " — الآية " + arN(from);
-    return "سورة " + SURAHS[s - 1][0] + " — الآيات " + arN(from) + " – " + arN(to);
-  }
-  function vdLoadImg(url){
-    if (VD.imgCache[url]) return Promise.resolve(VD.imgCache[url]);
-    return new Promise(function(res, rej){
-      var im = new Image();
-      im.onload = function(){ VD.imgCache[url] = im; res(im); };
-      im.onerror = rej;
-      im.src = url;
-    });
-  }
-  function vdRoundRect(ctx, x, y, w, h, r){
+  function qdsRR(ctx, x, y, w, h, r){
     ctx.beginPath();
     ctx.moveTo(x + r, y);
     ctx.arcTo(x + w, y, x + w, y + h, r);
@@ -10582,644 +10703,1337 @@ window.KR_V327 = {
     ctx.arcTo(x, y, x + w, y, r);
     ctx.closePath();
   }
-  function vdCover(ctx, img, W, H){
-    var sc = Math.max(W / img.width, H / img.height);
+  function qdsCover(ctx, img, W, H, zoom, dx, dy){
+    var sc = Math.max(W / img.width, H / img.height) * (zoom || 1);
     var dw = img.width * sc, dh = img.height * sc;
-    ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    ctx.drawImage(img, (W - dw) / 2 + (dx || 0), (H - dh) / 2 + (dy || 0), dw, dh);
   }
-  function vdEmeraldNight(ctx, W, H){
-    var g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, "#0b4630"); g.addColorStop(0.55, "#052417"); g.addColorStop(1, "#02120b");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    var rg = ctx.createRadialGradient(W * 0.82, H * 0.06, 40, W * 0.82, H * 0.06, W * 0.75);
-    rg.addColorStop(0, "rgba(217,169,47,.38)"); rg.addColorStop(1, "rgba(217,169,47,0)");
-    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
-    var rg2 = ctx.createRadialGradient(W * 0.1, H * 0.95, 40, W * 0.1, H * 0.95, W * 0.7);
-    rg2.addColorStop(0, "rgba(38,140,95,.30)"); rg2.addColorStop(1, "rgba(38,140,95,0)");
-    ctx.fillStyle = rg2; ctx.fillRect(0, 0, W, H);
+  function qdsLoadImg(url){
+    if (QDS.imgCache[url]) return Promise.resolve(QDS.imgCache[url]);
+    return new Promise(function(res, rej){
+      var im = new Image();
+      im.onload = function(){ QDS.imgCache[url] = im; res(im); };
+      im.onerror = rej;
+      im.src = url;
+    });
   }
-  /* Frosted-glass source: the background drawn tiny twice — upscaling it back
-     is a real blur on every engine (ctx.filter='blur()' is only a bonus pass). */
-  function vdBlurredBg(W, H, bgImg){
-    var f = 0.06;
-    var off = document.createElement("canvas");
-    off.width = Math.max(2, Math.round(W * f)); off.height = Math.max(2, Math.round(H * f));
-    var octx = off.getContext("2d");
-    if (!vdSolidFill(octx, off.width, off.height)){
-      if (bgImg) vdCover(octx, bgImg, off.width, off.height);
-      else vdEmeraldNight(octx, off.width, off.height);
-    }
-    var off2 = document.createElement("canvas");
-    off2.width = Math.max(2, Math.round(off.width * 0.55)); off2.height = Math.max(2, Math.round(off.height * 0.55));
-    var o2 = off2.getContext("2d");
-    o2.imageSmoothingEnabled = true;
-    o2.drawImage(off, 0, 0, off2.width, off2.height);
-    return off2;
+  /* deterministic pseudo-random per template so designs are stable */
+  function qdsRand(seed){
+    var s = seed || 7;
+    return function(){ s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
   }
-  function vdPaintClassic(ctx, W, H, bgImg, lay){
-    if (bgImg){
-      vdCover(ctx, bgImg, W, H);
-      var g2 = ctx.createLinearGradient(0, 0, 0, H);
-      g2.addColorStop(0, "rgba(3,25,15,.45)"); g2.addColorStop(1, "rgba(3,25,15,.88)");
-      ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
-    } else {
-      var g = ctx.createLinearGradient(0, 0, W, H);
-      g.addColorStop(0, "#0d6a45"); g.addColorStop(1, "#052a1a");
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      var rg = ctx.createRadialGradient(W * 0.85, H * 0.05, 60, W * 0.85, H * 0.05, 620);
-      rg.addColorStop(0, "rgba(217,169,47,.35)"); rg.addColorStop(1, "rgba(217,169,47,0)");
-      ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
-    }
-    ctx.strokeStyle = "#d9a92f"; ctx.lineWidth = 6; ctx.strokeRect(36, 36, W - 72, H - 72);
-    ctx.lineWidth = 2; ctx.strokeRect(56, 56, W - 112, H - 112);
-    ctx.textAlign = "center"; ctx.direction = "rtl";
-    ctx.fillStyle = "#f3d98b";
-    ctx.font = "700 44px 'Noto Kufi Arabic', sans-serif";
-    ctx.fillText("خير رفيق", W / 2, 140);
-    ctx.font = "400 26px 'Noto Kufi Arabic', sans-serif";
-    ctx.fillStyle = "rgba(255,255,255,.75)";
-    ctx.fillText("Khair Rafeeq", W / 2, 190);
-    ctx.fillStyle = "#d9a92f"; ctx.fillRect(W / 2 - 90, 224, 180, 4);
-    ctx.font = lay.size + "px 'Amiri Quran','Amiri',serif";
-    var y = Math.max(330, (H - lay.totalH) / 2 + 60);
-    vdDrawLines(ctx, lay.lines, W / 2, y, lay.lh, lay.size, VD.color || "#ffffff");
-    ctx.font = "700 32px 'Noto Kufi Arabic', sans-serif";
-    ctx.fillStyle = "#f3d98b";
-    ctx.fillText(lay.ref, W / 2, H - 240);
-    ctx.font = "400 25px 'Noto Kufi Arabic', sans-serif";
-    ctx.fillStyle = "rgba(255,255,255,.65)";
-    ctx.fillText("صدقة جارية — شاركها تؤجر", W / 2, H - 110);
-  }
-  function vdPaintGlass(ctx, W, H, bgImg, lay){
-    var solid = vdSolid();
-    if (solid) vdSolidFill(ctx, W, H);
-    else if (bgImg) vdCover(ctx, bgImg, W, H);
-    else vdEmeraldNight(ctx, W, H);
-    var px = 60, py = 96, pw = W - 120, ph = H - 192, r = 48;
-    ctx.save();
-    ctx.shadowColor = "rgba(0,0,0,.38)"; ctx.shadowBlur = 46; ctx.shadowOffsetY = 14;
-    vdRoundRect(ctx, px, py, pw, ph, r);
-    ctx.fillStyle = "rgba(10,30,20,.20)";
-    ctx.fill();
-    ctx.restore();
-    var frost = vdBlurredBg(W, H, bgImg);
-    ctx.save();
-    vdRoundRect(ctx, px, py, pw, ph, r); ctx.clip();
-    ctx.imageSmoothingEnabled = true;
-    ctx.drawImage(frost, 0, 0, W, H);
-    try { ctx.filter = "blur(8px)"; ctx.drawImage(frost, 0, 0, W, H); ctx.filter = "none"; } catch(e){}
-    ctx.fillStyle = solid ? (solid.dark ? "rgba(255,255,255,.10)" : "rgba(255,255,255,.30)")
-                          : (bgImg ? "rgba(255,255,255,.24)" : "rgba(255,255,255,.36)");
-    ctx.fillRect(px, py, pw, ph);
-    var sheen = ctx.createLinearGradient(0, py, 0, py + ph * 0.55);
-    sheen.addColorStop(0, "rgba(255,255,255,.22)"); sheen.addColorStop(1, "rgba(255,255,255,0)");
-    ctx.fillStyle = sheen; ctx.fillRect(px, py, pw, ph * 0.55);
-    ctx.restore();
-    vdRoundRect(ctx, px, py, pw, ph, r);
-    ctx.strokeStyle = "rgba(255,255,255,.65)"; ctx.lineWidth = 2; ctx.stroke();
-    vdRoundRect(ctx, px + 5, py + 5, pw - 10, ph - 10, r - 5);
-    ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.lineWidth = 1; ctx.stroke();
-    /* Dark solids keep a dark-glass panel, so their lettering scheme flips
-       to the pale set; light solids and photo glass keep the dark set. */
-    var pal = (solid && solid.dark)
-      ? { head: "#f3d98b", sub: "rgba(255,255,255,.70)", div: "#d9a92f", ayah: "#ffffff", ref: "#f3d98b", foot: "rgba(255,255,255,.65)" }
-      : { head: "#0b3d27", sub: "rgba(11,61,39,.55)", div: "#b8912a", ayah: "#0d2b1d", ref: "#8a6d1f", foot: "rgba(11,61,39,.62)" };
-    ctx.textAlign = "center"; ctx.direction = "rtl";
-    ctx.fillStyle = pal.head;
-    ctx.font = "700 42px 'Noto Kufi Arabic', sans-serif";
-    ctx.fillText("خير رفيق", W / 2, py + 92);
-    ctx.font = "400 24px 'Noto Kufi Arabic', sans-serif";
-    ctx.fillStyle = pal.sub;
-    ctx.fillText("Khair Rafeeq", W / 2, py + 134);
-    ctx.fillStyle = pal.div; ctx.fillRect(W / 2 - 75, py + 158, 150, 4);
-    ctx.font = lay.size + "px 'Amiri Quran','Amiri',serif";
-    var textTop = py + 196, textBottom = py + ph - 196;
-    var y = textTop + Math.max(0, (textBottom - textTop - lay.totalH) / 2) + lay.size * 0.92;
-    vdDrawLines(ctx, lay.lines, W / 2, y, lay.lh, lay.size, VD.color || pal.ayah);
-    ctx.font = "700 30px 'Noto Kufi Arabic', sans-serif";
-    ctx.fillStyle = pal.ref;
-    ctx.fillText(lay.ref, W / 2, py + ph - 118);
-    ctx.font = "400 24px 'Noto Kufi Arabic', sans-serif";
-    ctx.fillStyle = pal.foot;
-    ctx.fillText("صدقة جارية — شاركها تؤجر", W / 2, py + ph - 60);
-  }
-  function vdDraw(text, ref){
-    var W = 1080, BASE_H = 1350, MAX_H = 4800;
-    var glass = vdIsGlass();
-    var bgUrl = glass ? VD_GLASS[VD.tpl] : (VD_BG[VD.tpl] || null);
-    var maxW = glass ? W - 240 : W - 220;
-    var reserve = glass ? 600 : 640;
-    var mc = document.createElement("canvas").getContext("2d");
-    var size = Math.max(24, Math.min(84, 64 + VD.fontOff));
-    function wrapAt(sz){
-      mc.font = sz + "px 'Amiri Quran','Amiri',serif";
-      var ls = wrapLines(mc, text, maxW);
-      return { lines: ls, lh: sz * 1.9, totalH: ls.length * sz * 1.9 };
-    }
-    var fit = wrapAt(size);
-    while (fit.totalH > BASE_H - reserve && size > 20){ size -= 2; fit = wrapAt(size); }
-    var H = BASE_H;
-    if (fit.totalH > BASE_H - reserve){
-      H = Math.min(MAX_H, BASE_H + Math.ceil(fit.totalH - (BASE_H - reserve)) + 24);
-      while (fit.totalH > H - reserve && size > 16){ size -= 2; fit = wrapAt(size); }
-    }
-    var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-    var ctx = cv.getContext("2d");
-    var lay = { size: size, lines: fit.lines, lh: fit.lh, totalH: fit.totalH, ref: ref };
-    function paint(bgImg){
-      if (glass) vdPaintGlass(ctx, W, H, bgImg, lay);
-      else vdPaintClassic(ctx, W, H, bgImg, lay);
-      return cv;
-    }
-    if (bgUrl){
-      return vdLoadImg(bgUrl).then(function(im){ return paint(im); }).catch(function(){ return paint(null); });
-    }
-    return Promise.resolve(paint(null));
-  }
-  var vdTimer = null;
-  function vdRender(){
-    var r = vdRange();
-    if (typeof loadQuranText !== "function") return;
-    loadQuranText().then(function(Q){
-      var text = vdBuildText(Q, r.surah, r.from, r.to);
-      if (!text) return;
-      var ref = vdRefText(r.surah, r.from, r.to);
-      return vdDraw(text, ref).then(function(cv){
-        cv.toBlob(function(blob){
-          VD.blob = blob;
-          var img = $("vdPreview");
-          if (img._url) URL.revokeObjectURL(img._url);
-          img._url = URL.createObjectURL(blob);
-          img.src = img._url;
-          img.style.display = "block";
-          $("vdStatus").textContent = "المعاينة جاهزة — اضغط «اعمل البطاقة وشاركها» للمشاركة أو التنزيل.";
-        }, "image/png");
-      });
-    }).catch(function(){ $("vdStatus").textContent = "تعذّر تحميل نص المصحف — تحقق من الاتصال."; });
-  }
-  function vdSchedule(){ clearTimeout(vdTimer); vdTimer = setTimeout(vdRender, 300); }
-  function vdSyncRangeUI(){
-    var r = vdRange();
-    if ($("vdFrom")) $("vdFrom").value = r.from;
-    if ($("vdTo")) $("vdTo").value = r.to;
-  }
-  on("vdSurah", "change", function(){ vdFillAyahs(); vdSchedule(); });
-  on("vdFrom", "change", function(){ vdSyncRangeUI(); vdSchedule(); });
-  on("vdTo", "change", function(){ vdSyncRangeUI(); vdSchedule(); });
-  on("vdFont", "input", function(){
-    VD.fontOff = parseInt(this.value, 10) || 0;
-    $("vdFontLbl").textContent = VD.fontOff === 0 ? "تلقائي" : (VD.fontOff > 0 ? "+" : "-") + arN(Math.abs(VD.fontOff));
-    vdSchedule();
-  });
-  var vdTpls = $("vdTpls");
-  if (vdTpls) vdTpls.addEventListener("click", function(e){
-    var b = e.target.closest("[data-vdtpl]"); if (!b) return;
-    VD.tpl = b.getAttribute("data-vdtpl");
-    vdTpls.querySelectorAll(".chipbtn").forEach(function(x){ x.classList.toggle("on", x === b); });
-    vdSchedule();
-  });
-  function vdSyncChips(box, attr, val){
-    if (!box) return;
-    box.querySelectorAll(".chipbtn").forEach(function(x){ x.classList.toggle("on", (x.getAttribute(attr) || "") === val); });
-  }
-  /* Shared text colour (v3.34): one choice for image + video. The video
-     box keeps its own smaller chip row; both rows write the same state. */
-  var vdColors = $("vdColors");
-  if (vdColors) vdColors.addEventListener("click", function(e){
-    var b = e.target.closest("[data-vdcolor]"); if (!b) return;
-    VD.color = b.getAttribute("data-vdcolor") || "";
-    vdSyncChips(vdColors, "data-vdcolor", VD.color);
-    if (typeof VV !== "undefined"){
-      VV.color = VD.color || "#ffffff";
-      vdSyncChips($("vvColors"), "data-vvcolor", VV.color);
-    }
-    vdSchedule();
-  });
-  var vdFxBox = $("vdFx");
-  if (vdFxBox) vdFxBox.addEventListener("click", function(e){
-    var b = e.target.closest("[data-vdfx]"); if (!b) return;
-    VD.fx = b.getAttribute("data-vdfx") || "flat";
-    vdSyncChips(vdFxBox, "data-vdfx", VD.fx);
-    vdSchedule();
-  });
-  on("vdMake", "click", function(){
-    if (!VD.blob){ vdRender(); say("جارٍ تجهيز البطاقة…"); return; }
-    try {
-      shareBlob = VD.blob;
-      var img = $("shareImg");
-      if (img._url) URL.revokeObjectURL(img._url);
-      img._url = URL.createObjectURL(VD.blob);
-      img.src = img._url;
-      $("shareModal").classList.add("show");
-    } catch(e){ say("تعذّرت المشاركة هنا"); }
-  });
-  function initVerseDesigner(){ vdFillSurahs(); vdSchedule(); }
+  function qdsSeed(str){ var h = 0; for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 100000; return h + 11; }
 
-  /* ============ 4b. Ayah video maker (v3.33) ============
-     «فيديو» mode of the verse designer: the same surah/ayah-range picker,
-     template chips and font slider as the image mode, rendered as a
-     vertical 1080×1920 motion card — Ken Burns over photo backgrounds,
-     pre-rendered glass/emerald backgrounds, gentle text fade-in — and
-     recorded with MediaRecorder over canvas.captureStream(30).
-     Optional audio: the current reciter's surah file (from its start)
-     captured through a MediaElementSource graph on #audioEl. The graph
-     is created lazily on first use, passes through to destination (so
-     normal playback stays audible) and the element's crossOrigin is
-     set only for the capture session, then removed — the mp3quran CDN
-     is CORS-open (Access-Control-Allow-Origin: *). */
-  var VV = { mode: "image", color: "#ffffff", dur: 15, audio: "silent", busy: false,
-             blob: null, url: null, mime: "", actx: null, srcNode: null, destNode: null };
-  function vvSupported(){
-    var cv = $("vvCanvas");
-    return !!(window.MediaRecorder && cv && typeof cv.captureStream === "function");
+  /* ---------- background painters ---------- */
+  function qdsGrad(ctx, W, H, stops, ang){
+    var rad = (ang || 90) * Math.PI / 180;
+    var x0 = W / 2 - Math.cos(rad) * W, y0 = H / 2 - Math.sin(rad) * H;
+    var x1 = W / 2 + Math.cos(rad) * W, y1 = H / 2 + Math.sin(rad) * H;
+    var g = ctx.createLinearGradient(x0, y0, x1, y1);
+    stops.forEach(function(c, i){ g.addColorStop(i / (stops.length - 1), c); });
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   }
-  function vvMime(){
-    var cands = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4"];
-    for (var i = 0; i < cands.length; i++){
-      try { if (MediaRecorder.isTypeSupported(cands[i])) return cands[i]; } catch(e){}
+  function qdsStar8(ctx, cx, cy, r, color){
+    ctx.save(); ctx.translate(cx, cy); ctx.fillStyle = color; ctx.beginPath();
+    for (var k = 0; k < 8; k++){
+      ctx.save(); ctx.rotate(k * Math.PI / 4);
+      ctx.rect(-r * 0.36, -r * 0.36, r * 0.72, r * 0.72); ctx.restore();
+      ctx.save(); ctx.rotate(k * Math.PI / 4 + Math.PI / 8);
+      ctx.moveTo(0, -r); ctx.lineTo(r * 0.28, 0); ctx.lineTo(0, r); ctx.lineTo(-r * 0.28, 0); ctx.closePath(); ctx.restore();
     }
-    return "";
+    ctx.fill(); ctx.restore();
   }
-  function vvExt(){ return VV.mime.indexOf("mp4") >= 0 ? "mp4" : "webm"; }
-  function vvSetNote(){
-    var n = $("vvNote"); if (!n) return;
-    if (!vvSupported()){
-      n.textContent = "⚠️ المتصفح أو التطبيق الحالي لا يدعم إنشاء الفيديو — جرّب فتح «خير رفيق» في متصفح كروم حديث.";
-      var b = $("vvMake"); if (b) b.disabled = true;
+  function qdsPatternTile(pc, big){
+    var s = big ? 190 : 120;
+    var c = document.createElement("canvas"); c.width = s; c.height = s;
+    var x = c.getContext("2d");
+    x.strokeStyle = pc; x.fillStyle = pc; x.lineWidth = big ? 3 : 2;
+    x.save(); x.translate(s / 2, s / 2); x.rotate(Math.PI / 4);
+    x.strokeRect(-s * 0.30, -s * 0.30, s * 0.60, s * 0.60); x.restore();
+    x.beginPath(); x.arc(s / 2, s / 2, s * 0.16, 0, 7); x.stroke();
+    [[0, 0], [s, 0], [0, s], [s, s]].forEach(function(p){
+      x.save(); x.translate(p[0], p[1]); x.rotate(Math.PI / 4);
+      x.strokeRect(-s * 0.20, -s * 0.20, s * 0.40, s * 0.40); x.restore();
+    });
+    qdsStar8(x, s / 2, s / 2, s * 0.07, pc);
+    return c;
+  }
+  function qdsPaintPattern(ctx, W, H, p){
+    qdsGrad(ctx, W, H, p.base, 45);
+    var tile = qdsPatternTile(p.pc, p.big);
+    ctx.save(); ctx.globalAlpha = p.pa;
+    var pat = ctx.createPattern(tile, "repeat");
+    ctx.fillStyle = pat; ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+    var rg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.2, W / 2, H / 2, Math.max(W, H) * 0.75);
+    rg.addColorStop(0, "rgba(0,0,0,0)"); rg.addColorStop(1, "rgba(0,0,0,.35)");
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  }
+  function qdsPaintMarble(ctx, W, H, tone){
+    var bases = { white: ["#fdfcf9", "#efeae0"], black: ["#1b1b1f", "#08080a"], emerald: ["#0d5a39", "#04231a"], rose: ["#f6e7e2", "#ecd3cc"] };
+    var vein = { white: "rgba(150,130,90,", black: "rgba(217,169,47,", emerald: "rgba(232,201,106,", rose: "rgba(183,110,121," }[tone];
+    var b = bases[tone] || bases.white;
+    qdsGrad(ctx, W, H, b, 45);
+    var rnd = qdsRand(qdsSeed("marble" + tone));
+    ctx.lineCap = "round";
+    for (var i = 0; i < 26; i++){
+      var x = rnd() * W, y = rnd() * H, gold = rnd() > 0.72;
+      ctx.strokeStyle = vein + (gold ? 0.5 : 0.16) + ")";
+      ctx.lineWidth = gold ? 2.2 : (1 + rnd() * 2.4);
+      ctx.beginPath(); ctx.moveTo(x, y);
+      var steps = 5 + (rnd() * 5 | 0);
+      for (var s2 = 0; s2 < steps; s2++){ x += (rnd() - 0.35) * W * 0.22; y += rnd() * H * 0.16; ctx.lineTo(x, y); }
+      ctx.stroke();
+    }
+    var rg = ctx.createRadialGradient(W * 0.3, H * 0.2, 60, W * 0.3, H * 0.2, Math.max(W, H));
+    rg.addColorStop(0, "rgba(255,255,255,.14)"); rg.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  }
+  function qdsPaintWater(ctx, W, H, pal){
+    ctx.fillStyle = pal[0]; ctx.fillRect(0, 0, W, H);
+    var off = document.createElement("canvas");
+    var f = 0.08; off.width = Math.max(4, W * f); off.height = Math.max(4, H * f);
+    var o = off.getContext("2d");
+    o.fillStyle = pal[0]; o.fillRect(0, 0, off.width, off.height);
+    var rnd = qdsRand(qdsSeed(pal.join("")));
+    for (var i = 0; i < 46; i++){
+      var cx = rnd() * off.width, cy = rnd() * off.height, r = (0.10 + rnd() * 0.30) * off.width;
+      var g = o.createRadialGradient(cx, cy, 0, cx, cy, r);
+      var col = pal[1 + (rnd() * (pal.length - 1) | 0)];
+      g.addColorStop(0, col); g.addColorStop(1, "rgba(255,255,255,0)");
+      o.globalAlpha = 0.25 + rnd() * 0.4;
+      o.fillStyle = g; o.beginPath(); o.arc(cx, cy, r, 0, 7); o.fill();
+    }
+    o.globalAlpha = 1;
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(off, 0, 0, W, H);
+    ctx.drawImage(off, 0, 0, W, H);
+  }
+  function qdsPaintParch(ctx, W, H, tone){
+    var dark = tone === "dark";
+    qdsGrad(ctx, W, H, dark ? ["#4a3418", "#3a2a16"] : ["#efdfb4", "#e2cd96"], 90);
+    ctx.fillStyle = dark ? "#43331b" : "#ead9a8"; ctx.fillRect(0, 0, W, H);
+    var rnd = qdsRand(qdsSeed("parch" + tone));
+    for (var i = 0; i < 2600; i++){
+      ctx.fillStyle = "rgba(" + (dark ? "20,12,4" : "120,90,40") + "," + (rnd() * 0.07) + ")";
+      ctx.fillRect(rnd() * W, rnd() * H, 1 + rnd() * 3, 1 + rnd() * 3);
+    }
+    var vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.max(W, H) * 0.72);
+    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, dark ? "rgba(0,0,0,.42)" : "rgba(101,72,20,.30)");
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  }
+  function qdsPaintStars(ctx, W, H, hue){
+    qdsGrad(ctx, W, H, [hue || "#0a1430", "#05070f"], 90);
+    var rnd = qdsRand(qdsSeed("stars"));
+    for (var i = 0; i < 240; i++){
+      var r = rnd() * 1.9 + 0.4;
+      ctx.fillStyle = "rgba(255,255,255," + (0.25 + rnd() * 0.7) + ")";
+      ctx.beginPath(); ctx.arc(rnd() * W, rnd() * H * 0.8, r, 0, 7); ctx.fill();
+    }
+    qdsCrescent(ctx, W * 0.78, H * 0.13, Math.min(W, H) * 0.055, "#f3d98b");
+  }
+  function qdsCrescent(ctx, cx, cy, r, color){
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.beginPath(); ctx.arc(cx + r * 0.42, cy - r * 0.22, r * 0.86, 0, 7); ctx.fill();
+    ctx.restore();
+    ctx.save();
+    ctx.strokeStyle = color; ctx.globalAlpha = 0.9;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke();
+    ctx.restore();
+  }
+  function qdsPaintScene(ctx, W, H, kind){
+    if (kind === "hall"){
+      qdsGrad(ctx, W, H, ["#0c3a2e", "#04160f"], 90);
+      var rg = ctx.createRadialGradient(W / 2, H * 0.1, 40, W / 2, H * 0.1, W * 0.9);
+      rg.addColorStop(0, "rgba(243,217,139,.35)"); rg.addColorStop(1, "rgba(243,217,139,0)");
+      ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(2,12,8,.55)";
+      var n = 5, aw = W / n;
+      for (var i = 0; i < n; i++){
+        var x = i * aw + aw * 0.16, w = aw * 0.68, top = H * 0.16, bot = H;
+        ctx.beginPath();
+        ctx.moveTo(x, bot); ctx.lineTo(x, top + w * 0.4);
+        ctx.quadraticCurveTo(x + w / 2, top - w * 0.28, x + w, top + w * 0.4);
+        ctx.lineTo(x + w, bot); ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle = "rgba(217,169,47,.20)"; ctx.fillRect(0, H * 0.86, W, H * 0.14);
       return;
     }
-    if (VV.audio === "reciter"){
-      var r = RECITERS[reciterKey];
-      n.textContent = "سيُرفق صوت تلاوة سورة " + SURAHS[vdRange().surah - 1][0] + " من بدايتها بصوت " + (r ? r.name : "") + " — يحتاج اتصالًا بالإنترنت، ويُسمَع الصوت أثناء الإنشاء.";
-    } else {
-      n.textContent = "فيديو عمودي ١٠٨٠×١٩٢٠ مناسب للحالة والريلز — بدون صوت.";
+    /* dusk skyline */
+    qdsGrad(ctx, W, H, ["#2b4a6b", "#c96f3b", "#3a2438"], 90);
+    var rg2 = ctx.createRadialGradient(W * 0.5, H * 0.62, 30, W * 0.5, H * 0.62, W * 0.55);
+    rg2.addColorStop(0, "rgba(255,190,90,.55)"); rg2.addColorStop(1, "rgba(255,190,90,0)");
+    ctx.fillStyle = rg2; ctx.fillRect(0, 0, W, H);
+    qdsDomeSilhouette(ctx, W, H, "rgba(10,10,18,.88)", H * 0.80);
+  }
+  function qdsDomeSilhouette(ctx, W, H, color, baseY){
+    ctx.save(); ctx.fillStyle = color;
+    var y = baseY;
+    ctx.fillRect(0, y, W, H - y);
+    function dome(cx, r, hgt){
+      ctx.beginPath();
+      ctx.moveTo(cx - r, y);
+      ctx.quadraticCurveTo(cx - r, y - hgt * 0.75, cx, y - hgt);
+      ctx.quadraticCurveTo(cx + r, y - hgt * 0.75, cx + r, y);
+      ctx.closePath(); ctx.fill();
+      ctx.fillRect(cx - 2, y - hgt - r * 0.30, 4, r * 0.30);
+      ctx.beginPath(); ctx.arc(cx, y - hgt - r * 0.32, r * 0.07, 0, 7); ctx.fill();
+    }
+    function minaret(x, hgt, w){
+      ctx.fillRect(x - w / 2, y - hgt, w, hgt);
+      ctx.beginPath();
+      ctx.moveTo(x - w * 0.9, y - hgt); ctx.lineTo(x, y - hgt - w * 1.5); ctx.lineTo(x + w * 0.9, y - hgt);
+      ctx.closePath(); ctx.fill();
+      ctx.fillRect(x - w * 0.85, y - hgt * 0.62, w * 1.7, w * 0.22);
+    }
+    dome(W * 0.5, W * 0.20, H * 0.17);
+    dome(W * 0.22, W * 0.11, H * 0.10);
+    dome(W * 0.78, W * 0.11, H * 0.10);
+    minaret(W * 0.08, H * 0.30, W * 0.022);
+    minaret(W * 0.92, H * 0.30, W * 0.022);
+    ctx.restore();
+  }
+  function qdsPaintDamask(ctx, W, H, stops){
+    qdsGrad(ctx, W, H, stops, 90);
+    var tile = qdsPatternTile("#8a7a4a", false);
+    ctx.save(); ctx.globalAlpha = 0.05;
+    ctx.fillStyle = ctx.createPattern(tile, "repeat"); ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,.28)"; ctx.shadowBlur = 60; ctx.shadowOffsetY = 0;
+    ctx.strokeStyle = "rgba(0,0,0,.10)"; ctx.lineWidth = 26;
+    ctx.strokeRect(13, 13, W - 26, H - 26);
+    ctx.restore();
+    ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 2;
+    ctx.strokeRect(30, 30, W - 60, H - 60);
+  }
+  function qdsPaintBotanical(ctx, ctx2, W, H, mode){
+    /* corner branches with leaves */
+    var cols = mode === "light" ? ["rgba(230,238,200,.85)", "rgba(183,196,141,.8)"]
+             : mode === "brown" ? ["rgba(125,106,53,.55)", "rgba(90,74,32,.5)"]
+             : ["rgba(95,130,90,.55)", "rgba(125,155,118,.5)"];
+    var rnd = qdsRand(qdsSeed("bot" + mode));
+    function branch(x0, y0, ang, len, flip){
+      ctx2.save(); ctx2.translate(x0, y0); ctx2.scale(flip, 1); ctx2.rotate(ang);
+      ctx2.strokeStyle = cols[1]; ctx2.lineWidth = Math.max(2, W * 0.004); ctx2.lineCap = "round";
+      ctx2.beginPath(); ctx2.moveTo(0, 0);
+      ctx2.quadraticCurveTo(len * 0.4, -len * 0.16, len, -len * 0.08);
+      ctx2.stroke();
+      var leaves = 7;
+      for (var i = 1; i <= leaves; i++){
+        var t = i / leaves, lx = len * t, ly = -len * 0.16 * t * (1 - t) * 2 - len * 0.08 * t;
+        var lr = len * 0.16 * (1 - t * 0.5);
+        for (var s = -1; s <= 1; s += 2){
+          ctx2.save(); ctx2.translate(lx, ly); ctx2.rotate(s * 0.7 + (rnd() - 0.5) * 0.3);
+          ctx2.fillStyle = cols[0];
+          ctx2.beginPath(); ctx2.ellipse(lr * 0.55, 0, lr * 0.55, lr * 0.20, 0, 0, 7); ctx2.fill();
+          ctx2.restore();
+        }
+      }
+      ctx2.restore();
+    }
+    var L = Math.min(W, H) * 0.42;
+    branch(-10, -10, 0.5, L, 1);
+    branch(W + 10, -10, -0.5 + Math.PI, L, -1);
+    branch(-10, H + 10, -0.5, L * 0.8, 1);
+    branch(W + 10, H + 10, 0.5 + Math.PI, L * 0.8, -1);
+  }
+  function qdsPaintDuo(ctx, W, H){
+    qdsGrad(ctx, W, H, ["#0d5a39", "#052417"], 45);
+    ctx.save();
+    ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(W, 0); ctx.lineTo(W, H); ctx.closePath();
+    ctx.fillStyle = "#f3ecdc"; ctx.fill();
+    ctx.restore();
+    ctx.save(); ctx.globalAlpha = 0.16;
+    var tile = qdsPatternTile("#d9a92f", true);
+    ctx.fillStyle = ctx.createPattern(tile, "repeat"); ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(W * 0.5, H * 0.30, Math.min(W, H) * 0.16, 0, 7);
+    ctx.fillStyle = "rgba(217,169,47,.9)"; ctx.fill();
+    ctx.beginPath(); ctx.arc(W * 0.5, H * 0.30, Math.min(W, H) * 0.115, 0, 7);
+    ctx.fillStyle = "#0d5a39"; ctx.fill();
+  }
+  function qdsPaintSwash(ctx, W, H){
+    qdsGrad(ctx, W, H, ["#0a3d33", "#04150f"], 45);
+    var rnd = qdsRand(qdsSeed("swash"));
+    ctx.lineCap = "round";
+    for (var i = 0; i < 9; i++){
+      ctx.strokeStyle = "rgba(217,169,47," + (0.10 + rnd() * 0.22) + ")";
+      ctx.lineWidth = 3 + rnd() * 15;
+      ctx.beginPath();
+      var y = H * (0.08 + rnd() * 0.84);
+      ctx.moveTo(-W * 0.1, y);
+      ctx.bezierCurveTo(W * 0.3, y - H * 0.22 * (rnd() - 0.3), W * 0.7, y + H * 0.22 * (rnd() - 0.3), W * 1.1, y - H * 0.06);
+      ctx.stroke();
+    }
+    var rg = ctx.createRadialGradient(W * 0.8, H * 0.1, 30, W * 0.8, H * 0.1, W * 0.8);
+    rg.addColorStop(0, "rgba(243,217,139,.28)"); rg.addColorStop(1, "rgba(243,217,139,0)");
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  }
+  function qdsLanterns(ctx, W, H, accent){
+    var rnd = qdsRand(qdsSeed("lant"));
+    var n = 3;
+    for (var i = 0; i < n; i++){
+      var cx = W * (0.22 + 0.28 * i) + (rnd() - 0.5) * 20;
+      var drop = H * (0.05 + rnd() * 0.05);
+      var s = Math.min(W, H) * (0.055 + rnd() * 0.02);
+      ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, drop); ctx.stroke();
+      var gy = drop + s * 1.5;
+      var gg = ctx.createRadialGradient(cx, gy, 2, cx, gy, s * 2.6);
+      gg.addColorStop(0, "rgba(255,196,64,.5)"); gg.addColorStop(1, "rgba(255,196,64,0)");
+      ctx.fillStyle = gg; ctx.fillRect(cx - s * 2.6, gy - s * 2.6, s * 5.2, s * 5.2);
+      ctx.fillStyle = accent || "#d9a92f";
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.28, drop); ctx.lineTo(cx + s * 0.28, drop);
+      ctx.lineTo(cx + s * 0.16, drop + s * 0.28); ctx.lineTo(cx - s * 0.16, drop + s * 0.28);
+      ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.52, drop + s * 0.34); ctx.lineTo(cx + s * 0.52, drop + s * 0.34);
+      ctx.lineTo(cx + s * 0.34, drop + s * 1.55); ctx.lineTo(cx - s * 0.34, drop + s * 1.55);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(20,16,8,.92)"; ctx.fill();
+      ctx.strokeStyle = accent || "#d9a92f"; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.fillStyle = "rgba(255,205,80,.95)";
+      ctx.beginPath(); ctx.ellipse(cx, drop + s * 0.95, s * 0.17, s * 0.30, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = accent || "#d9a92f";
+      ctx.beginPath(); ctx.moveTo(cx - s * 0.12, drop + s * 1.6); ctx.lineTo(cx + s * 0.12, drop + s * 1.6); ctx.lineTo(cx, drop + s * 1.95); ctx.closePath(); ctx.fill();
     }
   }
-  var vdModeTabs = $("vdModeTabs");
-  if (vdModeTabs) vdModeTabs.addEventListener("click", function(e){
-    var b = e.target.closest("[data-vdmode]"); if (!b || VV.busy) return;
-    VV.mode = b.getAttribute("data-vdmode");
-    vdModeTabs.querySelectorAll(".chipbtn").forEach(function(x){ x.classList.toggle("on", x === b); });
-    $("vdImageBox").style.display = VV.mode === "image" ? "" : "none";
-    $("vdVideoBox").style.display = VV.mode === "video" ? "" : "none";
-    vvSetNote();
-  });
-  function vvChips(id, attr, fn){
-    var box = $(id); if (!box) return;
-    box.addEventListener("click", function(e){
-      var b = e.target.closest("[" + attr + "]"); if (!b || VV.busy) return;
-      box.querySelectorAll(".chipbtn").forEach(function(x){ x.classList.toggle("on", x === b); });
-      fn(b.getAttribute(attr));
-    });
-  }
-  vvChips("vvColors", "data-vvcolor", function(v){
-    VV.color = v;
-    VD.color = v;
-    vdSyncChips($("vdColors"), "data-vdcolor", v);
-  });
-  vvChips("vvDurs", "data-vvdur", function(v){ VV.dur = parseInt(v, 10) || 15; });
-  vvChips("vvAudios", "data-vvaudio", function(v){ VV.audio = v; vvSetNote(); });
-  on("vdSurah", "change", function(){ if (VV.mode === "video") vvSetNote(); });
 
-  function vvLayout(text, glass){
-    var W = 1080;
-    var maxW = glass ? W - 240 : W - 220;
-    var avail = 1150;
-    var mc = document.createElement("canvas").getContext("2d");
-    var size = Math.max(28, Math.min(96, 68 + VD.fontOff));
-    function wrapAt(sz){
-      mc.font = sz + "px 'Amiri Quran','Amiri',serif";
-      var ls = wrapLines(mc, text, maxW);
-      return { lines: ls, lh: sz * 1.9, totalH: ls.length * sz * 1.9 };
-    }
-    var fit = wrapAt(size);
-    while (fit.totalH > avail && size > 26){ size -= 2; fit = wrapAt(size); }
-    return { size: size, lines: fit.lines, lh: fit.lh, totalH: fit.totalH };
+  /* ---------- frames & ornaments ---------- */
+  function qdsArchPath(ctx, x, y, w, h){
+    var r = w / 2;
+    ctx.beginPath();
+    ctx.moveTo(x, y + h);
+    ctx.lineTo(x, y + r * 0.9);
+    ctx.quadraticCurveTo(x, y + r * 0.18, x + r, y);
+    ctx.quadraticCurveTo(x + w, y + r * 0.18, x + w, y + r * 0.9);
+    ctx.lineTo(x + w, y + h);
+    ctx.closePath();
   }
-  /* Static 1080×1920 background for glass / emerald templates (the frost
-     pass is too heavy to redo per frame; frames just zoom it slightly). */
-  function vvStaticBg(glass, bgImg){
-    var W = 1080, H = 1920;
-    var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-    var ctx = cv.getContext("2d");
-    if (glass){
-      if (!vdSolidFill(ctx, W, H)){
-        if (bgImg) vdCover(ctx, bgImg, W, H); else vdEmeraldNight(ctx, W, H);
-      }
-      var px = 60, py = 96, pw = W - 120, ph = H - 192, r = 48;
-      ctx.save();
-      ctx.shadowColor = "rgba(0,0,0,.38)"; ctx.shadowBlur = 46; ctx.shadowOffsetY = 14;
-      vdRoundRect(ctx, px, py, pw, ph, r);
-      ctx.fillStyle = "rgba(10,30,20,.20)";
-      ctx.fill();
-      ctx.restore();
-      var frost = vdBlurredBg(W, H, bgImg);
-      ctx.save();
-      vdRoundRect(ctx, px, py, pw, ph, r); ctx.clip();
-      ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(frost, 0, 0, W, H);
-      try { ctx.filter = "blur(8px)"; ctx.drawImage(frost, 0, 0, W, H); ctx.filter = "none"; } catch(e){}
-      var vsolid = vdSolid();
-      ctx.fillStyle = vsolid ? (vsolid.dark ? "rgba(255,255,255,.10)" : "rgba(255,255,255,.30)")
-                             : (bgImg ? "rgba(255,255,255,.24)" : "rgba(255,255,255,.36)");
-      ctx.fillRect(px, py, pw, ph);
-      var sheen = ctx.createLinearGradient(0, py, 0, py + ph * 0.55);
-      sheen.addColorStop(0, "rgba(255,255,255,.22)"); sheen.addColorStop(1, "rgba(255,255,255,0)");
-      ctx.fillStyle = sheen; ctx.fillRect(px, py, pw, ph * 0.55);
-      ctx.restore();
-      vdRoundRect(ctx, px, py, pw, ph, r);
-      ctx.strokeStyle = "rgba(255,255,255,.65)"; ctx.lineWidth = 2; ctx.stroke();
-      vdRoundRect(ctx, px + 5, py + 5, pw - 10, ph - 10, r - 5);
-      ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.lineWidth = 1; ctx.stroke();
-    } else {
-      var g = ctx.createLinearGradient(0, 0, W, H);
-      g.addColorStop(0, "#0d6a45"); g.addColorStop(1, "#052a1a");
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      var rg = ctx.createRadialGradient(W * 0.85, H * 0.05, 60, W * 0.85, H * 0.05, 620);
-      rg.addColorStop(0, "rgba(217,169,47,.35)"); rg.addColorStop(1, "rgba(217,169,47,0)");
-      ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = "#d9a92f"; ctx.lineWidth = 6; ctx.strokeRect(36, 36, W - 72, H - 72);
-      ctx.lineWidth = 2; ctx.strokeRect(56, 56, W - 112, H - 112);
-    }
-    return cv;
-  }
-  function vvPaintFrame(ctx, P, t){
-    var W = 1080, H = 1920;
-    ctx.clearRect(0, 0, W, H);
-    if (P.glass || !P.bgImg){
-      var z = 1 + 0.025 * t;
-      var dw = W * z, dh = H * z;
-      ctx.drawImage(P.staticBg, (W - dw) / 2, (H - dh) / 2, dw, dh);
-    } else {
-      var sc = Math.max(W / P.bgImg.width, H / P.bgImg.height) * (1.02 + 0.07 * t);
-      var iw = P.bgImg.width * sc, ih = P.bgImg.height * sc;
-      ctx.drawImage(P.bgImg, (W - iw) / 2 + (t - 0.5) * 24, (H - ih) / 2, iw, ih);
-      var g2 = ctx.createLinearGradient(0, 0, 0, H);
-      g2.addColorStop(0, "rgba(3,25,15,.45)"); g2.addColorStop(1, "rgba(3,25,15,.88)");
-      ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = "#d9a92f"; ctx.lineWidth = 6; ctx.strokeRect(36, 36, W - 72, H - 72);
-      ctx.lineWidth = 2; ctx.strokeRect(56, 56, W - 112, H - 112);
-    }
-    if (P.solid){
-      /* Solid glass gets a gentle diagonal light sweep instead of the
-         photo Ken Burns — the static frame itself stays still. */
-      var sx = -W * 0.55 + (W * 2.1) * t;
-      var sg = ctx.createLinearGradient(sx, 0, sx + W * 0.5, H * 0.55);
-      sg.addColorStop(0, "rgba(255,255,255,0)");
-      sg.addColorStop(0.5, "rgba(255,255,255,.08)");
-      sg.addColorStop(1, "rgba(255,255,255,0)");
-      ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
-    }
-    var fade = Math.min(1, (t * VV.dur) / 1.4);
-    if (fade <= 0) fade = 0.01;
-    var pop = 0.965 + 0.035 * Math.min(1, (t * VV.dur) / 1.6);
-    ctx.textAlign = "center"; ctx.direction = "rtl";
+  function qdsFrame(ctx, W, H, tpl, scale){
+    if (!QDS.frame || !tpl.frame || tpl.frame === "none") return;
+    var m = Math.round(W * 0.035), ac = tpl.accent || "#d9a92f";
     ctx.save();
-    ctx.globalAlpha = Math.min(1, fade * 1.4);
-    if (P.glass){
-      ctx.fillStyle = P.darkPanel ? "#f3d98b" : "#0b3d27";
-      ctx.font = "700 46px 'Noto Kufi Arabic', sans-serif";
-      ctx.fillText("خير رفيق", W / 2, 188);
-      ctx.font = "400 26px 'Noto Kufi Arabic', sans-serif";
-      ctx.fillStyle = P.darkPanel ? "rgba(255,255,255,.70)" : "rgba(11,61,39,.55)";
-      ctx.fillText("Khair Rafeeq", W / 2, 230);
-      ctx.fillStyle = P.darkPanel ? "#d9a92f" : "#b8912a"; ctx.fillRect(W / 2 - 75, 254, 150, 4);
-    } else {
-      ctx.fillStyle = "#f3d98b";
-      ctx.font = "700 48px 'Noto Kufi Arabic', sans-serif";
-      ctx.fillText("خير رفيق", W / 2, 150);
-      ctx.font = "400 27px 'Noto Kufi Arabic', sans-serif";
-      ctx.fillStyle = "rgba(255,255,255,.75)";
-      ctx.fillText("Khair Rafeeq", W / 2, 200);
-      ctx.fillStyle = "#d9a92f"; ctx.fillRect(W / 2 - 90, 234, 180, 4);
-    }
-    ctx.restore();
-    var lay = P.lay;
-    var top = P.glass ? 292 : 300;
-    var bottom = P.glass ? 1628 : H - 330;
-    var cy = top + Math.max(0, (bottom - top - lay.totalH) / 2);
-    ctx.save();
-    ctx.globalAlpha = fade;
-    ctx.translate(W / 2, cy + lay.totalH / 2);
-    ctx.scale(pop, pop);
-    ctx.translate(-W / 2, -(cy + lay.totalH / 2));
-    ctx.font = lay.size + "px 'Amiri Quran','Amiri',serif";
-    vdDrawLines(ctx, lay.lines, W / 2, cy + lay.size * 0.92, lay.lh, lay.size, P.color);
-    ctx.restore();
-    ctx.save();
-    ctx.globalAlpha = Math.min(1, fade * 1.2);
-    ctx.font = "700 34px 'Noto Kufi Arabic', sans-serif";
-    ctx.fillStyle = P.glass ? (P.darkPanel ? "#f3d98b" : "#8a6d1f") : "#f3d98b";
-    ctx.fillText(P.ref, W / 2, P.glass ? 1706 : H - 250);
-    ctx.font = "700 30px 'Noto Kufi Arabic', sans-serif";
-    ctx.fillStyle = P.glass ? (P.darkPanel ? "rgba(255,255,255,.65)" : "rgba(11,61,39,.62)") : "rgba(243,217,139,.85)";
-    ctx.fillText("🌙 خير رفيق — صدقة جارية", W / 2, P.glass ? 1764 : H - 84);
-    ctx.restore();
-  }
-  /* ---- reciter-audio capture on #audioEl (see section header) ---- */
-  function vvEnsureGraph(){
-    var a = $("audioEl"); if (!a) return false;
-    if (VV.srcNode) return true;
-    try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return false;
-      VV.actx = new AC();
-      VV.srcNode = VV.actx.createMediaElementSource(a);
-      VV.srcNode.connect(VV.actx.destination);
-      VV.destNode = VV.actx.createMediaStreamDestination();
-      VV.srcNode.connect(VV.destNode);
-      a.addEventListener("play", function(){ if (VV.actx && VV.actx.state === "suspended") VV.actx.resume(); });
-      document.addEventListener("visibilitychange", function(){ if (!document.hidden && VV.actx && VV.actx.state === "suspended") VV.actx.resume(); });
-      return true;
-    } catch(e){ return false; }
-  }
-  function vvStartReciterAudio(surah){
-    return new Promise(function(resolve){
-      var a = $("audioEl"); if (!a) return resolve(null);
-      var r = RECITERS[reciterKey];
-      if (!r || !reciterHasSurah(reciterKey, surah)) return resolve(null);
-      if (!vvEnsureGraph()) return resolve(null);
-      var done = false;
-      function finish(stream){
-        if (done) return; done = true;
-        a.removeEventListener("playing", onPlay);
-        a.removeEventListener("error", onErr);
-        resolve(stream);
-      }
-      var to = setTimeout(function(){ finish(null); }, 9000);
-      function onPlay(){ clearTimeout(to); finish(VV.destNode.stream); }
-      function onErr(){ clearTimeout(to); finish(null); }
-      a.addEventListener("playing", onPlay);
-      a.addEventListener("error", onErr);
-      try { if (playCtx.mode) hidePlayer(); } catch(e){ try { a.pause(); } catch(e2){} }
-      try {
-        a.crossOrigin = "anonymous";
-        playCtx = { mode: "vvrec", surah: surah, ayahs: [], idx: 0 };
-        if (VV.actx.state === "suspended") VV.actx.resume();
-        a.src = krFullSrc(r, surah);
-        a.currentTime = 0;
-        var p = a.play();
-        if (p && p.catch) p.catch(function(){ onErr(); });
-      } catch(e){ onErr(); }
-    });
-  }
-  function vvStopReciterAudio(){
-    var a = $("audioEl"); if (!a) return;
-    try { a.pause(); } catch(e){}
-    a.removeAttribute("src");
-    a.removeAttribute("crossorigin");
-    try { a.load(); } catch(e){}
-    playCtx = { mode: null, surah: 0, ayahs: [], idx: 0 };
-  }
-  function vvRunRecording(P){
-    return new Promise(function(resolve, reject){
-      var cv = $("vvCanvas");
-      var ctx = cv.getContext("2d");
-      var durMs = VV.dur * 1000;
-      /* The canvas is shown live while recording: a visible canvas is
-         composited at full rate (a display:none canvas gets its stream
-         timestamps compressed by throttled compositors). */
-      cv.style.display = "block";
-      var stream = cv.captureStream(30);
-      function cleanup(){ if (VV.audio === "reciter") vvStopReciterAudio(); }
-      function begin(audioStream){
-        var audioOn = false;
-        if (audioStream){
-          try {
-            audioStream.getAudioTracks().forEach(function(tr){ stream.addTrack(tr); });
-            audioOn = true;
-          } catch(e){}
-        }
-        $("vvStatus").textContent = audioOn ? "جارٍ إنشاء الفيديو مع التلاوة… يُسمَع الصوت أثناء الإنشاء."
-          : (VV.audio === "reciter" ? "جارٍ إنشاء الفيديو (صامتًا — تعذّرت إضافة الصوت)…" : "جارٍ إنشاء الفيديو…");
-        var mime = vvMime();
-        var rec;
-        try {
-          rec = mime ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8000000, audioBitsPerSecond: 128000 })
-                     : new MediaRecorder(stream);
-        } catch(e){ cleanup(); reject(e); return; }
-        VV.mime = mime || rec.mimeType || "video/webm";
-        var chunks = [];
-        rec.ondataavailable = function(ev){ if (ev.data && ev.data.size) chunks.push(ev.data); };
-        rec.onstop = function(){
-          clearInterval(watchdog);
-          cleanup();
-          resolve(new Blob(chunks, { type: VV.mime.split(";")[0] }));
-        };
-        rec.onerror = function(){ clearInterval(watchdog); cleanup(); reject(new Error("recorder")); };
-        var t0 = null, raf = 0, stopped = false, lastPaint = 0;
-        function paint(ts){
-          if (t0 === null) t0 = ts;
-          var el = ts - t0;
-          var t = Math.min(1, el / durMs);
-          lastPaint = ts;
-          vvPaintFrame(ctx, P, t);
-          $("vvMake").textContent = "جارٍ إنشاء الفيديو… " + arN(Math.round(t * 100)) + "٪";
-          return el;
-        }
-        function frame(ts){
-          if (stopped) return;
-          if (paint(ts) < durMs) raf = requestAnimationFrame(frame);
-        }
-        /* Watchdog: if rAF is throttled (hidden/occluded tab, busy main
-           thread), keep painting on a timer so the recorded stream's
-           timestamps still span the full chosen duration. */
-        var watchdog = setInterval(function(){
-          if (stopped) return;
-          var now = performance.now();
-          if (now - lastPaint > 90) paint(now);
-        }, 100);
-        vvPaintFrame(ctx, P, 0);
-        try { rec.start(250); } catch(e){ clearInterval(watchdog); cleanup(); reject(e); return; }
-        raf = requestAnimationFrame(frame);
-        setTimeout(function(){
-          stopped = true;
-          cancelAnimationFrame(raf);
-          clearInterval(watchdog);
-          vvPaintFrame(ctx, P, 1);
-          setTimeout(function(){
-            try { rec.stop(); } catch(e){ cleanup(); reject(e); }
-          }, 120);
-        }, durMs + 30);
-      }
-      if (VV.audio === "reciter"){
-        vvStartReciterAudio(vdRange().surah).then(function(s){ begin(s); });
-      } else begin(null);
-    });
-  }
-  on("vvMake", "click", function(){
-    if (VV.busy) return;
-    if (!vvSupported()){ vvSetNote(); say("المتصفح الحالي لا يدعم إنشاء الفيديو"); return; }
-    var r = vdRange();
-    VV.busy = true;
-    var btn = $("vvMake"), status = $("vvStatus");
-    btn.disabled = true;
-    btn.textContent = "جارٍ إنشاء الفيديو…";
-    status.textContent = "جارٍ تجهيز الخلفية والنص…";
-    $("vvPreview").style.display = "none";
-    $("vvActions").style.display = "none";
-    var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
-    loadQuranText().then(function(Q){
-      var text = vdBuildText(Q, r.surah, r.from, r.to);
-      if (!text) throw new Error("notext");
-      var glass = vdIsGlass();
-      var solid = vdSolid();
-      var bgUrl = glass ? VD_GLASS[VD.tpl] : (VD_BG[VD.tpl] || null);
-      var color = VV.color;
-      /* The white/gold → dark remap exists for LIGHT glass panels; dark
-         solids keep a dark panel, so their pale colours stay as chosen. */
-      if (glass && !(solid && solid.dark) && color === "#ffffff") color = "#0d2b1d";
-      if (glass && !(solid && solid.dark) && color === "#f3d98b") color = "#8a6d1f";
-      var prep = bgUrl ? vdLoadImg(bgUrl).catch(function(){ return null; }) : Promise.resolve(null);
-      return prep.then(function(bgImg){
-        return fontsReady.then(function(){
-          return { text: text, ref: vdRefText(r.surah, r.from, r.to), glass: glass, bgImg: bgImg, color: color,
-                   solid: solid, darkPanel: !!(solid && solid.dark) };
-        });
+    if (tpl.frame === "double"){
+      ctx.strokeStyle = ac; ctx.lineWidth = Math.max(3, W * 0.005);
+      ctx.strokeRect(m, m, W - 2 * m, H - 2 * m);
+      ctx.lineWidth = Math.max(1.5, W * 0.0018);
+      ctx.strokeRect(m + W * 0.016, m + W * 0.016, W - 2 * m - W * 0.032, H - 2 * m - W * 0.032);
+    } else if (tpl.frame === "arch"){
+      qdsArchPath(ctx, m, m, W - 2 * m, H - 2 * m);
+      ctx.strokeStyle = ac; ctx.lineWidth = Math.max(3, W * 0.005); ctx.stroke();
+      qdsArchPath(ctx, m + W * 0.018, m + W * 0.018, W - 2 * m - W * 0.036, H - 2 * m - W * 0.036);
+      ctx.lineWidth = Math.max(1.5, W * 0.0018); ctx.stroke();
+      qdsStar8(ctx, W / 2, m + W * 0.012, W * 0.016, ac);
+    } else if (tpl.frame === "corners"){
+      var L = Math.min(W, H) * 0.16, lw = Math.max(3, W * 0.0045);
+      ctx.strokeStyle = ac; ctx.lineWidth = lw; ctx.lineCap = "round";
+      [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach(function(c){
+        ctx.beginPath();
+        ctx.moveTo(c[0] + c[2] * L, c[1]);
+        ctx.lineTo(c[0], c[1]);
+        ctx.lineTo(c[0], c[1] + c[3] * L);
+        ctx.stroke();
+        qdsStar8(ctx, c[0] + c[2] * L * 0.32, c[1] + c[3] * L * 0.32, W * 0.013, ac);
       });
-    }).then(function(P){
-      P.lay = vvLayout(P.text, P.glass);
-      P.staticBg = (P.glass || !P.bgImg) ? vvStaticBg(P.glass, P.bgImg) : null;
-      return vvRunRecording(P);
-    }).then(function(blob){
-      if (!blob || !blob.size) throw new Error("empty");
-      VV.blob = blob;
-      if (VV.url) URL.revokeObjectURL(VV.url);
-      VV.url = URL.createObjectURL(blob);
-      var v = $("vvPreview");
-      v.src = VV.url;
-      v.style.display = "block";
-      $("vvActions").style.display = "flex";
-      status.textContent = "تم إنشاء الفيديو بنجاح ✓ — شاهده من المعاينة، أو نزّله وشاركه.";
-      say("تم إنشاء الفيديو ✓");
-    }).catch(function(){
-      status.textContent = "تعذّر إنشاء الفيديو — تحقق من الاتصال وحاول مرة أخرى.";
-    }).then(function(){
-      VV.busy = false;
-      btn.disabled = false;
-      btn.textContent = "🎬 إنشاء الفيديو";
-      $("vvCanvas").style.display = "none";
-    });
-  });
-  on("vvDownload", "click", function(){
-    if (!VV.blob || !VV.url) return;
-    var a = document.createElement("a");
-    a.href = VV.url;
-    a.download = "khair-rafeeq-ayah-video." + vvExt();
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  });
-  on("vvShare", "click", function(){
-    if (!VV.blob) return;
-    var file = new File([VV.blob], "khair-rafeeq-ayah-video." + vvExt(), { type: VV.mime.split(";")[0] || "video/webm" });
-    if (navigator.canShare && navigator.canShare({ files: [file] })){
-      navigator.share({ files: [file], title: "خير رفيق" }).catch(function(){});
-    } else if (navigator.share){
-      navigator.share({ title: "خير رفيق", text: "من تطبيق «خير رفيق»" }).catch(function(){});
-    } else {
-      say("المشاركة غير مدعومة هنا — استخدم «تنزيل الفيديو»");
+    } else if (tpl.frame === "band"){
+      var bh = Math.max(16, H * 0.028);
+      [m, H - m - bh].forEach(function(y){
+        ctx.fillStyle = ac; ctx.fillRect(m, y, W - 2 * m, 2.5);
+        ctx.fillRect(m, y + bh - 2.5, W - 2 * m, 2.5);
+        var tile = qdsPatternTile(ac, false);
+        ctx.save(); ctx.globalAlpha = 0.85;
+        ctx.fillStyle = ctx.createPattern(tile, "repeat");
+        ctx.fillRect(m, y + 3, W - 2 * m, bh - 6);
+        ctx.restore();
+      });
+    } else if (tpl.frame === "manu"){
+      ctx.strokeStyle = ac; ctx.lineWidth = Math.max(3, W * 0.004);
+      ctx.strokeRect(m, m, W - 2 * m, H - 2 * m);
+      ctx.lineWidth = Math.max(1.5, W * 0.002);
+      ctx.strokeRect(m + W * 0.02, m + W * 0.02, W - 2 * m - W * 0.04, H - 2 * m - W * 0.04);
+      [[m, m], [W - m, m], [m, H - m], [W - m, H - m]].forEach(function(c){
+        ctx.beginPath(); ctx.arc(c[0], c[1], W * 0.030, 0, 7);
+        ctx.fillStyle = ac; ctx.fill();
+        ctx.beginPath(); ctx.arc(c[0], c[1], W * 0.019, 0, 7);
+        ctx.fillStyle = tpl.light ? "#ead9a8" : "#2c1f0c"; ctx.fill();
+        qdsStar8(ctx, c[0], c[1], W * 0.011, ac);
+      });
     }
-  });
-  vvSetNote();
+    ctx.restore();
+  }
+  /* ---------- background dispatch ---------- */
+  function qdsPaintBg(ctx, W, H, tpl, bgImg, t){
+    var b = tpl.bg || {};
+    if (QDS.customBg && tpl.id === "custom"){
+      qdsCover(ctx, QDS.customBg, W, H, t != null ? 1.02 + 0.06 * t : 1);
+      return;
+    }
+    if (b.img){
+      if (bgImg) qdsCover(ctx, bgImg, W, H, t != null ? 1.02 + 0.06 * t : 1, t != null ? (t - 0.5) * W * 0.02 : 0, 0);
+      else qdsGrad(ctx, W, H, ["#0d5a39", "#052417"], 45);
+      return;
+    }
+    if (b.g){ qdsGrad(ctx, W, H, b.g, b.a); }
+    else if (b.pattern){ qdsPaintPattern(ctx, W, H, b.pattern); }
+    else if (b.marble){ qdsPaintMarble(ctx, W, H, b.marble); }
+    else if (b.water){ qdsPaintWater(ctx, W, H, b.water); }
+    else if (b.parch){ qdsPaintParch(ctx, W, H, b.parch); }
+    else if (b.stars){ qdsPaintStars(ctx, W, H, b.hue); }
+    else if (b.scene){ qdsPaintScene(ctx, W, H, b.scene); }
+    else if (b.damask){ qdsPaintDamask(ctx, W, H, b.damask); }
+    else if (b.duo){ qdsPaintDuo(ctx, W, H); }
+    else if (b.swash){ qdsPaintSwash(ctx, W, H); }
+    else qdsGrad(ctx, W, H, ["#0d5a39", "#052417"], 45);
+    if (tpl.dome) qdsDomeSilhouette(ctx, W, H, "rgba(4,8,6,.55)", H * 0.86);
+    if (tpl.bot) qdsPaintBotanical(ctx, ctx, W, H, tpl.bot);
+    if (tpl.glow === "gold"){
+      var rg = ctx.createRadialGradient(W * 0.82, H * 0.05, 30, W * 0.82, H * 0.05, W * 0.75);
+      rg.addColorStop(0, "rgba(217,169,47,.34)"); rg.addColorStop(1, "rgba(217,169,47,0)");
+      ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    }
+    if (tpl.crescent) qdsCrescent(ctx, W * 0.80, H * 0.10, Math.min(W, H) * 0.045, "#f3d98b");
+  }
+  function qdsOverlay(ctx, W, H, tpl){
+    if (tpl.panel) return;
+    if (tpl.overlay === "vgrad"){
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, "rgba(3,20,12," + (QDS.scrim * 0.75) + ")");
+      g.addColorStop(0.5, "rgba(3,20,12," + (QDS.scrim * 0.45) + ")");
+      g.addColorStop(1, "rgba(3,20,12," + (QDS.scrim + 0.18) + ")");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    } else if (tpl.overlay === "soft"){
+      ctx.fillStyle = "rgba(3,16,10," + (QDS.scrim * 0.55) + ")";
+      ctx.fillRect(0, 0, W, H);
+    } else if (tpl.overlay === "topshade"){
+      var g2 = ctx.createLinearGradient(0, 0, 0, H * 0.7);
+      g2.addColorStop(0, "rgba(10,20,30," + (QDS.scrim * 0.8) + ")");
+      g2.addColorStop(1, "rgba(10,20,30,0)");
+      ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H * 0.7);
+    }
+  }
+  /* text area for a template at W×H (after frame/panel insets) */
+  function qdsTextArea(W, H, tpl){
+    var mx = W * 0.085, top = H * 0.16, bot = H * 0.15;
+    if (tpl.panel === "glass"){ mx = W * 0.115; top = H * 0.185; bot = H * 0.175; }
+    if (tpl.panel === "band" || tpl.panel === "bandlight"){ top = H * 0.60; bot = H * 0.10; mx = W * 0.07; }
+    var pos = QDS.pos || tpl.pos || "center";
+    var area = { x: mx, w: W - 2 * mx, y: top, h: H - top - bot };
+    if (pos === "top"){ area.y = H * 0.13; area.h = H * 0.5; }
+    if (pos === "bottom" && !tpl.panel){ area.y = H * 0.44; area.h = H * 0.42; }
+    return area;
+  }
+  function qdsPanelRect(W, H, tpl){
+    if (tpl.panel === "glass") return { x: W * 0.055, y: H * 0.075, w: W * 0.89, h: H * 0.85, r: Math.min(W, H) * 0.045 };
+    if (tpl.panel === "band") return { x: 0, y: H * 0.545, w: W, h: H * 0.455, r: 0 };
+    if (tpl.panel === "bandlight") return { x: 0, y: H * 0.545, w: W, h: H * 0.455, r: 0 };
+    return null;
+  }
+  function qdsPaintPanel(ctx, W, H, tpl, snap){
+    var pr = qdsPanelRect(W, H, tpl);
+    if (!pr) return;
+    ctx.save();
+    if (tpl.panel === "glass"){
+      ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 42; ctx.shadowOffsetY = 12;
+      qdsRR(ctx, pr.x, pr.y, pr.w, pr.h, pr.r);
+      ctx.fillStyle = "rgba(8,24,16,.18)"; ctx.fill();
+      ctx.restore(); ctx.save();
+      qdsRR(ctx, pr.x, pr.y, pr.w, pr.h, pr.r); ctx.clip();
+      if (snap){
+        var f = 0.055;
+        var off = document.createElement("canvas");
+        off.width = Math.max(2, Math.round(W * f)); off.height = Math.max(2, Math.round(H * f));
+        off.getContext("2d").drawImage(snap, 0, 0, off.width, off.height);
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(off, 0, 0, W, H);
+        try { ctx.filter = "blur(6px)"; ctx.drawImage(off, 0, 0, W, H); ctx.filter = "none"; } catch(e){}
+      }
+      ctx.fillStyle = tpl.glassLight ? "rgba(255,255,255,.34)" : "rgba(16,34,24,.30)";
+      ctx.fillRect(pr.x, pr.y, pr.w, pr.h);
+      var sheen = ctx.createLinearGradient(0, pr.y, 0, pr.y + pr.h * 0.5);
+      sheen.addColorStop(0, "rgba(255,255,255,.20)"); sheen.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = sheen; ctx.fillRect(pr.x, pr.y, pr.w, pr.h * 0.5);
+      ctx.restore();
+      qdsRR(ctx, pr.x, pr.y, pr.w, pr.h, pr.r);
+      ctx.strokeStyle = tpl.glassLight ? "rgba(60,80,60,.35)" : "rgba(255,255,255,.55)";
+      ctx.lineWidth = 2; ctx.stroke();
+    } else if (tpl.panel === "band"){
+      ctx.fillStyle = "rgba(4,22,14," + (QDS.scrim + 0.22) + ")";
+      ctx.fillRect(pr.x, pr.y, pr.w, pr.h);
+      ctx.fillStyle = tpl.accent || "#d9a92f"; ctx.fillRect(0, pr.y, W, 3);
+    } else if (tpl.panel === "bandlight"){
+      ctx.fillStyle = "rgba(250,246,236," + Math.min(0.96, QDS.scrim + 0.42) + ")";
+      ctx.fillRect(pr.x, pr.y, pr.w, pr.h);
+      ctx.fillStyle = tpl.accent || "#b8912a"; ctx.fillRect(0, pr.y, W, 3);
+    }
+    ctx.restore();
+  }
+  /* ---------- text effects ---------- */
+  function qdsFontStack(){
+    if (QDS.font === "naskh") return "'Amiri','Amiri Quran',serif";
+    return "'Amiri Quran','Amiri',serif";
+  }
+  function qdsTitleFont(){ return QDS.font === "ruqaa" ? "'Aref Ruqaa','Amiri',serif" : "'Noto Kufi Arabic',sans-serif"; }
+  function qdsDrawAyahText(ctx, lay, cx, y0, color){
+    var size = lay.size;
+    var fx = QDS.fx;
+    function line(j, fill, dx, dy){
+      ctx.fillStyle = fill;
+      var y = y0 + dy;
+      for (var i = 0; i < lay.lines.length; i++){ ctx.fillText(lay.lines[i], cx + dx, y); y += lay.lh; }
+    }
+    if (fx === "gold" || fx === "silver"){
+      var g = ctx.createLinearGradient(0, y0 - size, 0, y0 + lay.totalH);
+      if (fx === "gold"){ g.addColorStop(0, "#f9e7a8"); g.addColorStop(0.45, "#d9a92f"); g.addColorStop(0.75, "#a87e14"); g.addColorStop(1, "#f3d98b"); }
+      else { g.addColorStop(0, "#ffffff"); g.addColorStop(0.45, "#c9d4dc"); g.addColorStop(0.75, "#8fa0ab"); g.addColorStop(1, "#e8eef2"); }
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = size * 0.12; ctx.shadowOffsetY = size * 0.05;
+      line(0, g, 0, 0);
+      ctx.restore();
+      return;
+    }
+    if ((fx === "emboss" || fx === "engrave") && size >= 26){
+      var o = Math.max(1.5, size * 0.045);
+      if (fx === "emboss"){
+        line(0, "rgba(0,0,0,.34)", o, o * 1.25);
+        line(0, "rgba(255,255,255,.5)", -o, -o);
+      } else {
+        line(0, "rgba(255,255,255,.42)", o, o * 1.2);
+        line(0, "rgba(0,0,0,.4)", -o, -o);
+      }
+      line(0, color, 0, 0);
+      return;
+    }
+    if (fx === "flat"){ line(0, color, 0, 0); return; }
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = size * 0.16; ctx.shadowOffsetY = size * 0.045;
+    line(0, color, 0, 0);
+    ctx.restore();
+  }
+  /* ---------- layout engine (smart fit) ---------- */
+  var _qdsMC = null;
+  function qdsMeasure(){ if (!_qdsMC) _qdsMC = document.createElement("canvas").getContext("2d"); return _qdsMC; }
+  function qdsBaseSize(text, W, H){
+    var len = text.length, s;
+    if (len < 60) s = 96; else if (len < 140) s = 80; else if (len < 300) s = 64;
+    else if (len < 600) s = 54; else if (len < 1100) s = 46; else s = 40;
+    s *= (W / 1080);
+    if (H < W) s *= 0.92;
+    return s;
+  }
+  function qdsLayout(text, area, fontStack){
+    var mc = qdsMeasure();
+    var size = Math.max(18, Math.round((qdsBaseSize(text, 1080, 1350) + QDS.fontOff) * (area.w / 880)));
+    function attempt(sz){
+      mc.font = sz + "px " + fontStack;
+      var lines = wrapLines(mc, text, area.w);
+      return { lines: lines, size: sz, lh: sz * QDS.lineH, totalH: lines.length * sz * QDS.lineH };
+    }
+    var lay = attempt(size);
+    var guard = 0;
+    while (lay.totalH > area.h && size > 16 && guard++ < 60){ size -= 2; lay = attempt(size); }
+    lay.overflow = lay.totalH > area.h + 2;
+    lay.area = area;
+    return lay;
+  }
+  function qdsAvgLum(cv, rect){
+    try {
+      var t = document.createElement("canvas"); t.width = 12; t.height = 12;
+      var x = t.getContext("2d");
+      x.drawImage(cv, rect.x, rect.y, rect.w, rect.h, 0, 0, 12, 12);
+      var d = x.getImageData(0, 0, 12, 12).data, sum = 0;
+      for (var i = 0; i < d.length; i += 4) sum += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255;
+      return sum / (d.length / 4);
+    } catch(e){ return 0.3; }
+  }
+
+  /* ---------- header / footer branding ---------- */
+  function qdsHeader(ctx, W, H, tpl, surahName, ink){
+    var ac = tpl.accent || "#d9a92f";
+    var top = H * 0.055;
+    ctx.save();
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    if (QDS.font === "ruqaa"){
+      ctx.font = Math.round(W * 0.052) + "px " + qdsTitleFont();
+      ctx.fillStyle = ac;
+      ctx.fillText("﴿ " + surahName + " ﴾", W / 2, top + W * 0.026);
+    } else {
+      var bw = Math.min(W * 0.52, 560), bh = W * 0.075, bx = (W - bw) / 2;
+      ctx.strokeStyle = ac; ctx.lineWidth = Math.max(2, W * 0.0028);
+      qdsRR(ctx, bx, top, bw, bh, bh / 2); ctx.stroke();
+      ctx.font = "700 " + Math.round(W * 0.034) + "px " + qdsTitleFont();
+      ctx.fillStyle = ink;
+      ctx.fillText("سورة " + surahName, W / 2, top + bh / 2 + 2);
+      qdsStar8(ctx, bx - W * 0.028, top + bh / 2, W * 0.012, ac);
+      qdsStar8(ctx, bx + bw + W * 0.028, top + bh / 2, W * 0.012, ac);
+    }
+    ctx.restore();
+  }
+  function qdsFooter(ctx, W, H, tpl, ink){
+    var ac = tpl.accent || "#d9a92f";
+    var by = H - H * 0.070;
+    ctx.save();
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    var parts = [];
+    if (QDS.logo !== "off") parts.push("logo");
+    if (QDS.sig) parts.push("sig");
+    if (!parts.length){ ctx.restore(); return; }
+    var logoS = QDS.logo === "tiny" ? W * 0.030 : W * 0.037;
+    ctx.font = "600 " + Math.round(logoS) + "px 'Noto Kufi Arabic',sans-serif";
+    var logoW = QDS.logo !== "off" ? ctx.measureText("خير رفيق").width + W * 0.035 : 0;
+    ctx.font = "italic 600 " + Math.round(W * 0.026) + "px Georgia,'Times New Roman',serif";
+    var sigW = QDS.sig ? ctx.measureText("Sabry Fayez").width : 0;
+    var gap = W * 0.035;
+    var total = logoW + sigW + (parts.length === 2 ? gap : 0);
+    var x = (W - total) / 2;
+    if (QDS.logo !== "off"){
+      ctx.save();
+      ctx.beginPath(); ctx.arc(x + logoS * 0.62, by, logoS * 0.62, 0, 7);
+      ctx.fillStyle = "#0d5a39"; ctx.fill();
+      ctx.strokeStyle = ac; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.fillStyle = "#f3d98b";
+      ctx.font = "700 " + Math.round(logoS * 0.8) + "px 'Amiri',serif";
+      ctx.fillText("خ", x + logoS * 0.62, by + 1);
+      ctx.restore();
+      ctx.font = "600 " + Math.round(logoS) + "px 'Noto Kufi Arabic',sans-serif";
+      ctx.fillStyle = ink;
+      ctx.textAlign = "left";
+      ctx.fillText("خير رفيق", x + logoS * 1.45, by);
+      x += logoW + gap;
+    }
+    if (QDS.sig){
+      ctx.font = "italic 600 " + Math.round(W * 0.026) + "px Georgia,'Times New Roman',serif";
+      ctx.fillStyle = ac;
+      ctx.textAlign = "left";
+      ctx.fillText("Sabry Fayez", x, by);
+    }
+    ctx.restore();
+  }
+  /* ---------- full render ---------- */
+  function qdsText(){
+    if (!QDS_Q) return "";
+    var s = parseInt($("qdsSurah").value, 10) || 1;
+    var f = parseInt($("qdsFrom").value, 10) || 1;
+    var t = parseInt($("qdsTo").value, 10) || f;
+    if (t < f) t = f;
+    var parts = [];
+    for (var a = f; a <= t; a++) parts.push(QDS_Q.s[s - 1][a - 1] + " ﴿" + toArDigits(a) + "﴾");
+    return parts.join(" ");
+  }
+  function qdsLabel(){
+    var s = parseInt($("qdsSurah").value, 10) || 1;
+    var f = parseInt($("qdsFrom").value, 10) || 1;
+    var t = parseInt($("qdsTo").value, 10) || f;
+    return f === t ? ("الآية " + toArDigits(f)) : ("الآيات " + toArDigits(f) + " – " + toArDigits(t));
+  }
+  /* returns {lay, color} */
+  function qdsRender(ctx, W, H, opts){
+    opts = opts || {};
+    var tpl = opts.tpl || qdsTpl();
+    var text = opts.text || qdsText();
+    var bgImg = opts.bgImg || null;
+    qdsPaintBg(ctx, W, H, tpl, bgImg, opts.t);
+    var snap = null;
+    if (tpl.panel === "glass"){
+      snap = document.createElement("canvas");
+      snap.width = W; snap.height = H;
+      snap.getContext("2d").drawImage(ctx.canvas, 0, 0);
+    }
+    qdsOverlay(ctx, W, H, tpl);
+    qdsPaintPanel(ctx, W, H, tpl, snap);
+    qdsFrame(ctx, W, H, tpl);
+    if (tpl.lanterns) qdsLanterns(ctx, W, H, tpl.accent);
+    /* auto contrast: sample the text zone */
+    var area = qdsTextArea(W, H, tpl);
+    var ink = QDS.color || tpl.ink || "#ffffff";
+    if (!QDS.color && !opts.keepInk){
+      var probe = { x: area.x, y: area.y, w: area.w, h: Math.min(area.h, H * 0.5) };
+      var lum = qdsAvgLum(ctx.canvas, probe);
+      if (lum > 0.62) ink = "#14301f";
+      else if (lum < 0.30 && !tpl.light) ink = "#ffffff";
+    }
+    var s = parseInt($("qdsSurah").value, 10) || 1;
+    var surahName = SURAHS[s - 1][0];
+    if (QDS.label) qdsHeader(ctx, W, H, tpl, surahName, ink);
+    var lay = qdsLayout(text, area, qdsFontStack());
+    var trans = (QDS.trans && QDS.transText) ? QDS.transText : "";
+    var th = 0;
+    if (trans){
+      var tm = qdsMeasure();
+      tm.font = Math.round(W * 0.021) + "px 'IBM Plex Sans Arabic',sans-serif";
+      th = wrapLines(tm, trans, area.w).length * W * 0.021 * 1.7 + W * 0.02;
+    }
+    var blockH = lay.totalH + th;
+    var y0 = area.y + Math.max(0, (area.h - blockH) / 2) + lay.size * 0.92;
+    ctx.save();
+    ctx.direction = "rtl";
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.font = lay.size + "px " + qdsFontStack();
+    if (opts.alpha != null){
+      var reveal = Math.max(1, Math.round(lay.lines.length * opts.alpha));
+      var full = lay.lines;
+      lay = { lines: full.slice(0, reveal), size: lay.size, lh: lay.lh, totalH: lay.totalH, overflow: lay.overflow, area: lay.area };
+    }
+    qdsDrawAyahText(ctx, lay, W / 2, y0, ink);
+    ctx.restore();
+    if (trans){
+      ctx.save();
+      ctx.direction = "ltr"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+      var tf = Math.round(W * 0.021);
+      ctx.font = tf + "px 'IBM Plex Sans Arabic',sans-serif";
+      ctx.fillStyle = ink; ctx.globalAlpha = 0.85;
+      var tl = wrapLines(ctx, trans, area.w);
+      var ty = y0 + lay.totalH + tf * 1.15;
+      for (var i = 0; i < tl.length; i++){ ctx.fillText(tl[i], W / 2, ty); ty += tf * 1.7; }
+      ctx.restore();
+    }
+    if (QDS.label){
+      ctx.save();
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "600 " + Math.round(W * 0.024) + "px 'Noto Kufi Arabic',sans-serif";
+      ctx.fillStyle = tpl.accent || "#d9a92f";
+      var ly = Math.min(H - H * 0.115, y0 + blockH + W * 0.028);
+      ctx.fillText("﴿ " + qdsLabel() + " ﴾", W / 2, ly);
+      ctx.restore();
+    }
+    qdsFooter(ctx, W, H, tpl, ink);
+    return { lay: lay, ink: ink, text: text };
+  }
+  /* ---------- translation (QuranEnc, approved source; off by default) ---------- */
+  QDS.transText = "";
+  function qdsFetchTrans(){
+    if (!QDS.trans){ QDS.transText = ""; qdsDraw(); return; }
+    var s = parseInt($("qdsSurah").value, 10) || 1;
+    var f = parseInt($("qdsFrom").value, 10) || 1;
+    var t = parseInt($("qdsTo").value, 10) || f;
+    var key = s + ":" + f + "-" + t;
+    if (QDS.transCache[key] !== undefined){ QDS.transText = QDS.transCache[key]; qdsDraw(); return; }
+    var jobs = [];
+    for (var a = f; a <= t; a++){
+      (function(a){
+        jobs.push(fetch("https://quranenc.com/api/v1/translation/ayah/english_saheeh/" + s + "/" + a)
+          .then(function(r){ return r.json(); })
+          .then(function(j){ return (j && j.result && j.result.translation) || ""; })
+          .catch(function(){ return ""; }));
+      })(a);
+    }
+    Promise.all(jobs).then(function(parts){
+      var txt = parts.filter(Boolean).join(" ");
+      QDS.transCache[key] = txt;
+      QDS.transText = txt;
+      if (!txt) qdsStatus("تعذّر جلب الترجمة الآن (تحتاج اتصالًا) — التصميم بدونها.");
+      qdsDraw();
+    });
+  }
+  /* ---------- preview ---------- */
+  function qdsStatus(msg){ var el = $("qdsStatus"); if (el) el.textContent = msg || ""; }
+  var _qdsDrawTimer = null;
+  function qdsDraw(){
+    if (_qdsDrawTimer) return;
+    _qdsDrawTimer = setTimeout(function(){
+      _qdsDrawTimer = null;
+      var cv = $("qdsCanvas"); if (!cv) return;
+      var ctx = cv.getContext("2d");
+      var tpl = qdsTpl();
+      var done = function(img){
+        var r = qdsRender(ctx, cv.width, cv.height, { bgImg: img });
+        qdsHintUpdate(r);
+      };
+      if (tpl.bg && tpl.bg.img) qdsLoadImg(tpl.bg.img).then(function(im){ done(im); }).catch(function(){ done(null); });
+      else done(null);
+    }, 30);
+  }
+  function qdsHintUpdate(r){
+    var hint = $("qdsHint"); if (!hint) return;
+    var tpl = qdsTpl();
+    var parts = [];
+    if (r && r.lay && r.lay.overflow){
+      parts.push("الآية طويلة على هذا القالب — جرّب قالبًا أطول (عمودي) أو قلّل عدد الآيات.");
+    } else if (r && r.text && r.text.length > 600){
+      parts.push("آية طويلة: تم ضبط حجم الخط تلقائيًا لتناسب التصميم.");
+    }
+    hint.textContent = parts.join(" ") || ("القالب: " + tpl.name + " — عدّل من الأدوات بالأسفل، والمعاينة تتحدث فورًا.");
+  }
+  /* ---------- suggestions by ayah length ---------- */
+  function qdsSuggest(){
+    var box = $("qdsSuggest"); if (!box) return;
+    var text = qdsText();
+    var ids = [];
+    if (text.length > 700) ids = ["lux-arch", "nat-sunrise", "royal-arch", "mak-makkah", "min-ivory"];
+    else if (text.length > 260) ids = ["arch-dusk", "marble-emerald", "glass-night", "bot-cream", "mod-geo-emerald"];
+    else ids = ["royal-geo", "night-crescent", "emb-ivory", "water-emerald", "ram-lanterns"];
+    box.style.display = "flex";
+    box.innerHTML = "";
+    var lbl = document.createElement("span");
+    lbl.textContent = "مقترحة لهذه الآية:";
+    lbl.style.fontWeight = "800"; lbl.style.fontSize = "12.5px";
+    box.appendChild(lbl);
+    ids.forEach(function(id){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chipbtn";
+      b.textContent = QDS_BY_ID[id].name;
+      b.addEventListener("click", function(){ qdsSelectTpl(id); });
+      box.appendChild(b);
+    });
+  }
+  /* ---------- gallery ---------- */
+  function qdsCatList(){
+    if (QDS.cat === "fav") return QDS_TPLS.filter(function(t){ return QDS.favs.indexOf(t.id) >= 0; });
+    if (QDS.cat === "recent") return QDS.recent.map(function(id){ return QDS_BY_ID[id]; }).filter(Boolean);
+    return QDS_TPLS.filter(function(t){ return t.cat === QDS.cat; });
+  }
+  function qdsRenderCats(){
+    var box = $("qdsCats"); if (!box) return;
+    box.innerHTML = "";
+    QDS_CATS.forEach(function(c){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chipbtn" + (QDS.cat === c[0] ? " on" : "");
+      b.textContent = c[1] + (c[0] === "fav" && QDS.favs.length ? " (" + toArDigits(QDS.favs.length) + ")" : "");
+      b.addEventListener("click", function(){ QDS.cat = c[0]; qdsRenderCats(); qdsRenderGallery(); });
+      box.appendChild(b);
+    });
+  }
+  function qdsThumb(tpl, cell){
+    var cv = document.createElement("canvas");
+    cv.width = 216; cv.height = 288;
+    cell.appendChild(cv);
+    var ctx = cv.getContext("2d");
+    var render = function(img){
+      var mini = { lines: ["بِسْمِ اللَّهِ", "الرَّحْمَٰنِ الرَّحِيمِ"], size: 30, lh: 46, totalH: 92, overflow: false };
+      var saveColor = QDS.color, saveFx = QDS.fx, saveFrame = QDS.frame, saveLabel = QDS.label, saveSig = QDS.sig, saveLogo = QDS.logo, saveTrans = QDS.trans;
+      QDS.color = ""; QDS.fx = tpl.fxDef || "shadow"; QDS.frame = true; QDS.label = false; QDS.sig = false; QDS.logo = "off"; QDS.trans = false;
+      qdsPaintBg(ctx, 216, 288, tpl, img, null);
+      var snap = null;
+      if (tpl.panel === "glass"){ snap = document.createElement("canvas"); snap.width = 216; snap.height = 288; snap.getContext("2d").drawImage(cv, 0, 0); }
+      qdsOverlay(ctx, 216, 288, tpl);
+      qdsPaintPanel(ctx, 216, 288, tpl, snap);
+      qdsFrame(ctx, 216, 288, tpl);
+      if (tpl.lanterns) qdsLanterns(ctx, 216, 288, tpl.accent);
+      ctx.save();
+      ctx.direction = "rtl"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+      ctx.font = "30px " + qdsFontStack();
+      var area = qdsTextArea(216, 288, tpl);
+      var y0 = area.y + Math.max(0, (area.h - 92) / 2) + 28;
+      qdsDrawAyahText(ctx, mini, 108, y0, tpl.ink || "#ffffff");
+      ctx.restore();
+      QDS.color = saveColor; QDS.fx = saveFx; QDS.frame = saveFrame; QDS.label = saveLabel; QDS.sig = saveSig; QDS.logo = saveLogo; QDS.trans = saveTrans;
+    };
+    if (tpl.bg && tpl.bg.img) qdsLoadImg(tpl.bg.img).then(function(im){ render(im); }).catch(function(){ render(null); });
+    else render(null);
+  }
+  function qdsRenderGallery(){
+    var gal = $("qdsGal"); if (!gal) return;
+    gal.innerHTML = "";
+    var list = qdsCatList();
+    if (!list.length){
+      var p = document.createElement("p");
+      p.className = "muted";
+      p.textContent = QDS.cat === "fav" ? "لا توجد قوالب مفضلة بعد — اضغط نجمة أي قالب لإضافته هنا." : "لا توجد عناصر بعد.";
+      p.style.gridColumn = "1 / -1";
+      gal.appendChild(p);
+      return;
+    }
+    list.forEach(function(tpl){
+      var cell = document.createElement("div");
+      cell.className = "qds-cell" + (QDS.tpl === tpl.id ? " on" : "");
+      var fav = document.createElement("button");
+      fav.type = "button";
+      fav.className = "qds-fav" + (QDS.favs.indexOf(tpl.id) >= 0 ? " on" : "");
+      fav.setAttribute("aria-label", "مفضلة");
+      fav.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="' + (QDS.favs.indexOf(tpl.id) >= 0 ? "#d9a92f" : "none") + '" stroke="#d9a92f" stroke-width="2"><path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9z"/></svg>';
+      fav.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        var i = QDS.favs.indexOf(tpl.id);
+        if (i >= 0) QDS.favs.splice(i, 1); else QDS.favs.push(tpl.id);
+        try { lsSet("kr_qds_favs", QDS.favs); } catch(e){}
+        qdsRenderCats(); qdsRenderGallery();
+      });
+      cell.appendChild(fav);
+      qdsThumb(tpl, cell);
+      var nm = document.createElement("span");
+      nm.className = "qds-cellname";
+      nm.textContent = tpl.name;
+      cell.appendChild(nm);
+      cell.addEventListener("click", function(){ qdsSelectTpl(tpl.id); });
+      gal.appendChild(cell);
+    });
+  }
+  function qdsSelectTpl(id){
+    if (!QDS_BY_ID[id]) return;
+    QDS.tpl = id;
+    var i = QDS.recent.indexOf(id);
+    if (i >= 0) QDS.recent.splice(i, 1);
+    QDS.recent.unshift(id);
+    QDS.recent = QDS.recent.slice(0, 12);
+    try { lsSet("kr_qds_recent", QDS.recent); } catch(e){}
+    qdsRenderGallery();
+    qdsDraw();
+  }
+
+  /* ---------- 5 designs in one tap ---------- */
+  function qdsFive(){
+    var text = qdsText();
+    var pool;
+    if (text.length > 700) pool = ["lux-arch", "royal-arch", "mak-makkah", "nat-sunrise", "min-ivory", "marble-emerald", "arch-dusk"];
+    else if (text.length > 260) pool = ["glass-night", "bot-cream", "mod-geo-emerald", "night-milky", "manu-light", "lux-geo", "water-blue"];
+    else pool = ["royal-geo", "night-crescent", "emb-ivory", "water-emerald", "ram-lanterns", "glass-ivory", "mod-swash"];
+    var picks = pool.filter(function(id){ return id !== QDS.tpl; }).slice(0, 5);
+    var overlay = document.createElement("div");
+    overlay.className = "qds-five";
+    var card = document.createElement("div");
+    card.className = "qds-five-card";
+    var h = document.createElement("h3");
+    h.textContent = "خمسة تصاميم لهذه الآية — اضغط أي تصميم لاعتماده";
+    card.appendChild(h);
+    var grid = document.createElement("div");
+    grid.className = "qds-five-grid";
+    card.appendChild(grid);
+    var close = document.createElement("button");
+    close.type = "button"; close.className = "btn"; close.textContent = "إغلاق";
+    close.style.width = "100%"; close.style.justifyContent = "center";
+    close.addEventListener("click", function(){ overlay.remove(); });
+    card.appendChild(close);
+    overlay.appendChild(card);
+    overlay.addEventListener("click", function(ev){ if (ev.target === overlay) overlay.remove(); });
+    document.body.appendChild(overlay);
+    picks.forEach(function(id){
+      var tpl = QDS_BY_ID[id];
+      var cell = document.createElement("button");
+      cell.type = "button"; cell.className = "qds-five-cell";
+      var cv = document.createElement("canvas");
+      cv.width = 324; cv.height = 576;
+      cell.appendChild(cv);
+      var nm = document.createElement("span");
+      nm.textContent = tpl.name;
+      cell.appendChild(nm);
+      cell.addEventListener("click", function(){ overlay.remove(); qdsSelectTpl(id); });
+      grid.appendChild(cell);
+      var ctx = cv.getContext("2d");
+      var render = function(img){ qdsRender(ctx, 324, 576, { tpl: tpl, bgImg: img }); };
+      if (tpl.bg && tpl.bg.img) qdsLoadImg(tpl.bg.img).then(function(im){ render(im); }).catch(function(){ render(null); });
+      else render(null);
+    });
+  }
+  /* ---------- export ---------- */
+  function qdsDims(){
+    var p = QDS.size.split("x");
+    return { w: parseInt(p[0], 10), h: parseInt(p[1], 10) };
+  }
+  function qdsExportCanvas(){
+    var d = qdsDims();
+    var cv = document.createElement("canvas");
+    cv.width = d.w; cv.height = d.h;
+    var ctx = cv.getContext("2d");
+    var tpl = qdsTpl();
+    return new Promise(function(res){
+      var finish = function(img){ qdsRender(ctx, d.w, d.h, { bgImg: img }); res(cv); };
+      if (tpl.bg && tpl.bg.img) qdsLoadImg(tpl.bg.img).then(function(im){ finish(im); }).catch(function(){ finish(null); });
+      else finish(null);
+    });
+  }
+  function qdsFileBase(){
+    var s = parseInt($("qdsSurah").value, 10) || 1;
+    var f = parseInt($("qdsFrom").value, 10) || 1;
+    var t = parseInt($("qdsTo").value, 10) || f;
+    return "khair-rafeeq-" + s + "-" + f + (t > f ? "-" + t : "");
+  }
+  function qdsBlobDownload(blob, name){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function qdsDownload(){
+    qdsStatus("جارٍ تجهيز الصورة بجودة كاملة…");
+    qdsExportCanvas().then(function(cv){
+      var mime = QDS.format === "png" ? "image/png" : QDS.format === "jpeg" ? "image/jpeg" : "image/webp";
+      cv.toBlob(function(blob){
+        if (!blob){ qdsStatus("تعذّر إنشاء الصورة."); return; }
+        qdsBlobDownload(blob, qdsFileBase() + "." + QDS.format.replace("jpeg", "jpg"));
+        qdsStatus("تم حفظ الصورة — تجدها في التنزيلات.");
+      }, mime, 0.92);
+    });
+  }
+  function qdsOpenShare(blob){
+    try {
+      shareBlob = blob; /* the app's shared share-modal state */
+      var img = $("shareImg");
+      if (img){
+        if (img._url) URL.revokeObjectURL(img._url);
+        img._url = URL.createObjectURL(blob);
+        img.src = img._url;
+      }
+      var m = $("shareModal");
+      if (m){ m.classList.add("show"); qdsStatus(""); return; }
+      throw new Error("no modal");
+    } catch(e){ qdsBlobDownload(blob, qdsFileBase() + ".png"); }
+  }
+  function qdsShare(){
+    qdsStatus("جارٍ تجهيز الصورة للمشاركة…");
+    qdsExportCanvas().then(function(cv){
+      cv.toBlob(function(blob){
+        if (!blob){ qdsStatus("تعذّر إنشاء الصورة."); return; }
+        qdsOpenShare(blob);
+      }, "image/png");
+    });
+  }
+  /* ---------- saved designs (localStorage) ---------- */
+  function qdsSavedList(){ try { return lsGet("kr_qds_saved", []) || []; } catch(e){ return []; } }
+  function qdsSaveDesign(){
+    var st = {
+      tpl: QDS.tpl, surah: parseInt($("qdsSurah").value, 10) || 1,
+      from: parseInt($("qdsFrom").value, 10) || 1, to: parseInt($("qdsTo").value, 10) || 1,
+      font: QDS.font, fontOff: QDS.fontOff, lineH: QDS.lineH, color: QDS.color, fx: QDS.fx,
+      pos: QDS.pos, scrim: QDS.scrim, frame: QDS.frame, label: QDS.label, logo: QDS.logo, sig: QDS.sig,
+      size: QDS.size, format: QDS.format, ts: Date.now()
+    };
+    qdsExportCanvas().then(function(cv){
+      try {
+        var tc = document.createElement("canvas");
+        tc.width = 180; tc.height = 240;
+        tc.getContext("2d").drawImage(cv, 0, 0, 180, 240);
+        st.thumb = tc.toDataURL("image/jpeg", 0.72);
+      } catch(e){}
+      var list = qdsSavedList();
+      list.unshift(st);
+      list = list.slice(0, 12);
+      try { lsSet("kr_qds_saved", list); } catch(e){}
+      qdsRenderSaved();
+      qdsStatus("تم حفظ التصميم في «تصاميمي».");
+    });
+  }
+  function qdsRenderSaved(){
+    var wrap = $("qdsSavedWrap"), box = $("qdsSaved");
+    if (!wrap || !box) return;
+    var list = qdsSavedList();
+    wrap.style.display = list.length ? "block" : "none";
+    box.innerHTML = "";
+    list.forEach(function(st, idx){
+      var d = document.createElement("div");
+      d.className = "qds-savedcell";
+      if (st.thumb){
+        var im = document.createElement("img");
+        im.src = st.thumb; im.alt = "";
+        d.appendChild(im);
+      }
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "qds-del"; del.textContent = "×";
+      del.setAttribute("aria-label", "حذف");
+      del.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        var l = qdsSavedList(); l.splice(idx, 1);
+        try { lsSet("kr_qds_saved", l); } catch(e){}
+        qdsRenderSaved();
+      });
+      d.appendChild(del);
+      d.addEventListener("click", function(){ qdsApplySaved(st); });
+      box.appendChild(d);
+    });
+  }
+  function qdsApplySaved(st){
+    QDS.tpl = st.tpl; QDS.font = st.font || "uthmani"; QDS.fontOff = st.fontOff || 0;
+    QDS.lineH = st.lineH || 1.9; QDS.color = st.color || ""; QDS.fx = st.fx || "shadow";
+    QDS.pos = st.pos || "center"; QDS.scrim = st.scrim != null ? st.scrim : 0.45;
+    QDS.frame = st.frame !== false; QDS.label = st.label !== false;
+    QDS.logo = st.logo || "small"; QDS.sig = st.sig !== false;
+    QDS.size = st.size || "1080x1920"; QDS.format = st.format || "png";
+    var tpl = QDS_BY_ID[QDS.tpl];
+    if (tpl) QDS.cat = tpl.cat;
+    $("qdsSurah").value = st.surah;
+    qdsFillAyahs();
+    $("qdsFrom").value = st.from; $("qdsTo").value = st.to;
+    qdsSyncControls();
+    qdsRenderCats(); qdsRenderGallery();
+    qdsDraw();
+  }
+  function qdsSyncControls(){
+    document.querySelectorAll("#qdsFonts .chipbtn").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-qdsfont") === QDS.font); });
+    document.querySelectorAll("#qdsFx .chipbtn").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-qdsfx") === QDS.fx); });
+    document.querySelectorAll("#qdsPos .chipbtn").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-qdspos") === QDS.pos); });
+    document.querySelectorAll("#qdsLogo .chipbtn").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-qdslogo") === QDS.logo); });
+    document.querySelectorAll("#qdsSizes .chipbtn").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-qdssize") === QDS.size); });
+    document.querySelectorAll("#qdsFormats .chipbtn").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-qdsformat") === QDS.format); });
+    document.querySelectorAll("#qdsColors .qds-sw").forEach(function(b){ b.classList.toggle("on", (b.getAttribute("data-qdscolor") || "") === QDS.color); });
+    $("qdsFontSize").value = QDS.fontOff;
+    $("qdsFontLbl").textContent = QDS.fontOff === 0 ? "تلقائي" : (QDS.fontOff > 0 ? "+" + toArDigits(QDS.fontOff) : "−" + toArDigits(-QDS.fontOff));
+    $("qdsLineH").value = QDS.lineH;
+    $("qdsScrim").value = QDS.scrim;
+    $("qdsFrameOn").checked = QDS.frame;
+    $("qdsLabelOn").checked = QDS.label;
+    $("qdsSigOn").checked = QDS.sig;
+  }
+  /* ---------- selection ---------- */
+  function qdsFillAyahs(){
+    var s = parseInt($("qdsSurah").value, 10) || 1;
+    var n = SURAHS[s - 1][1];
+    var f = $("qdsFrom"), t = $("qdsTo");
+    var fv = parseInt(f.value, 10) || 1, tv = parseInt(t.value, 10) || fv;
+    f.innerHTML = ""; t.innerHTML = "";
+    for (var i = 1; i <= n; i++){
+      var o1 = document.createElement("option"); o1.value = i; o1.textContent = toArDigits(i); f.appendChild(o1);
+      var o2 = document.createElement("option"); o2.value = i; o2.textContent = toArDigits(i); t.appendChild(o2);
+    }
+    f.value = Math.min(fv, n); t.value = Math.min(Math.max(tv, parseInt(f.value, 10)), n);
+  }
+  /* ---------- Motion Studio (per-ayah synced video) ---------- */
+  function qdsVidReciters(){
+    var sel = $("qdsReciter"); if (!sel) return;
+    sel.innerHTML = "";
+    Object.keys(RECITERS).forEach(function(k){
+      var r = RECITERS[k];
+      if (!r.edition) return;
+      var o = document.createElement("option");
+      o.value = k; o.textContent = r.name;
+      if (k === reciterKey) o.selected = true;
+      sel.appendChild(o);
+    });
+  }
+  function qdsVidAyahs(){
+    var s = parseInt($("qdsSurah").value, 10) || 1;
+    var f = parseInt($("qdsFrom").value, 10) || 1;
+    var t = parseInt($("qdsTo").value, 10) || f;
+    if (t < f) t = f;
+    var out = [];
+    if (!QDS_Q) return out;
+    for (var a = f; a <= t; a++) out.push({ s: s, a: a, g: surahGlobalBase(s) + a, text: QDS_Q.s[s - 1][a - 1] + " ﴿" + toArDigits(a) + "﴾" });
+    return out;
+  }
+  function qdsVidMake(){
+    if (QDS.vidBusy) return;
+    var status = $("qdsVidStatus"), note = $("qdsVidNote");
+    var cv = $("qdsVidCanvas"), ctx = cv.getContext("2d");
+    cv.style.display = "block"; /* the recording canvas must stay VISIBLE (v3.33 lesson) */
+    var withAudio = $("qdsVidAudio").checked;
+    var slug = $("qdsReciter").value || reciterKey;
+    var rec = RECITERS[slug];
+    var ayahs = qdsVidAyahs();
+    var tpl = qdsTpl();
+    var high = QDS.vidQ === "1080";
+    cv.width = high ? 1080 : 720;
+    cv.height = high ? 1920 : 1280;
+    var useAudio = withAudio && rec && rec.edition && typeof MediaRecorder !== "undefined" && cv.captureStream;
+    var mime = "";
+    if (typeof MediaRecorder !== "undefined"){
+      ["video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"].forEach(function(m){
+        if (!mime && MediaRecorder.isTypeSupported(m)) mime = m;
+      });
+    }
+    if (!mime){
+      status.textContent = "المتصفح الحالي لا يدعم تسجيل الفيديو — جرّب كروم أو سفاري حديثًا.";
+      return;
+    }
+    note.textContent = mime.indexOf("mp4") === 0
+      ? "الصيغة: MP4 — تُشغَّل مباشرة في كل الأجهزة."
+      : "الصيغة: WebM — متصفحك لا يسجّل MP4؛ تُشغَّل في كروم وأندرويد ومعظم التطبيقات.";
+    QDS.vidBusy = true;
+    $("qdsVidMake").disabled = true;
+    $("qdsVidActions").style.display = "none";
+    $("qdsVidPreview").style.display = "none";
+    var bgImg = null;
+    var prep = (tpl.bg && tpl.bg.img) ? qdsLoadImg(tpl.bg.img).catch(function(){ return null; }) : Promise.resolve(null);
+    prep.then(function(img){
+      bgImg = img;
+      /* ---- audio graph (per-ayah, same pattern as the v3.33 maker) ---- */
+      var AC = window.AudioContext || window.webkitAudioContext;
+      var actx = null, dest = null, audioEl = null;
+      if (useAudio && AC){
+        try {
+          actx = new AC();
+          dest = actx.createMediaStreamDestination();
+          audioEl = new Audio();
+          audioEl.crossOrigin = "anonymous";
+          var srcNode = actx.createMediaElementSource(audioEl);
+          srcNode.connect(dest);
+          srcNode.connect(actx.destination);
+        } catch(e){ useAudio = false; audioEl = null; }
+      } else useAudio = false;
+      var stream = cv.captureStream(30);
+      if (useAudio && dest) dest.stream.getAudioTracks().forEach(function(tr){ stream.addTrack(tr); });
+      var chunks = [];
+      var mr = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: high ? 8000000 : 4000000 });
+      mr.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
+      mr.onstop = function(){
+        QDS.vidBusy = false;
+        $("qdsVidMake").disabled = false;
+        var blob = new Blob(chunks, { type: mime });
+        QDS.vidBlob = blob; QDS.vidMime = mime;
+        if (QDS.vidUrl) URL.revokeObjectURL(QDS.vidUrl);
+        QDS.vidUrl = URL.createObjectURL(blob);
+        var pv = $("qdsVidPreview");
+        pv.src = QDS.vidUrl; pv.style.display = "block";
+        $("qdsVidActions").style.display = "flex";
+        status.textContent = "تم إنشاء الفيديو بنجاح — عاينه ثم نزّله أو شاركه.";
+        if (audioEl){ try { audioEl.pause(); } catch(e){} }
+        if (actx){ try { actx.close(); } catch(e){} }
+      };
+      mr.start(250);
+      status.textContent = "جارٍ تسجيل الفيديو… أبقِ هذه الشاشة مفتوحة حتى ينتهي.";
+      var t0 = performance.now(), DUR = 2600;
+      var idx = 0;
+      function renderFrame(){
+        var el = (performance.now() - t0) / 1000;
+        var tt = Math.min(1, el / (DUR / 1000));
+        var parts = ayahs.slice(0, idx + 1).map(function(x){ return x.text; });
+        var alpha = useAudio ? 1 : Math.min(1, tt * 1.6);
+        qdsRender(ctx, cv.width, cv.height, { tpl: tpl, bgImg: bgImg, t: tt, text: parts.join(" "), alpha: alpha });
+        if (idx < ayahs.length - 1 || tt < 1) requestAnimationFrame(renderFrame);
+      }
+      requestAnimationFrame(renderFrame);
+      function finish(){ setTimeout(function(){ try { mr.stop(); } catch(e){} }, 500); }
+      function next(){
+        if (idx >= ayahs.length){ finish(); return; }
+        var cur = ayahs[idx];
+        if (useAudio && audioEl){
+          status.textContent = "جارٍ التسجيل — الآية " + toArDigits(cur.a) + " من " + toArDigits(ayahs.length) + "…";
+          audioEl.src = "https://cdn.islamic.network/quran/audio/" + (rec.br || 128) + "/" + rec.edition + "/" + cur.g + ".mp3";
+          var advanced = false;
+          var advance = function(){
+            if (advanced) return; advanced = true;
+            idx++; t0 = performance.now();
+            setTimeout(next, 350);
+          };
+          audioEl.onended = advance;
+          audioEl.onerror = function(){ setTimeout(advance, 1200); };
+          if (actx && actx.state === "suspended") actx.resume();
+          var p = audioEl.play();
+          if (p && p.catch) p.catch(function(){ setTimeout(advance, 1200); });
+          setTimeout(function(){ if (!advanced && audioEl.paused) advance(); }, 20000);
+        } else {
+          status.textContent = "جارٍ التسجيل (بدون صوت) — الآية " + toArDigits(cur.a) + " من " + toArDigits(ayahs.length) + "…";
+          setTimeout(function(){ idx++; t0 = performance.now(); next(); }, DUR);
+        }
+      }
+      next();
+    });
+  }
+  /* ---------- init ---------- */
+  var QDS_CUSTOM = { id: "custom", cat: "custom", name: "خلفية خاصة", bg: {}, frame: "double", ink: "#ffffff", accent: "#d9a92f", overlay: "vgrad" };
+  function initVerseDesigner(){
+    var sel = $("qdsSurah"); if (!sel || sel.options.length) { if (sel) qdsDraw(); return; }
+    SURAHS.forEach(function(s, i){
+      var o = document.createElement("option");
+      o.value = i + 1; o.textContent = (i + 1) + " · " + s[0];
+      sel.appendChild(o);
+    });
+    sel.value = 112;
+    qdsFillAyahs();
+    $("qdsFrom").value = 1; $("qdsTo").value = 1;
+    qdsVidReciters();
+    /* selection changes */
+    sel.addEventListener("change", function(){ qdsFillAyahs(); qdsFetchTrans(); qdsSuggest(); qdsDraw(); });
+    $("qdsFrom").addEventListener("change", function(){
+      if (parseInt($("qdsTo").value, 10) < parseInt($("qdsFrom").value, 10)) $("qdsTo").value = $("qdsFrom").value;
+      qdsFetchTrans(); qdsSuggest(); qdsDraw();
+    });
+    $("qdsTo").addEventListener("change", function(){
+      if (parseInt($("qdsTo").value, 10) < parseInt($("qdsFrom").value, 10)) $("qdsFrom").value = $("qdsTo").value;
+      qdsFetchTrans(); qdsSuggest(); qdsDraw();
+    });
+    /* gallery */
+    qdsRenderCats(); qdsRenderGallery(); qdsRenderSaved(); qdsSuggest();
+    /* mode tabs */
+    document.querySelectorAll("#qdsModeTabs .chipbtn").forEach(function(b){
+      b.addEventListener("click", function(){
+        document.querySelectorAll("#qdsModeTabs .chipbtn").forEach(function(x){ x.classList.remove("on"); });
+        b.classList.add("on");
+        QDS.mode = b.getAttribute("data-qdsmode");
+        $("qdsImageBox").style.display = QDS.mode === "image" ? "" : "none";
+        $("qdsVideoBox").style.display = QDS.mode === "video" ? "" : "none";
+      });
+    });
+    /* controls */
+    $("qdsFive").addEventListener("click", qdsFive);
+    document.querySelectorAll("#qdsFonts .chipbtn").forEach(function(b){
+      b.addEventListener("click", function(){ QDS.font = b.getAttribute("data-qdsfont"); qdsSyncControls(); qdsDraw(); });
+    });
+    $("qdsFontSize").addEventListener("input", function(){ QDS.fontOff = parseInt(this.value, 10) || 0; qdsSyncControls(); qdsDraw(); });
+    $("qdsLineH").addEventListener("input", function(){ QDS.lineH = parseFloat(this.value) || 1.9; qdsDraw(); });
+    document.querySelectorAll("#qdsColors .qds-sw[data-qdscolor]").forEach(function(b){
+      b.addEventListener("click", function(){ QDS.color = b.getAttribute("data-qdscolor") || ""; qdsSyncControls(); qdsDraw(); });
+    });
+    $("qdsColorCustom").addEventListener("input", function(){ QDS.color = this.value; qdsSyncControls(); qdsDraw(); });
+    document.querySelectorAll("#qdsFx .chipbtn").forEach(function(b){
+      b.addEventListener("click", function(){ QDS.fx = b.getAttribute("data-qdsfx"); qdsSyncControls(); qdsDraw(); });
+    });
+    document.querySelectorAll("#qdsPos .chipbtn").forEach(function(b){
+      b.addEventListener("click", function(){ QDS.pos = b.getAttribute("data-qdspos"); qdsSyncControls(); qdsDraw(); });
+    });
+    $("qdsScrim").addEventListener("input", function(){ QDS.scrim = parseFloat(this.value); qdsDraw(); });
+    $("qdsFrameOn").addEventListener("change", function(){ QDS.frame = this.checked; qdsDraw(); });
+    $("qdsLabelOn").addEventListener("change", function(){ QDS.label = this.checked; qdsDraw(); });
+    $("qdsSigOn").addEventListener("change", function(){ QDS.sig = this.checked; qdsDraw(); });
+    $("qdsTransOn").addEventListener("change", function(){ QDS.trans = this.checked; qdsFetchTrans(); });
+    document.querySelectorAll("#qdsLogo .chipbtn").forEach(function(b){
+      b.addEventListener("click", function(){ QDS.logo = b.getAttribute("data-qdslogo"); qdsSyncControls(); qdsDraw(); });
+    });
+    document.querySelectorAll("#qdsSizes .chipbtn").forEach(function(b){
+      b.addEventListener("click", function(){
+        QDS.size = b.getAttribute("data-qdssize"); qdsSyncControls();
+        var cv = $("qdsCanvas"), d = qdsDims();
+        var sc = 720 / d.w;
+        cv.width = 720; cv.height = Math.round(d.h * sc);
+        qdsDraw();
+      });
+    });
+    document.querySelectorAll("#qdsFormats .chipbtn").forEach(function(b){
+      b.addEventListener("click", function(){ QDS.format = b.getAttribute("data-qdsformat"); qdsSyncControls(); });
+    });
+    $("qdsBgFile").addEventListener("change", function(){
+      var f = this.files && this.files[0];
+      if (!f) return;
+      var url = URL.createObjectURL(f);
+      var im = new Image();
+      im.onload = function(){
+        QDS.customBg = im;
+        QDS_BY_ID["custom"] = QDS_CUSTOM;
+        QDS.tpl = "custom";
+        qdsRenderGallery();
+        qdsStatus("تم تعيين خلفيتك الخاصة — عدّل العتامة ولون النص من الأدوات المتقدمة.");
+        qdsDraw();
+      };
+      im.src = url;
+    });
+    $("qdsDownload").addEventListener("click", qdsDownload);
+    $("qdsShare").addEventListener("click", qdsShare);
+    $("qdsSaveDesign").addEventListener("click", qdsSaveDesign);
+    /* video */
+    document.querySelectorAll("#qdsQuality .chipbtn").forEach(function(b){
+      b.addEventListener("click", function(){
+        document.querySelectorAll("#qdsQuality .chipbtn").forEach(function(x){ x.classList.remove("on"); });
+        b.classList.add("on");
+        QDS.vidQ = b.getAttribute("data-qdsq");
+      });
+    });
+    var ua = navigator.userAgent || "";
+    var iosOld = /iP(hone|ad|od)/.test(ua) && !/OS 1[7-9]_/.test(ua) && !/OS 2[0-9]_/.test(ua);
+    if (iosOld) $("qdsVidNote").textContent = "تنبيه: إصدار سفاري على جهازك قديم — تسجيل الفيديو داخل المتصفح قد لا يعمل؛ حدّث النظام أو استخدم كروم.";
+    $("qdsVidMake").addEventListener("click", qdsVidMake);
+    $("qdsVidDownload").addEventListener("click", function(){
+      if (QDS.vidBlob) qdsBlobDownload(QDS.vidBlob, qdsFileBase() + "-video." + (QDS.vidMime.indexOf("mp4") >= 0 ? "mp4" : "webm"));
+    });
+    $("qdsVidShare").addEventListener("click", function(){
+      if (!QDS.vidBlob) return;
+      var ext = QDS.vidMime.indexOf("mp4") >= 0 ? "mp4" : "webm";
+      var file = new File([QDS.vidBlob], qdsFileBase() + "-video." + ext, { type: QDS.vidBlob.type || QDS.vidMime });
+      if (navigator.canShare && navigator.canShare({ files: [file] })){
+        navigator.share({ files: [file], title: "خير رفيق" }).catch(function(){});
+      } else {
+        qdsBlobDownload(QDS.vidBlob, qdsFileBase() + "-video." + ext);
+        qdsStatus("المشاركة المباشرة للفيديو غير مدعومة هنا — تم تنزيله بدلًا من ذلك.");
+      }
+    });
+    loadQuranText().then(function(q){ QDS_Q = q; qdsDraw(); qdsSuggest(); }).catch(function(){});
+    qdsDraw();
+  }
+  /* QA / automation hook (harmless in production) */
+  window.__qds = { state: QDS, tpls: QDS_TPLS, render: qdsRender, select: qdsSelectTpl, draw: qdsDraw, data: function(){ return QDS_Q; } };
 
   /* ============ 8a. Hifz by age ============ */
   var HIFZ_AGES = {
