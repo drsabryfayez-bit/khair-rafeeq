@@ -24,7 +24,7 @@
     <title>خير رفيق — تطبيق إسلامي شامل</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Aref+Ruqaa:wght@400;700&family=Allura&display=swap" rel="stylesheet" />
     <script>
       /* Apply the saved theme + UI language before first paint (no flash) */
       (function(){ try {
@@ -2642,7 +2642,7 @@ html[data-theme="dark"] #view-home .ayah-banner .txt{ color:#fff; }
                 <label class="qds-check"><input type="checkbox" id="qdsTransOn" /> ترجمة معاني الآية (Sahih International — QuranEnc) — تحتاج اتصالًا</label>
                 <p class="qds-lbl" style="margin-top:8px">شعار «خير رفيق»</p>
                 <div class="rec-filters" id="qdsLogo">
-                  <button class="chipbtn on" type="button" data-qdslogo="small">أنيق</button>
+                  <button class="chipbtn on" type="button" data-qdslogo="small">صغير أنيق</button>
                   <button class="chipbtn" type="button" data-qdslogo="tiny">أصغر</button>
                   <button class="chipbtn" type="button" data-qdslogo="off">بدون</button>
                 </div>
@@ -11279,33 +11279,28 @@ window.KR_V327 = {
     var by = H - H * 0.070;
     ctx.save();
     ctx.textBaseline = "middle";
-    /* «خير رفيق» brand — bottom-centre, enlarged (v3.41, Sabry: «خير رفيق كبيرة شوية») */
+    if (QDS.logo === "off" && !QDS.sig){ ctx.restore(); return; }
+    /* «خير رفيق» brand — WORDMARK TEXT ONLY in its exact v3.40 formatting (font, 600 weight, size, ink colour), re-centred on the wordmark alone; the circular «خ» badge is REMOVED entirely (v3.42, Sabry: «شيل حرف خ» + «نفس التنسيق السابق تمام قبل التعديل») */
     if (QDS.logo !== "off"){
-      var logoS = QDS.logo === "tiny" ? W * 0.051 : W * 0.063;
-      /* on wide/short formats, lift the baseline so the larger mark never crosses the bottom edge */
-      var byL = Math.min(by, H * 0.978 - logoS * 0.62);
-      ctx.font = "600 " + Math.round(logoS) + "px 'Noto Kufi Arabic',sans-serif";
-      var logoW = ctx.measureText("خير رفيق").width + logoS * 1.45;
-      var x = (W - logoW) / 2;
-      ctx.save();
-      ctx.beginPath(); ctx.arc(x + logoS * 0.62, byL, logoS * 0.62, 0, 7);
-      ctx.fillStyle = "#0d5a39"; ctx.fill();
-      ctx.strokeStyle = ac; ctx.lineWidth = Math.max(1.6, logoS * 0.03); ctx.stroke();
-      ctx.fillStyle = "#f3d98b";
-      ctx.font = "700 " + Math.round(logoS * 0.8) + "px 'Amiri',serif";
-      ctx.textAlign = "center";
-      ctx.fillText("خ", x + logoS * 0.62, byL + 1);
-      ctx.restore();
+      var logoS = QDS.logo === "tiny" ? W * 0.030 : W * 0.037;
       ctx.font = "600 " + Math.round(logoS) + "px 'Noto Kufi Arabic',sans-serif";
       ctx.fillStyle = ink;
-      ctx.textAlign = "left";
-      ctx.fillText("خير رفيق", x + logoS * 1.45, byL);
+      ctx.textAlign = "center";
+      ctx.fillText("خير رفيق", W / 2, by);
+      /* thin elegant underline spanning exactly the wordmark's width, just below it, in the wordmark's own colour (v3.42, Sabry: «كلمه خير رفيق تحتها خط») */
+      var uw = ctx.measureText("خير رفيق").width;
+      var uy = by + logoS * 0.64;
+      ctx.save();
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = Math.max(1.2, logoS * 0.045);
+      ctx.beginPath(); ctx.moveTo(W / 2 - uw / 2, uy); ctx.lineTo(W / 2 + uw / 2, uy); ctx.stroke();
+      ctx.restore();
     }
-    /* «Sabry Fayez» — small thin signature at the bottom-left corner (v3.41, Sabry: «بخط صغير رفيع في الجنب من تحت») */
+    /* «Sabry Fayez» — handwritten signature in Allura script at the bottom-left corner (v3.42, Sabry picked style ٦ Allura: «ديوانى اكنه توقيع») — design ink colour, signature scale, kept legible */
     if (QDS.sig){
       ctx.save();
-      ctx.globalAlpha = 0.55;
-      ctx.font = "300 " + Math.round(W * 0.0165) + "px Georgia,'Times New Roman',serif";
+      ctx.globalAlpha = 0.88;
+      ctx.font = Math.round(W * 0.032) + "px 'Allura','Segoe Script',cursive";
       ctx.fillStyle = ink;
       ctx.textAlign = "left";
       ctx.fillText("Sabry Fayez", W * 0.058, by);
@@ -11632,8 +11627,17 @@ window.KR_V327 = {
     var tpl = qdsTpl();
     return new Promise(function(res){
       var finish = function(img){ qdsRender(ctx, d.w, d.h, { bgImg: img }); res(cv); };
-      if (tpl.bg && tpl.bg.img) qdsLoadImg(tpl.bg.img).then(function(im){ finish(im); }).catch(function(){ finish(null); });
-      else finish(null);
+      var go = function(){
+        if (tpl.bg && tpl.bg.img) qdsLoadImg(tpl.bg.img).then(function(im){ finish(im); }).catch(function(){ finish(null); });
+        else finish(null);
+      };
+      /* wait for the Allura signature font (and wordmark font) before drawing, so exports never fall back silently; graceful if offline */
+      if (document.fonts && document.fonts.load){
+        Promise.race([
+          Promise.all([ document.fonts.load("40px 'Allura'"), document.fonts.load("600 40px 'Noto Kufi Arabic'") ]),
+          new Promise(function(r){ setTimeout(r, 2500); })
+        ]).then(go).catch(go);
+      } else go();
     });
   }
   function qdsFileBase(){
@@ -11915,6 +11919,8 @@ window.KR_V327 = {
   /* ---------- init ---------- */
   var QDS_CUSTOM = { id: "custom", cat: "custom", name: "خلفية خاصة", bg: {}, frame: "double", ink: "#ffffff", accent: "#d9a92f", overlay: "vgrad" };
   function initVerseDesigner(){
+    /* preload the Allura signature font; redraw once it arrives so the preview signature never sits in a fallback font */
+    if (document.fonts && document.fonts.load){ document.fonts.load("40px 'Allura'").then(function(){ qdsDraw(); }).catch(function(){}); }
     var sel = $("qdsSurah"); if (!sel || sel.options.length) { if (sel) qdsDraw(); return; }
     SURAHS.forEach(function(s, i){
       var o = document.createElement("option");
