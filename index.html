@@ -1035,26 +1035,92 @@ input.listen-range{ width:100%; accent-color:var(--gold); height:28px; }
 .tasbih-beads circle.bead.cur{ fill:var(--brand); stroke:#07331f; stroke-width:1.6; }
 select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-weight:700; }
 </style>
+
+  <style>
+/* ================= v3.39 home preview-match (Sukun-style light home) ================= */
+/* Light header: small bismillah, title row, hijri pill, light action pills */
+#view-home .home-head{ margin:10px 0 12px; }
+#view-home .home-head .bismillah{ font-family:"Amiri Quran","Amiri",serif; font-size:17px; text-align:center; color:#14532d; margin:0 0 8px; }
+#view-home .hh-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+#view-home .hh-title{ flex:none; }
+#view-home .hh-title h1{ margin:0; font-size:20px; font-weight:800; color:#14532d; line-height:1.3; white-space:nowrap; }
+#view-home .hh-sub{ margin:2px 0 0; font-size:11.5px; color:#7a8a80; white-space:nowrap; }
+#view-home .dates{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+#view-home .chip{ display:inline-flex; align-items:center; gap:6px; background:var(--card); border:1px solid var(--line); color:var(--ink); padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:700; box-shadow:0 1px 4px rgba(20,50,35,.05); }
+#view-home .hijri-chip{ background:#e7f2e4; border-color:transparent; color:#14532d; font-size:12px; padding:5px 10px; text-align:center; line-height:1.5; }
+#view-home .hero-actions{ display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+#view-home .hero-actions button{ background:var(--card); border:1px solid var(--line); color:var(--ink); border-radius:999px; padding:7px 14px; font:inherit; font-weight:700; font-size:13.5px; cursor:pointer; box-shadow:0 1px 4px rgba(20,50,35,.05); }
+#view-home .hero-actions button:active{ transform:scale(.96); }
+#view-home .ramadan-banner{ margin-top:12px; background:var(--gold-soft); border:1.5px solid var(--gold); border-radius:16px; padding:12px 14px; color:var(--ink); }
+#view-home .ramadan-banner .rb-c{ color:var(--gold-ink); }
+/* Emerald next-prayer hero card with prayer mini-cells */
+#view-home .next-hero{ background:linear-gradient(135deg,#14532d,#1d6a41); border-radius:22px; padding:16px 14px 14px; color:#fff; box-shadow:0 6px 16px rgba(20,83,45,.25); margin:0 0 14px; }
+#view-home .next-hero .next{ background:transparent !important; border:none; box-shadow:none; text-shadow:none; margin:0; padding:0 2px; display:flex; align-items:center; justify-content:space-between; gap:12px; border-radius:0; }
+#view-home .next-hero .next .lbl{ font-size:12px; opacity:.85; }
+#view-home .next-hero .next .name{ font-size:24px; font-weight:800; margin-top:2px; line-height:1.35; }
+#view-home .next-hero .count-box{ text-align:end; flex:none; }
+#view-home .next-hero .count-lbl{ font-size:11.5px; opacity:.85; display:block; margin-bottom:1px; }
+#view-home .next-hero .next .count{ font-size:21px; font-weight:800; color:#fff; font-variant-numeric:tabular-nums; direction:ltr; }
+#view-home .next-hero .prayers{ display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin:14px 0 0; }
+#view-home .next-hero .prayer{ background:rgba(255,255,255,.16); border:none; border-radius:12px; padding:7px 2px 6px; text-align:center; color:#fff; box-shadow:none; }
+#view-home .next-hero .prayer .ic{ font-size:14px; display:block; margin-bottom:2px; }
+#view-home .next-hero .prayer .nm{ font-size:11.5px; font-weight:700; }
+#view-home .next-hero .prayer .tm{ font-size:10.5px; color:rgba(255,255,255,.85); font-variant-numeric:tabular-nums; direction:ltr; margin-top:1px; }
+#view-home .next-hero .prayer.now{ background:rgba(255,255,255,.30); color:#fff; border:none; box-shadow:inset 0 0 0 1px rgba(255,255,255,.35); }
+#view-home .next-hero .prayer.now .tm{ color:#fff; }
+#view-home .next-hero .prayers .muted{ color:rgba(255,255,255,.85); }
+/* Prayer-details banner as a light card */
+#view-home .pt-open{ background:var(--card); color:var(--ink); border:1px solid var(--line); box-shadow:0 2px 8px rgba(20,50,35,.06); }
+#view-home .pt-open span{ color:var(--brand); }
+#view-home .pt-open small{ color:var(--ink-soft); opacity:1; }
+/* Section titles: small headers */
+#view-home .sec-title{ font-size:15px; font-weight:800; color:var(--ink-soft); margin:18px 2px 9px; }
+#view-home .sec-title .bar{ width:4px; height:16px; }
+#view-home .sec-title::after{ display:none; }
+/* Tiles: 3-column pastel grid, plain icon + bold label */
+#view-home .grid2.compact{ grid-template-columns:repeat(3,1fr); gap:10px; }
+#view-home .grid2.compact .tile{ padding:13px 6px 11px; border-radius:18px; }
+#view-home .grid2.compact .tile .ic{ width:auto; height:auto; margin:0 auto 4px; background:none; border:none; border-radius:0; font-size:23px; display:block; }
+#view-home .grid2.compact .tile .ic svg{ width:23px; height:23px; }
+#view-home .grid2.compact .tile .tt{ font-size:12.5px; font-weight:800; line-height:1.35; }
+/* Ayah of the day: light card */
+#view-home .ayah-banner{ background:#eef7e8; color:var(--ink); border:1px solid rgba(20,83,45,.14); }
+#view-home .ayah-banner .muted{ color:var(--ink-soft) !important; }
+#view-home .ayah-banner .txt{ color:var(--ink); }
+/* Dark mode: keep the previous deep look for header + ayah card */
+@media (prefers-color-scheme: dark){
+  html:not([data-theme="light"]) #view-home .home-head .bismillah{ color:var(--gold); }
+  html:not([data-theme="light"]) #view-home .hh-title h1{ color:var(--ink); }
+  html:not([data-theme="light"]) #view-home .hijri-chip{ background:var(--accent-soft); color:var(--ink); }
+  html:not([data-theme="light"]) #view-home .ayah-banner{ background:linear-gradient(135deg,#14532d,#1d6a41); color:#fff; border-color:rgba(201,162,39,.55); }
+  html:not([data-theme="light"]) #view-home .ayah-banner .muted{ color:rgba(255,255,255,.78) !important; }
+  html:not([data-theme="light"]) #view-home .ayah-banner .txt{ color:#fff; }
+}
+html[data-theme="dark"] #view-home .home-head .bismillah{ color:var(--gold); }
+html[data-theme="dark"] #view-home .hh-title h1{ color:var(--ink); }
+html[data-theme="dark"] #view-home .hijri-chip{ background:var(--accent-soft); color:var(--ink); }
+html[data-theme="dark"] #view-home .ayah-banner{ background:linear-gradient(135deg,#14532d,#1d6a41); color:#fff; border-color:rgba(201,162,39,.55); }
+html[data-theme="dark"] #view-home .ayah-banner .muted{ color:rgba(255,255,255,.78) !important; }
+html[data-theme="dark"] #view-home .ayah-banner .txt{ color:#fff; }
+  </style>
 </head>
   <body>
     <div class="wrap">
 
       <!-- ================= HOME ================= -->
       <section class="view active" id="view-home">
-        <div class="hero">
+        <div class="home-head">
           <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-          <h1>خير رفيق</h1>
+          <div class="hh-row">
+            <div class="hh-title">
+              <h1>خير رفيق</h1>
+              <p class="hh-sub">رفيقك اليومي للقرآن والعبادة</p>
+            </div>
+            <span class="chip hijri-chip" id="hijriDate">… جارٍ التحميل</span>
+          </div>
           <div class="dates">
-            <span class="chip" id="hijriDate">… جارٍ التحميل</span>
             <span class="chip" id="gregDate"></span>
             <span class="chip" id="cityChip">📍 المدينة المنورة</span>
-          </div>
-          <div class="next">
-            <div>
-              <div class="lbl" data-i18n="nextPrayer">الصلاة القادمة</div>
-              <div class="name" id="nextName">—</div>
-            </div>
-            <div class="count" id="nextCount">--:--:--</div>
           </div>
           <div class="hero-actions">
             <button type="button" id="qaSearch">🔍 <span data-i18n="search">بحث</span></button>
@@ -1064,47 +1130,21 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
           </div>
           <div class="ramadan-banner" id="ramadanBanner" style="display:none"></div>
         </div>
-<div class="prayers" id="prayerGrid"></div>
+        <div class="next-hero">
+          <div class="next">
+            <div>
+              <div class="lbl" data-i18n="nextPrayer">الصلاة القادمة</div>
+              <div class="name" id="nextName">—</div>
+            </div>
+            <div class="count-box"><span class="count-lbl">متبقي</span><div class="count" id="nextCount">--:--:--</div></div>
+          </div>
+          <div class="prayers" id="prayerGrid"></div>
+        </div>
 <button class="pt-open" type="button" data-goto="prayers"><span>🕌 مواقيت الصلاة بالتفصيل</span><small>العدّاد التنازلي • القبلة • منتصف الليل والثلث الأخير</small></button>
         <p class="loc-note">مواقيت الصلاة بتوقيت أم القرى — <button id="locateBtn" type="button">استخدم موقعي</button> لتحديثها حسب مدينتك.</p>
-<div class="card" id="wdHomeCard" style="margin-bottom:12px; display:flex; align-items:center; gap:12px">
-  <span style="font-size:28px">📗</span>
-  <div style="flex:1">
-    <div style="font-weight:800">وردي اليومي</div>
-    <div class="muted" id="wdHomeTxt" style="font-size:13.5px; margin-bottom:6px">…</div>
-    <div class="progress-line" style="margin:0"><i id="wdHomeBar"></i></div>
-  </div>
-  <button class="btn primary" type="button" data-goto="wird">افتح</button>
-</div>
-<div class="card daily-card ayah-banner" style="margin:0">
-            <p style="font-weight:800; margin:0 0 6px">🌤️ آية اليوم</p>
-            <div class="txt" id="dailyAyahTxt">…</div>
-            <div class="ref" id="myAyahRef"></div>
-            <p class="muted" id="dailyAyahTaf" style="margin:6px 0 0; line-height:1.9"></p>
-            <div class="mini-actions">
-              <button class="btn" type="button" id="dailyAyahPlay">▶ استماع</button>
-              <button class="btn" type="button" id="dailyAyahShare">🖼️ مشاركة كصورة</button>
-              <button class="btn" type="button" id="dailyAyahFav">⭐ حفظ</button>
-            </div>
-          </div>
-<div class="card" id="friCard" style="display:none; margin-bottom:12px; border:1px solid rgba(201,162,39,.55)">
-  <p style="font-weight:800; margin:0 0 4px">🕌 يوم الجمعة — يوم مبارك</p>
-  <p class="muted" style="margin:0 0 10px">سورة الكهف نورٌ ما بين الجمعتين، وأكثروا من الصلاة على النبي ﷺ في هذا اليوم.</p>
-  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px">
-    <button class="btn primary" type="button" id="friKahfOpen">📖 افتح سورة الكهف</button>
-    <button class="btn gold" type="button" id="friKahfPlay">▶ استمع لسورة الكهف</button>
-  </div>
-  <label style="display:flex; align-items:center; gap:10px; font-weight:700; padding:9px 0; border-top:1px solid var(--line); cursor:pointer">
-    <input type="checkbox" id="friJum" style="width:24px; height:24px; accent-color:#0d6a45" /> صلّيتُ صلاة الجمعة اليوم
-  </label>
-  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding-top:9px; border-top:1px solid var(--line)">
-    <span style="font-weight:700">🌹 الصلاة على النبي ﷺ اليوم:</span>
-    <b id="friSalN">٠</b>
-    <button class="btn primary" type="button" data-fri-sal="10" style="padding:6px 12px">+١٠</button>
-    <button class="btn" type="button" data-fri-sal="100" style="padding:6px 12px">+١٠٠</button>
-    <button class="btn" type="button" data-fri-sal="0" style="padding:6px 12px">تصفير</button>
-  </div>
-</div>
+
+
+
 <h2 class="sec-title"><span class="bar"></span>📖 القرآن والتلاوة</h2>
         <div class="grid2 compact">
           <button class="tile" data-goto="reciters" type="button"><span class="ic">🎙️</span><span class="tt">القرّاء</span><div class="ds">اختر شيخك بالصورة والاسم — والضغط عليه يفتح المصحف بصوته</div></button>
@@ -1151,6 +1191,54 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
         </div>
 
         
+
+<div class="card" id="wdHomeCard" style="margin-bottom:12px; display:flex; align-items:center; gap:12px">
+  <span style="font-size:28px">📗</span>
+  <div style="flex:1">
+    <div style="font-weight:800">وردي اليومي</div>
+    <div class="muted" id="wdHomeTxt" style="font-size:13.5px; margin-bottom:6px">…</div>
+    <div class="progress-line" style="margin:0"><i id="wdHomeBar"></i></div>
+  </div>
+  <button class="btn primary" type="button" data-goto="wird">افتح</button>
+</div>
+<div class="card daily-card ayah-banner" style="margin:0 0 12px">
+            <p style="font-weight:800; margin:0 0 6px">🌤️ آية اليوم</p>
+            <div class="txt" id="dailyAyahTxt">…</div>
+            <div class="ref" id="myAyahRef"></div>
+            <p class="muted" id="dailyAyahTaf" style="margin:6px 0 0; line-height:1.9"></p>
+            <div class="mini-actions">
+              <button class="btn" type="button" id="dailyAyahPlay">▶ استماع</button>
+              <button class="btn" type="button" id="dailyAyahShare">🖼️ مشاركة كصورة</button>
+              <button class="btn" type="button" id="dailyAyahFav">⭐ حفظ</button>
+            </div>
+          </div>
+<div class="card" id="friCard" style="display:none; margin-bottom:12px; border:1px solid rgba(201,162,39,.55)">
+  <p style="font-weight:800; margin:0 0 4px">🕌 يوم الجمعة — يوم مبارك</p>
+  <p class="muted" style="margin:0 0 10px">سورة الكهف نورٌ ما بين الجمعتين، وأكثروا من الصلاة على النبي ﷺ في هذا اليوم.</p>
+  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px">
+    <button class="btn primary" type="button" id="friKahfOpen">📖 افتح سورة الكهف</button>
+    <button class="btn gold" type="button" id="friKahfPlay">▶ استمع لسورة الكهف</button>
+  </div>
+  <label style="display:flex; align-items:center; gap:10px; font-weight:700; padding:9px 0; border-top:1px solid var(--line); cursor:pointer">
+    <input type="checkbox" id="friJum" style="width:24px; height:24px; accent-color:#0d6a45" /> صلّيتُ صلاة الجمعة اليوم
+  </label>
+  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding-top:9px; border-top:1px solid var(--line)">
+    <span style="font-weight:700">🌹 الصلاة على النبي ﷺ اليوم:</span>
+    <b id="friSalN">٠</b>
+    <button class="btn primary" type="button" data-fri-sal="10" style="padding:6px 12px">+١٠</button>
+    <button class="btn" type="button" data-fri-sal="100" style="padding:6px 12px">+١٠٠</button>
+    <button class="btn" type="button" data-fri-sal="0" style="padding:6px 12px">تصفير</button>
+  </div>
+</div>
+<div class="card daily-card" style="margin:0">
+            <p style="font-weight:800; margin:0 0 6px">📜 حديث اليوم — من الأربعين النووية</p>
+            <div class="txt" id="dailyHadithTxt" style="font-family:'Amiri',serif">…</div>
+            <div class="ref" id="myHadithRef"></div>
+            <div class="mini-actions">
+              <button class="btn" type="button" id="dailyHadithShare">🖼️ مشاركة كصورة</button>
+              <button class="btn" type="button" id="dailyHadithFav">⭐ حفظ</button>
+            </div>
+          </div>
 <div class="featured-zone">
           <button class="tile tilawa-tile" data-goto="tilawa" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><img loading="lazy" src="assets/tilawa-logo.jpg" alt="دولة التلاوة" style="width:100%; height:158px; object-fit:cover; object-position:center 38%; display:block"><span style="display:block; padding:10px 14px 12px"><span class="tt">دولة التلاوة</span><div class="ds">حلقات برنامج «دولة التلاوة» كاملة — الموسم الأول والموسم الثاني، وتُضاف الحلقات الجديدة تلقائيًا</div></span></button>
           <button class="tile" data-goto="clips" type="button" style="grid-column:1/-1; display:block; padding:0; overflow:hidden; text-align:right"><img loading="lazy" src="assets/clips-logo.jpg" alt="أجمل المقاطع الصوتية" style="width:100%; height:158px; object-fit:cover; object-position:center; display:block"><span style="display:block; padding:10px 14px 12px"><span class="tt">أجمل المقاطع الصوتية</span><div class="ds">أشهر التلاوات المسموعة على الميديا — الشحات أنور والليثي وعبد الباسط والمنشاوي وغيرهم</div></span></button>
@@ -1177,15 +1265,7 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
     <span class="lc-s">مكتبة جديدة: أناشيد وابتهالات وتواشيح — وقسم خاص «بدون موسيقى» بأصوات ودف فقط</span>
   </button>
 </div>
-<div class="daily-grid"><div class="card daily-card" style="margin:0">
-            <p style="font-weight:800; margin:0 0 6px">📜 حديث اليوم — من الأربعين النووية</p>
-            <div class="txt" id="dailyHadithTxt" style="font-family:'Amiri',serif">…</div>
-            <div class="ref" id="myHadithRef"></div>
-            <div class="mini-actions">
-              <button class="btn" type="button" id="dailyHadithShare">🖼️ مشاركة كصورة</button>
-              <button class="btn" type="button" id="dailyHadithFav">⭐ حفظ</button>
-            </div>
-          </div></div>
+<div class="daily-grid"></div>
 <div class="card" id="streakCard" style="margin-bottom:12px; display:flex; align-items:center; gap:12px">
           <span style="font-size:30px">🔥</span>
           <div><div style="font-weight:800" id="streakTitle">سلسلة التزامك: ٠ يوم</div>
@@ -2715,7 +2795,7 @@ select.kr-select{ padding:10px 12px; border-radius:12px; border:1px solid var(--
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.38";
+    var APP_VERSION = "3.39";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest/download/Khair-Rafeeq.apk";
     function versionIsNewer(remote, local){
@@ -8701,7 +8781,7 @@ body.parents-on .sec-title{ font-size:1.32em; }
 (function(){
   "use strict";
 
-  var KR_VER = "3.38";
+  var KR_VER = "3.39";
   var SB_URL = "https://sindyylflxajfqbeatkc.supabase.co";
   var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpbmR5eWxmbHhhamZxYmVhdGtjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMzA4ODQsImV4cCI6MjExMzgwNjg4NH0.g_CHH4msAveO9kIWYXCC4J7onpvLSNZkUdQ7KXwhv_o";
   var APP_LINK = "https://drsabryfayez-bit.github.io/khair-rafeeq/";
