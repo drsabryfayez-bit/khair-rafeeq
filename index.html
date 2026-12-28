@@ -10608,6 +10608,7 @@ window.KR_V327 = {
     qT("lux-geo", "luxury", "زخرفة هندسية ملكية", { bg: { pattern: { base: ["#083b26", "#04190f"], pc: "#d9a92f", pa: 0.14 } }, frame: "double", ink: "#ffffff", accent: "#d9a92f" }),
     qT("lux-dome", "luxury", "قبة ليلية ذهبية", { bg: { g: ["#101d3a", "#060a18"], a: 90 }, frame: "double", ink: "#f7ecd2", accent: "#d9a92f", dome: 1 }),
     qT("lux-teal", "luxury", "مخمل أخضر مزرق", { bg: { g: ["#0a5c50", "#063f3a", "#021a16"], a: 45 }, frame: "corners", ink: "#ffffff", accent: "#e8c96a" }),
+    qT("lux-emerald-frame", "luxury", "إطار زمردي ملكي", { bg: { img: DB + "studio-emerald-frame.jpg" }, frame: "none", ink: "#f3d98b", accent: "#d9a92f" }),
     /* ---- Minimalist ---- */
     qT("min-ivory", "minimal", "عاجي هادئ", { bg: { g: ["#faf6ec", "#f1e9d6"], a: 90 }, frame: "double", ink: "#17352a", accent: "#b8912a", light: 1 }),
     qT("min-white", "minimal", "أبيض نقي", { bg: { g: ["#ffffff", "#f4f4f0"], a: 90 }, frame: "none", ink: "#1d2a24", accent: "#b8912a", light: 1 }),
@@ -10622,11 +10623,13 @@ window.KR_V327 = {
     qT("nat-reflect", "nature", "انعكاس الجبال — زجاجي", { bg: { img: DB + "nature-reflect.jpg" }, panel: "glass", frame: "none", ink: "#ffffff", accent: "#f3d98b" }),
     qT("nat-sea", "nature", "غروب البحر", { bg: { img: PB + "nature-sea.jpg" }, frame: "corners", ink: "#ffffff", accent: "#f3d98b", overlay: "vgrad" }),
     qT("nat-desert", "nature", "رمال ذهبية", { bg: { img: PB + "nature-desert.jpg" }, panel: "glass", frame: "none", ink: "#ffffff", accent: "#f3d98b" }),
+    qT("nat-lake", "nature", "شروق بحيرة الجبال", { bg: { img: DB + "nature-lake-sunrise.jpg" }, frame: "none", ink: "#ffffff", accent: "#f3d98b", overlay: "vgrad" }),
     /* ---- Islamic Architecture ---- */
     qT("arch-dusk", "arch", "مسجد الغسق — قوس", { bg: { img: DB + "studio-arch-dusk.jpg" }, frame: "arch", ink: "#ffffff", accent: "#f3d98b", overlay: "vgrad" }),
     qT("arch-dusk-glass", "arch", "مسجد الغسق — زجاجي", { bg: { img: DB + "studio-arch-dusk.jpg" }, panel: "glass", frame: "none", ink: "#ffffff", accent: "#f3d98b" }),
     qT("arch-scene", "arch", "أفق المساجد", { bg: { scene: "dusk" }, frame: "double", ink: "#ffffff", accent: "#f3d98b" }),
     qT("arch-hall", "arch", "أروقة مضيئة", { bg: { scene: "hall" }, frame: "arch", ink: "#f7ecd2", accent: "#d9a92f" }),
+    qT("arch-mihrab", "arch", "محراب بيج مضيء", { bg: { img: DB + "studio-mihrab-beige.jpg" }, frame: "none", ink: "#3a2f1c", accent: "#8a6d1f", light: 1 }),
     /* ---- Glassmorphism ---- */
     qT("glass-lake", "glass", "زجاجي — بحيرة", { bg: { img: DB + "nature-reflect.jpg" }, panel: "glass", frame: "none", ink: "#0d2b1d", accent: "#8a6d1f", glassLight: 1 }),
     qT("glass-sun", "glass", "زجاجي — شروق", { bg: { img: DB + "nature-sunrise.jpg" }, panel: "glass", frame: "none", ink: "#0d2b1d", accent: "#8a6d1f", glassLight: 1 }),
@@ -10638,11 +10641,13 @@ window.KR_V327 = {
     qT("royal-geo", "royal", "أسود — زخرفة ذهبية", { bg: { pattern: { base: ["#141416", "#050506"], pc: "#d9a92f", pa: 0.18 } }, frame: "double", ink: "#f7ecd2", accent: "#d9a92f" }),
     qT("royal-marble", "royal", "رخام أسود وذهب", { bg: { marble: "black" }, frame: "double", ink: "#f7ecd2", accent: "#d9a92f" }),
     qT("royal-band", "royal", "أسود — أشرطة ملكية", { bg: { g: ["#191920", "#070708"], a: 90 }, frame: "band", ink: "#f7ecd2", accent: "#d9a92f" }),
+    qT("royal-silk", "royal", "حرير أسود ملكي", { bg: { img: DB + "studio-black-silk.jpg" }, frame: "none", ink: "#f7ecd2", accent: "#d9a92f" }),
     /* ---- Vintage Manuscript ---- */
     qT("manu-light", "manu", "مخطوط فاتح", { bg: { parch: "light" }, frame: "manu", ink: "#3d2c10", accent: "#8a6d1f", light: 1 }),
     qT("manu-dark", "manu", "مخطوط عتيق داكن", { bg: { parch: "dark" }, frame: "manu", ink: "#f1e3bc", accent: "#c9a24d" }),
     qT("manu-arch", "manu", "مخطوط — قوس تراثي", { bg: { parch: "light" }, frame: "arch", ink: "#3d2c10", accent: "#97702a", light: 1 }),
     qT("manu-bot", "manu", "مخطوط — زوايا نباتية", { bg: { parch: "light" }, frame: "double", ink: "#3d2c10", accent: "#7d6a35", bot: "brown", light: 1 }),
+    qT("manu-royal", "manu", "مخطوط ملكي أزرق وذهبي", { bg: { img: DB + "studio-parchment-royal.jpg" }, frame: "none", ink: "#3d2c10", accent: "#8a6d1f", light: 1 }),
     /* ---- Marble ---- */
     qT("marble-white", "marble", "رخام أبيض وذهب", { bg: { marble: "white" }, frame: "double", ink: "#26332b", accent: "#b8912a", light: 1 }),
     qT("marble-black", "marble", "رخام أسود — قوس", { bg: { marble: "black" }, frame: "arch", ink: "#f7ecd2", accent: "#d9a92f" }),
@@ -10653,6 +10658,7 @@ window.KR_V327 = {
     qT("night-milky", "nights", "درب التبانة", { bg: { img: DB + "nature-milkyway.jpg" }, frame: "double", ink: "#ffffff", accent: "#f3d98b", overlay: "vgrad" }),
     qT("night-sea", "nights", "سماء الليل — زجاجي", { bg: { img: PB + "nature-night.jpg" }, panel: "glass", frame: "none", ink: "#ffffff", accent: "#f3d98b" }),
     qT("night-stars", "nights", "نجوم وهلال — قوس", { bg: { stars: 1 }, frame: "arch", ink: "#ffffff", accent: "#f3d98b" }),
+    qT("night-desert", "nights", "هلال فوق الجبال", { bg: { img: DB + "studio-night-desert.jpg" }, frame: "none", ink: "#ffffff", accent: "#f3d98b", overlay: "vgrad" }),
     /* ---- Watercolor ---- */
     qT("water-emerald", "water", "مائي زمردي", { bg: { water: ["#bfe3d0", "#5da885", "#1d6a41", "#f3d98b"] }, frame: "double", ink: "#0d2b1d", accent: "#8a6d1f", light: 1 }),
     qT("water-sunset", "water", "مائي غروب", { bg: { water: ["#fbe3c2", "#f0a868", "#b85c48", "#5c3a5e"] }, frame: "none", ink: "#2c1a20", accent: "#8a5a1f", light: 1 }),
