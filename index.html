@@ -965,7 +965,7 @@ html[data-theme="light"] .c1err{ color:#d9534f; }
 .listen-view[hidden]{ display:none; }
 .listen-bg{ position:absolute; inset:0; background-size:cover; background-position:center; transition:background-image .5s ease; }
 .listen-shade{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(3,25,15,.55), rgba(3,25,15,.78) 55%, rgba(3,25,15,.94)); }
-.listen-in{ position:relative; flex:1; display:flex; flex-direction:column; padding:18px 20px calc(18px + env(safe-area-inset-bottom)); max-width:560px; width:100%; margin:0 auto; box-sizing:border-box; }
+.listen-in{ position:relative; flex:1; display:flex; flex-direction:column; padding:calc(32px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom)); max-width:560px; width:100%; margin:0 auto; box-sizing:border-box; }
 .listen-top{ display:flex; align-items:center; gap:10px; position:relative; min-height:46px; }
 .listen-top .lt-title{ position:absolute; left:50%; transform:translateX(-50%); font-weight:800; font-size:16px; text-align:center; white-space:nowrap; }
 .listen-x{ display:inline-flex; align-items:center; gap:8px; background:#14532d; border:1px solid #14532d; color:#fff; border-radius:999px; height:46px; padding:0 20px; font-size:16.5px; font-weight:800; font-family:inherit; cursor:pointer; box-shadow:0 4px 14px rgba(20,83,45,.35); }
@@ -2973,7 +2973,7 @@ html[data-theme="dark"] #view-home .ayah-banner .txt{ color:#fff; }
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.46";
+    var APP_VERSION = "3.47";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest/download/Khair-Rafeeq.apk";
     function versionIsNewer(remote, local){
