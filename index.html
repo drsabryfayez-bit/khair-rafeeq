@@ -12778,6 +12778,15 @@ window.KR_V327 = {
   }
   function pbEnsureSwitcher(){
     var bgs = $("listenBgs"); if (!bgs) return null;
+    if (!bgs.dataset.pbDeleg){
+      bgs.dataset.pbDeleg = "1";
+      bgs.addEventListener("click", function(ev){
+        var b = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+        if (!b || b.id === "lpBgPhotoBtn") return;
+        var m = /url\(["']?([^"')]+)["']?\)/.exec(b.style.backgroundImage || "");
+        if (m){ pbMode = m[1]; lsSet(PB_MODE_KEY, pbMode); setTimeout(pbApplyBg, 40); }
+      });
+    }
     var btn = $("lpBgPhotoBtn");
     if (!btn){
       btn = document.createElement("button");
@@ -13371,8 +13380,8 @@ html[data-theme="dark"] #view-home .next-hero .prayers .muted{ color:rgba(255,25
 .qb-makkah{ display:flex; align-items:center; gap:12px; margin-bottom:12px; }
 /* Streaming player: MISK-style light */
 .listen-view{ background:#f6f4ee; color:var(--ink); }
-.listen-bg{ opacity:.15; }
-.listen-view .listen-shade, .listen-view.bg-photo .listen-shade{ background:linear-gradient(180deg, rgba(246,244,238,.60), rgba(246,244,238,.88) 55%, rgba(246,244,238,.97)); }
+.listen-bg{ opacity:.6; }
+.listen-view .listen-shade, .listen-view.bg-photo .listen-shade{ background:linear-gradient(180deg, rgba(246,244,238,.38), rgba(246,244,238,.68) 55%, rgba(246,244,238,.93)); }
 .listen-x{ background:#14532d; border-color:#14532d; color:#fff; }
 .listen-top .lt-title{ color:var(--ink); }
 .listen-photo{ border-color:var(--brand); box-shadow:0 12px 30px rgba(20,50,35,.25); }
@@ -13386,7 +13395,7 @@ input.listen-range{ accent-color:var(--brand); }
 .listen-ctrls button{ background:var(--card); border-color:var(--line); color:var(--brand); box-shadow:0 2px 8px rgba(20,50,35,.08); }
 .listen-ctrls .lc-main{ background:var(--brand); border-color:var(--brand); color:#fff; }
 .listen-ctrls .lc-rep.on{ background:var(--gold); border-color:var(--gold); color:#231a00; }
-.listen-bgs button{ border-color:var(--line); }
+.listen-bgs button{ border-color:var(--line); width:54px; height:40px; }
 .listen-bglbl{ color:var(--ink-soft); opacity:1; }
 .lx-lbl{ color:var(--ink); text-shadow:none; }
 .lx-chips button{ background:var(--card); border-color:var(--line); color:var(--ink); }
