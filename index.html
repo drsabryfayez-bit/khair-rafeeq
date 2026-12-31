@@ -30,6 +30,8 @@
       (function(){ try {
         var t = localStorage.getItem("kr_theme");
         if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+        var fs = localStorage.getItem("kr_fontscale");
+        if (fs === "sm" || fs === "lg") document.documentElement.setAttribute("data-fs", fs);
         var l = localStorage.getItem("kr_lang");
         if (l === "en"){ document.documentElement.lang = "en"; document.documentElement.dir = "ltr"; }
       } catch(e){} })();
@@ -639,6 +641,39 @@
         --gold:#b8860b; --gold-soft:#f3e5c3; --gold-ink:#7a5a06;
         --accent-soft:#e9f5ec; --shadow:0 6px 18px rgba(20,50,35,.10);
       }
+      /* ================= v3.48: UI text size (kr_fontscale) ================= */
+      html[data-fs="sm"] body{ font-size:14.5px; }
+      html[data-fs="lg"] body{ font-size:17.5px; }
+      html[data-fs="lg"] .sec-title{ font-size:22px; }
+      html[data-fs="lg"] .tile .tt{ font-size:16.5px; }
+      html[data-fs="lg"] .grid2.compact .tile .tt{ font-size:14px; }
+      html[data-fs="lg"] .tile .ds{ font-size:12.5px; }
+      html[data-fs="lg"] .prayer .nm{ font-size:16.5px; }
+      html[data-fs="lg"] .prayer .tm{ font-size:15.5px; }
+      html[data-fs="lg"] .set-row .t{ font-size:16px; }
+      html[data-fs="lg"] .set-row .d{ font-size:14px; }
+      html[data-fs="lg"] .dhikr .txt{ font-size:22.5px; }
+      html[data-fs="lg"] .btn{ font-size:15.5px; }
+      html[data-fs="sm"] .sec-title{ font-size:18.5px; }
+      html[data-fs="sm"] .tile .tt{ font-size:13.5px; }
+      html[data-fs="sm"] .set-row .t{ font-size:13.5px; }
+      html[data-fs="sm"] .set-row .d{ font-size:11.5px; }
+      html[data-fs="sm"] .dhikr .txt{ font-size:18px; }
+      /* ================= v3.48: first-run setup + home plan card ================= */
+      .ob-overlay{ position:fixed; inset:0; z-index:2000; background:rgba(8,25,16,.55); display:none; align-items:center; justify-content:center; padding:18px; }
+      .ob-overlay.show{ display:flex; }
+      .ob-card{ background:var(--card); color:var(--ink); border-radius:24px; max-width:430px; width:100%; padding:24px 20px 14px; box-shadow:var(--shadow); max-height:92vh; overflow:auto; }
+      .ob-card h3{ margin:0 0 4px; font-size:21px; font-weight:800; text-align:center; }
+      .ob-card .ob-sub{ text-align:center; color:var(--ink-soft); font-size:13.5px; margin:0 0 8px; line-height:1.9; }
+      .ob-q{ font-weight:800; font-size:15px; margin:14px 0 8px; }
+      .ob-chips{ display:flex; gap:8px; flex-wrap:wrap; }
+      .ob-chip{ flex:1; min-width:130px; border:1.5px solid var(--line); background:var(--card-2); color:var(--ink); border-radius:16px; padding:12px 10px; font:inherit; font-weight:700; font-size:14.5px; cursor:pointer; text-align:center; }
+      .ob-chip small{ display:block; font-weight:600; color:var(--ink-soft); font-size:11.5px; margin-top:3px; line-height:1.6; }
+      .ob-chip.on{ border-color:var(--brand); background:var(--accent-soft); }
+      .ob-actions{ display:flex; gap:8px; margin-top:20px; align-items:center; }
+      .ob-actions .btn{ flex:1; justify-content:center; }
+      .ob-skip{ background:none; border:none; color:var(--ink-soft); font:inherit; font-size:13.5px; cursor:pointer; padding:10px 6px; }
+      #obPlanCard{ display:none; border:1.5px solid var(--gold); align-items:center; gap:12px; }
       /* Religious text blocks always read RTL, even in the English UI */
       .mushaf, .dhikr, .quote, .sr-body, .hisn-txt, .qtext{ direction:rtl; }
       html[lang="en"] .mushaf .surah-title, html[lang="en"] .dhikr .txt{ text-align:right; }
@@ -1174,6 +1209,19 @@ html[data-theme="dark"] #view-home .ayah-banner .txt{ color:#fff; }
 .qds .btn svg{ width:17px; height:17px; vertical-align:-3px; }
 
 </style>
+  <style>
+      /* ============ v3.48: text-size overrides (beat the ID-scoped v3.44 home/azkar rules) ============ */
+      html[data-fs="lg"] #view-home .sec-title{ font-size:17px; }
+      html[data-fs="sm"] #view-home .sec-title{ font-size:13.5px; }
+      html[data-fs="lg"] #view-home .grid2.compact .tile .tt{ font-size:14px; }
+      html[data-fs="sm"] #view-home .grid2.compact .tile .tt{ font-size:11.5px; }
+      html[data-fs="lg"] #view-azkar .dhikr .txt{ font-size:24px; }
+      html[data-fs="sm"] #view-azkar .dhikr .txt{ font-size:19.5px; }
+      html[data-fs="lg"] #view-home .next-hero .prayer .nm{ font-size:14.5px; }
+      html[data-fs="lg"] #view-home .next-hero .prayer .tm{ font-size:12px; }
+      html[data-fs="sm"] #view-home .next-hero .prayer .nm{ font-size:12px; }
+      html[data-fs="sm"] #view-home .next-hero .prayer .tm{ font-size:9.5px; }
+  </style>
 </head>
   <body>
     <div class="wrap">
@@ -1268,6 +1316,13 @@ html[data-theme="dark"] #view-home .ayah-banner .txt{ color:#fff; }
 
         
 
+<div class="card" id="obPlanCard" style="margin-bottom:12px">
+  <span style="font-size:28px">🎯</span>
+  <div style="flex:1">
+    <div id="obPlanTxt" style="font-size:13.5px; line-height:1.9">…</div>
+  </div>
+  <button class="btn primary" type="button" id="obPlanBtn">افتح</button>
+</div>
 <div class="card" id="wdHomeCard" style="margin-bottom:12px; display:flex; align-items:center; gap:12px">
   <span style="font-size:28px">📗</span>
   <div style="flex:1">
@@ -2416,6 +2471,28 @@ html[data-theme="dark"] #view-home .ayah-banner .txt{ color:#fff; }
               <button type="button" data-lang-set="en">English</button>
             </div>
           </div>
+          <div class="set-row">
+            <div class="grow"><div class="t">حجم الخط</div><div class="d">حجم نصوص الواجهة والأذكار — خط المصحف له ضبطه الخاص داخل المصحف.</div></div>
+            <div class="seg" style="margin:0; min-width:170px" role="tablist" aria-label="حجم الخط">
+              <button type="button" data-fs-set="sm">صغير</button>
+              <button type="button" data-fs-set="md">عادي</button>
+              <button type="button" data-fs-set="lg">كبير</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <div class="grow"><div class="t">مستواي</div><div class="d">يُستخدم في اقتراح خطتك اليومية على الرئيسية.</div></div>
+            <div class="seg" style="margin:0; min-width:170px" role="tablist" aria-label="المستوى">
+              <button type="button" data-ob-level="beginner">مبتدئ</button>
+              <button type="button" data-ob-level="advanced">متقدّم</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <div class="grow"><div class="t">هدفي</div><div class="d">خطة قراءة ورد يومي، أو خطة حفظ ومراجعة.</div></div>
+            <div class="seg" style="margin:0; min-width:170px" role="tablist" aria-label="الهدف">
+              <button type="button" data-ob-goal="read">قراءة</button>
+              <button type="button" data-ob-goal="hifz">حفظ</button>
+            </div>
+          </div>
         </div>
 
         <h2 class="sec-title"><span class="bar"></span>🔔 <span data-i18n="notifTitle">التنبيهات والأذان</span></h2>
@@ -2479,6 +2556,11 @@ html[data-theme="dark"] #view-home .ayah-banner .txt{ color:#fff; }
         <div class="card" style="margin-bottom:12px">
           <p style="margin:0 0 6px"><span class="off-dot" style="background:var(--brand)"></span><span id="netState">…</span></p>
           <div id="offlineList"></div>
+          <div class="set-row" style="margin-top:6px">
+            <div class="grow"><div class="t">تنزيل البيانات الأساسية</div><div class="d" id="offPkgState">نص المصحف والتفسير الميسّر والأذكار وأسماء الله الحسنى — تُحفظ على جهازك للعمل دون إنترنت. مواقيت الصلاة تُحسب على الجهاز أصلًا.</div></div>
+            <button class="btn primary" id="offDlBtn" type="button">⬇️ تنزيل</button>
+          </div>
+          <p style="margin:8px 0 0"><button class="mini-btn" id="offDelBtn" type="button" style="display:none">حذف البيانات المُنزّلة</button></p>
           <p style="font-weight:800; margin:14px 0 6px" data-i18n="dlListT">السور المُنزّلة للاستماع دون إنترنت</p>
           <div id="dlList"><p class="muted" data-i18n="dlNone">لا سور مُنزّلة بعد — افتح أي سورة في المصحف واضغط «تنزيل السورة».</p></div>
         </div>
@@ -2973,7 +3055,7 @@ html[data-theme="dark"] #view-home .ayah-banner .txt{ color:#fff; }
        Absolute URL (works on the website and inside the Android APK, which runs
        from local files) with a cache-busting query so it is never stale.
        Silent and non-blocking: on a match or any fetch failure, nothing shows. ============ */
-    var APP_VERSION = "3.47";
+    var APP_VERSION = "3.48";
     var UPDATE_VERSION_URL = "https://sabryfayez507-maker.github.io/khair-rafeeq/version.json";
     var UPDATE_RELEASES_URL = "https://github.com/sabryfayez507-maker/khair-rafeeq/releases/latest/download/Khair-Rafeeq.apk";
     function versionIsNewer(remote, local){
@@ -4012,6 +4094,20 @@ html[data-theme="dark"] #view-home .ayah-banner .txt{ color:#fff; }
     var prayerTimes = null, countdownTimer = null;
     var userLat = 24.4672, userLon = 39.6111; /* Madinah default */
 
+    /* v3.48: push location + prayer settings to the Android widget bridge
+       (window.KrBridge exists only inside the app shell; a no-op on web).
+       The widget recomputes the same times natively with PrayerCalc. */
+    function krSyncWidget(lat, lon){
+      try {
+        if (!window.KrBridge || typeof window.KrBridge.saveWidgetData !== "function") return;
+        var _ps = {}; try { _ps = JSON.parse(localStorage.getItem("kr_pray_settings") || "{}") || {}; } catch(e){}
+        var _m = [1,2,3,4,5,8,13].indexOf(+_ps.method) >= 0 ? +_ps.method : 4;
+        var _lbl = (Math.abs(lat - 24.4672) < 0.01 && Math.abs(lon - 39.6111) < 0.01) ? "المدينة المنورة" : "";
+        window.KrBridge.saveWidgetData(lat, lon, _m, _ps.asr === "hanafi" ? "hanafi" : "shafii", _lbl);
+      } catch(e){}
+    }
+    window.krSyncWidget = krSyncWidget;
+
     function fmt12(t){
       var p = t.split(":"), h = parseInt(p[0],10), m = p[1];
       var suf = h >= 12 ? "م" : "ص";
@@ -4040,6 +4136,7 @@ html[data-theme="dark"] #view-home .ayah-banner .txt{ color:#fff; }
               times: prayerTimes, hijri: $("hijriDate").textContent
             }));
           } catch(e){}
+          krSyncWidget(lat, lon);
           renderPrayerGrid();
           startCountdown();
         })
@@ -5314,6 +5411,7 @@ html[data-theme="dark"] #view-home .ayah-banner .txt{ color:#fff; }
       return true;
     }
     function applyOfflinePrayers(lat, lon){
+      krSyncWidget(lat, lon);
       try {
         var c = lsGet("kr_ptimes", null);
         var _ps32 = {}; try { _ps32 = JSON.parse(localStorage.getItem("kr_pray_settings") || "{}") || {}; } catch(e){}
@@ -5595,8 +5693,66 @@ html[data-theme="dark"] #view-home .ayah-banner .txt{ color:#fff; }
        offline audio downloads, unified search, Hisn & Asma views
        ================================================================ */
     var _quranP = null, _tafP = null, _hisnP = null, _asmaP = null;
+    /* v3.48: core data files are written through to an IndexedDB cache
+       (kr-offline-data) on every successful load, and read back from it
+       when the network fails — the basis of the explicit «تنزيل للاستخدام
+       دون إنترنت» action in Settings. */
+    function krDataDb(){
+      return new Promise(function(res, rej){
+        if (!window.indexedDB) return rej(new Error("noidb"));
+        var rq = indexedDB.open("kr-offline-data", 1);
+        rq.onupgradeneeded = function(){ try { rq.result.createObjectStore("files"); } catch(e){} };
+        rq.onsuccess = function(){ res(rq.result); };
+        rq.onerror = function(){ rej(rq.error); };
+      });
+    }
+    function krCachePut(path, text){
+      return krDataDb().then(function(db){
+        return new Promise(function(res){
+          try {
+            var tx = db.transaction("files", "readwrite");
+            tx.objectStore("files").put(text, path);
+            tx.oncomplete = function(){ res(true); };
+            tx.onerror = function(){ res(false); };
+          } catch(e){ res(false); }
+        });
+      }).catch(function(){ return false; });
+    }
+    function krCacheGet(path){
+      return krDataDb().then(function(db){
+        return new Promise(function(res, rej){
+          var rq = db.transaction("files").objectStore("files").get(path);
+          rq.onsuccess = function(){ res(rq.result); };
+          rq.onerror = function(){ rej(rq.error); };
+        });
+      });
+    }
+    function krCacheClear(){
+      return krDataDb().then(function(db){
+        return new Promise(function(res){
+          try {
+            var tx = db.transaction("files", "readwrite");
+            tx.objectStore("files").clear();
+            tx.oncomplete = function(){ res(true); };
+            tx.onerror = function(){ res(false); };
+          } catch(e){ res(false); }
+        });
+      }).catch(function(){ return false; });
+    }
+    window.krCachePut = krCachePut;
+    window.krCacheClear = krCacheClear;
     function fetchJsonAsset(path){
-      return fetch(path).then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); });
+      return fetch(path).then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.text(); })
+        .then(function(txt){
+          krCachePut(path, txt);
+          return JSON.parse(txt);
+        })
+        .catch(function(err){
+          return krCacheGet(path).then(function(txt){
+            if (typeof txt === "string") return JSON.parse(txt);
+            throw err;
+          });
+        });
     }
     function loadQuranText(){
       if (!_quranP) _quranP = fetchJsonAsset("assets/quran-text.json").catch(function(e){ _quranP = null; throw e; });
@@ -6276,7 +6432,7 @@ html[data-theme="dark"] #view-home .ayah-banner .txt{ color:#fff; }
         var head = document.createElement("div");
         head.style.cssText = "display:flex; gap:12px; align-items:flex-start";
         head.innerHTML = '<span class="step-num">' + KRnum(i + 1) + '</span><div class="grow"><div style="font-weight:800; font-size:16px; line-height:1.8"></div><p class="muted" style="margin:2px 0 0"></p></div>';
-        head.querySelector("div div").textContent = step.t;
+        head.querySelector(".grow > div").textContent = step.t;
         head.querySelector("p").textContent = step.d;
         card.appendChild(head);
         [step.dua, step.dua2].forEach(function(catName){
@@ -13647,5 +13803,231 @@ input.listen-range{ accent-color:var(--brand); }
   setInterval(qbRefreshLoc, 4000);
 })();
 </script>
+
+  <!-- ================= v3.48: first-run setup overlay ================= -->
+  <div class="ob-overlay" id="obOverlay" role="dialog" aria-modal="true" aria-label="إعداد سريع">
+    <div class="ob-card">
+      <h3>أهلًا بك في «خير رفيق» 🌿</h3>
+      <p class="ob-sub">سؤالان سريعان ونظبط لك التطبيق على هدفك — تقدر تغيّر اختيارك أي وقت من الإعدادات.</p>
+      <p class="ob-q">مستواك في القراءة والعبادة؟</p>
+      <div class="ob-chips">
+        <button type="button" class="ob-chip" data-ob-pick-level="beginner">🌱 مبتدئ<small>أبدأ بخطوات صغيرة وثابتة</small></button>
+        <button type="button" class="ob-chip" data-ob-pick-level="advanced">📖 متقدّم<small>عندي ورد وحفظ منتظم</small></button>
+      </div>
+      <p class="ob-q">هدفك الأساسي؟</p>
+      <div class="ob-chips">
+        <button type="button" class="ob-chip" data-ob-pick-goal="read">📗 خطة قراءة<small>ورد يومي وختمة منتظمة</small></button>
+        <button type="button" class="ob-chip" data-ob-pick-goal="hifz">🧠 خطة حفظ<small>حفظ ومراجعة وتثبيت</small></button>
+      </div>
+      <div class="ob-actions">
+        <button type="button" class="btn primary" id="obStart">ابدأ</button>
+        <button type="button" class="ob-skip" id="obSkip">تخطّي</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  "use strict";
+  /* ================================================================
+     Khair Rafeeq v3.48 — first-run setup (onboarding), UI text size,
+     offline data package, home plan card, widget startup sync.
+     Top-level code uses only DOM APIs + same-block definitions;
+     cross-module helpers (lsGet/lsSet/go/toast/loaders) are called
+     inside functions/handlers only.
+     ================================================================ */
+  (function(){
+    function $(id){ return document.getElementById(id); }
+
+    /* ---------- First-run setup ---------- */
+    var obSel = { level: "", goal: "" };
+    function obState(){
+      return {
+        done: !!lsGet("kr_ob_done", false),
+        level: lsGetS("kr_ob_level", ""),
+        goal: lsGetS("kr_ob_goal", "")
+      };
+    }
+    function obPlan(){
+      var o = obState();
+      if (!o.level && !o.goal) return null;
+      var pages = lsGetS("kr_wird_goal", "5");
+      if (o.goal === "hifz") return {
+        t: "🎯 خطتك اليوم — الحفظ والمراجعة",
+        d: "افتح المصحف على موضع حفظك وسمّع على نفسك، ثم راجع ما حفظته أمس. قليلٌ دائم خيرٌ من كثيرٍ منقطع.",
+        btn: "افتح المصحف", view: "quran"
+      };
+      if (o.level === "advanced") return {
+        t: "🎯 خطتك اليوم — ورد القراءة",
+        d: "هدفك اليوم " + toArDigits(pages) + " صفحات من وردك. أكمل ختمتك بثبات، وجرّب وضع الحفظ لتثبيت ما تقرأ.",
+        btn: "افتح الورد", view: "wird"
+      };
+      return {
+        t: "🎯 خطتك اليوم — ورد القراءة",
+        d: "ابدأ بخطوات ثابتة: هدفك اليوم " + toArDigits(pages) + " صفحات فقط. صفحة بعد صفحة تُبنى العادة.",
+        btn: "افتح الورد", view: "wird"
+      };
+    }
+    var obCurView = "wird";
+    function renderObPlan(){
+      var card = $("obPlanCard"); if (!card) return;
+      var p = obPlan();
+      if (!p){ card.style.display = "none"; return; }
+      obCurView = p.view;
+      $("obPlanTxt").innerHTML = "<b>" + p.t + "</b><br>" + p.d;
+      $("obPlanBtn").textContent = p.btn;
+      card.style.display = "flex";
+    }
+    function syncObSegs(){
+      var o = obState();
+      document.querySelectorAll("[data-ob-level]").forEach(function(b){
+        b.classList.toggle("on", b.getAttribute("data-ob-level") === o.level);
+      });
+      document.querySelectorAll("[data-ob-goal]").forEach(function(b){
+        b.classList.toggle("on", b.getAttribute("data-ob-goal") === o.goal);
+      });
+    }
+    function obApply(level, goal){
+      if (level) lsSetS("kr_ob_level", level);
+      if (goal) lsSetS("kr_ob_goal", goal);
+      lsSet("kr_ob_done", true);
+      /* Reading plans get a sensible default wird goal — only when the
+         user has never chosen one himself. */
+      try {
+        var g = goal || obState().goal, l = level || obState().level;
+        if (g === "read" && localStorage.getItem("kr_wird_goal") == null){
+          lsSetS("kr_wird_goal", l === "advanced" ? "5" : "2");
+        }
+      } catch(e){}
+      renderObPlan();
+      syncObSegs();
+    }
+    function obMarkChips(){
+      document.querySelectorAll("[data-ob-pick-level]").forEach(function(b){
+        b.classList.toggle("on", b.getAttribute("data-ob-pick-level") === obSel.level);
+      });
+      document.querySelectorAll("[data-ob-pick-goal]").forEach(function(b){
+        b.classList.toggle("on", b.getAttribute("data-ob-pick-goal") === obSel.goal);
+      });
+    }
+    document.querySelectorAll("[data-ob-pick-level]").forEach(function(b){
+      b.addEventListener("click", function(){ obSel.level = b.getAttribute("data-ob-pick-level"); obMarkChips(); });
+    });
+    document.querySelectorAll("[data-ob-pick-goal]").forEach(function(b){
+      b.addEventListener("click", function(){ obSel.goal = b.getAttribute("data-ob-pick-goal"); obMarkChips(); });
+    });
+    var obStartBtn = $("obStart");
+    if (obStartBtn) obStartBtn.addEventListener("click", function(){
+      obApply(obSel.level || "beginner", obSel.goal || "read");
+      var ov = $("obOverlay"); if (ov) ov.classList.remove("show");
+      toast("تم ضبط خطتك — تجدها على الرئيسية وفي الإعدادات");
+    });
+    var obSkipBtn = $("obSkip");
+    if (obSkipBtn) obSkipBtn.addEventListener("click", function(){
+      lsSet("kr_ob_done", true);
+      var ov = $("obOverlay"); if (ov) ov.classList.remove("show");
+    });
+    document.querySelectorAll("#view-settings [data-ob-level]").forEach(function(b){
+      b.addEventListener("click", function(){ obApply(b.getAttribute("data-ob-level"), null); });
+    });
+    document.querySelectorAll("#view-settings [data-ob-goal]").forEach(function(b){
+      b.addEventListener("click", function(){ obApply(null, b.getAttribute("data-ob-goal")); });
+    });
+    var obPlanBtn = $("obPlanBtn");
+    if (obPlanBtn) obPlanBtn.addEventListener("click", function(){ go(obCurView); });
+    renderObPlan();
+    syncObSegs();
+    if (!obState().done){
+      setTimeout(function(){ var ov = $("obOverlay"); if (ov) ov.classList.add("show"); }, 700);
+    }
+
+    /* ---------- UI text size ---------- */
+    function syncFsSegs(){
+      var cur = lsGetS("kr_fontscale", "md");
+      document.querySelectorAll("[data-fs-set]").forEach(function(b){
+        b.classList.toggle("on", b.getAttribute("data-fs-set") === cur);
+      });
+    }
+    document.querySelectorAll("[data-fs-set]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var v = b.getAttribute("data-fs-set");
+        if (v === "md"){
+          try { localStorage.removeItem("kr_fontscale"); } catch(e){}
+          document.documentElement.removeAttribute("data-fs");
+        } else {
+          lsSetS("kr_fontscale", v);
+          document.documentElement.setAttribute("data-fs", v);
+        }
+        syncFsSegs();
+      });
+    });
+    syncFsSegs();
+
+    /* ---------- Offline data package ---------- */
+    var OFF_FILES = ["assets/quran-text.json", "assets/tafsir.json", "assets/hisn.json", "assets/asma.json"];
+    function offRender(){
+      var st = $("offPkgState"), del = $("offDelBtn"), btn = $("offDlBtn");
+      if (!st) return;
+      var pkg = null;
+      try { pkg = lsGet("kr_offline_pkg", null); } catch(e){}
+      if (pkg && pkg.at){
+        var dt = new Date(pkg.at);
+        st.textContent = "تم التنزيل ✓ — " + toArDigits(String(pkg.files)) + " ملفات (" +
+          toArDigits((pkg.bytes / 1048576).toFixed(1)) + " م.ب)، آخر تحديث " +
+          dt.toLocaleDateString("ar") + ". تُستخدم تلقائيًا عند انقطاع الإنترنت.";
+        if (del) del.style.display = "";
+        if (btn) btn.textContent = "↻ تحديث التنزيل";
+      } else {
+        st.textContent = "نص المصحف والتفسير الميسّر والأذكار وأسماء الله الحسنى — تُحفظ على جهازك للعمل دون إنترنت. مواقيت الصلاة تُحسب على الجهاز أصلًا.";
+        if (del) del.style.display = "none";
+        if (btn) btn.textContent = "⬇️ تنزيل";
+      }
+    }
+    var offBtn = $("offDlBtn");
+    if (offBtn) offBtn.addEventListener("click", function(){
+      if (offBtn.disabled) return;
+      offBtn.disabled = true;
+      offBtn.textContent = "جارٍ التنزيل…";
+      var total = 0, done = 0;
+      var jobs = OFF_FILES.map(function(path){
+        return fetch(path).then(function(r){
+          if (!r.ok) throw new Error("http " + r.status);
+          return r.text();
+        }).then(function(txt){
+          total += new Blob([txt]).size;
+          done++;
+          if (typeof krCachePut === "function") return krCachePut(path, txt);
+        });
+      });
+      Promise.all(jobs).then(function(){
+        lsSet("kr_offline_pkg", { at: Date.now(), bytes: total, files: done });
+        toast("تم تنزيل البيانات الأساسية — التطبيق جاهز للعمل دون إنترنت");
+      }).catch(function(){
+        toast("تعذّر إكمال التنزيل — تحقق من الاتصال وحاول مجددًا");
+      }).then(function(){
+        offBtn.disabled = false;
+        offRender();
+      });
+    });
+    var offDel = $("offDelBtn");
+    if (offDel) offDel.addEventListener("click", function(){
+      try { localStorage.removeItem("kr_offline_pkg"); } catch(e){}
+      if (typeof krCacheClear === "function") krCacheClear();
+      offRender();
+      toast("تم حذف البيانات المُنزّلة");
+    });
+    offRender();
+
+    /* ---------- Widget startup sync (APK shell only) ---------- */
+    function pushWidgetFromCache(){
+      try {
+        if (typeof krSyncWidget !== "function") return;
+        var c = lsGet("kr_ptimes", null);
+        if (c && typeof c.lat === "number" && typeof c.lon === "number") krSyncWidget(c.lat, c.lon);
+      } catch(e){}
+    }
+    pushWidgetFromCache();
+    setTimeout(pushWidgetFromCache, 5000);
+  })();
+  </script>
 </body>
 </html>
